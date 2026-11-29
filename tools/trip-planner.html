@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>여행 코스 생성기 — 지역·인원·여행 스타일별 맞춤 일정</title>
+<meta name="description" content="여행 지역, 성인·소아 인원, 여행 스타일, 기간(1일/2-3일/4-5일/1주일)을 선택하면 일차별 관광 코스를 자동으로 만들어주는 무료 도구. 세계 100개 도시 데이터 기반.">
+<link rel="canonical" href="https://jaehoonlee80-art.github.io/familytrip/tools/trip-planner.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="여행 코스 생성기 — 지역·인원·여행 스타일별 맞춤 일정">
+<meta property="og:description" content="여행 지역, 성인·소아 인원, 여행 스타일, 기간(1일/2-3일/4-5일/1주일)을 선택하면 일차별 관광 코스를 자동으로 만들어주는 무료 도구. 세계 100개 도시 데이터 기반.">
+<meta property="og:url" content="https://jaehoonlee80-art.github.io/familytrip/tools/trip-planner.html">
+<meta property="og:image" content="https://jaehoonlee80-art.github.io/familytrip/assets/og-main.jpg">
+<meta property="og:site_name" content="온 가족 여행 연구소">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="여행 코스 생성기 — 지역·인원·여행 스타일별 맞춤 일정">
+<meta name="twitter:description" content="여행 지역, 성인·소아 인원, 여행 스타일, 기간(1일/2-3일/4-5일/1주일)을 선택하면 일차별 관광 코스를 자동으로 만들어주는 무료 도구. 세계 100개 도시 데이터 기반.">
+<meta name="twitter:image" content="https://jaehoonlee80-art.github.io/familytrip/assets/og-main.jpg">
+<link rel="icon" href="/familytrip/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/familytrip/assets/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/familytrip/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/familytrip/assets/site.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="/familytrip/">온 가족 여행 연구소</a>
+  <nav>
+    <a href="/familytrip/tripfinder.html">내 여행 찾아줌</a>
+    <a href="/familytrip/live.html">실시간 카메라</a>
+    <a href="/familytrip/cities.html">세계 도시 100</a>
+    <a href="/familytrip/places.html">가볼만한 곳</a>
+    <a href="/familytrip/korea.html">한국 여행</a>
+  </nav>
+</header>
+<main><div class="meta">여행 도구 · 2026-11-24</div><h1>여행 코스 생성기 — 지역·인원·여행 스타일별 맞춤 일정</h1><p>지역·인원·여행 스타일·기간을 선택하면 <strong>세계 100개 도시</strong>의 실제 명소 데이터를 바탕으로 일차별 코스를 자동 생성합니다. 아이 동반 여부와 스타일에 따라 하루 코스 밀도와 명소 우선순위가 달라집니다.</p>
+<div class="calc-box" style="background:#fff;border:1px solid #eee;border-radius:14px;padding:20px;margin:18px 0">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px">
+<label style="font-size:13px;color:#555">여행 지역
+<select id="tp-city" style="width:100%;margin-top:6px;padding:10px;border:1px solid #d1d5db;border-radius:8px;font-size:15px"></select></label>
+<label style="font-size:13px;color:#555">직접 입력 <span style="font-size:11px;color:#999;font-weight:400">— 목록에 없는 지역 (예: 교토, 발리, 프라하)</span>
+<input id="tp-custom" placeholder="지역명 입력" list="tp-cty" style="width:100%;margin-top:6px;padding:10px;border:1px solid #d1d5db;border-radius:8px;font-size:15px">
+<datalist id="tp-cty"></datalist></label>
+<label style="font-size:13px;color:#555">성인
+<select id="tp-ad" style="width:100%;margin-top:6px;padding:10px;border:1px solid #d1d5db;border-radius:8px;font-size:15px">
+<option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+<label style="font-size:13px;color:#555">소아(만 12세 이하)
+<select id="tp-kd" style="width:100%;margin-top:6px;padding:10px;border:1px solid #d1d5db;border-radius:8px;font-size:15px">
+<option selected>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+<label style="font-size:13px;color:#555">여행 기간
+<select id="tp-days" style="width:100%;margin-top:6px;padding:10px;border:1px solid #d1d5db;border-radius:8px;font-size:15px">
+<option value="1">1일</option><option value="3" selected>2~3일</option><option value="5">4~5일</option><option value="7">1주일</option></select></label>
+<label style="font-size:13px;color:#555">여행 스타일
+<select id="tp-style" style="width:100%;margin-top:6px;padding:10px;border:1px solid #d1d5db;border-radius:8px;font-size:15px">
+<option value="family" selected>👨‍👩‍👧 가족·아이동반</option>
+<option value="culture">🏛️ 역사·문화</option>
+<option value="food">🍜 미식·로컬</option>
+<option value="relax">🏖️ 휴양·힐링</option>
+<option value="activity">🎢 액티비티</option></select></label>
+</div>
+<button id="tp-go" style="margin-top:16px;width:100%;padding:13px;border:0;border-radius:10px;background:#0f766e;color:#fff;font-size:16px;font-weight:700;cursor:pointer">코스 만들기</button>
+</div>
+
+<div id="tp-out"></div>
+
+<p><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous"></p>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
+<script src="trip-data.js"></script>
+<script>
+const KW={
+ family:['공원','박물관','해변','시장','수족관','동물원','정원','탑',' 전망대'],
+ culture:['박물관','궁','사원','교회','성','유적','미술관','대성당','기념관','박물관'],
+ food:['시장','거리','골목','먹자골목','포장마차'],
+ relax:['해변','공원','호수','정원','섬','리조트','온천','스파'],
+ activity:['타워','케이블카','스키','서핑','다리','놀이공원',' 전망','폭포','트레킹','하이킹']
+};
+const DSTYLE={
+ family:{per:2,note:'아이와 함께라 하루 2곳 중심으로 여유롭게 배치했습니다.'},
+ culture:{per:4,note:'역사·문화 명소 위주로 하루 코스를 빡빡하게 구성했습니다.'},
+ food:{per:3,note:'미식·시장 코스를 끼워 넣어 하루 3곳 + 먹거리 중심입니다.'},
+ relax:{per:2,note:'휴양 스타일 — 하루 2곳 + 여유 시간 배치입니다.'},
+ activity:{per:3,note:'액티비티·체험 명소를 우선 배치했습니다.'}
+};
+const sel=document.getElementById('tp-city');
+const conts=[...new Set(TRIP_CITIES.map(c=>c.ct))];
+conts.forEach(ct=>{
+ const g=document.createElement('optgroup');g.label=ct;
+ TRIP_CITIES.filter(c=>c.ct===ct).forEach(c=>{
+  const o=document.createElement('option');o.value=c.n;o.textContent=c.n+' ('+c.en+')';g.appendChild(o);});
+ sel.appendChild(g);});
+const dl=document.getElementById('tp-cty');
+TRIP_CITIES.forEach(c=>{const o=document.createElement('option');o.value=c.n;dl.appendChild(o)});
+const KWE={
+ family:['park','museum','beach','market','zoo','garden','tower','aquarium','playground'],
+ culture:['museum','church','cathedral','castle','palace','temple','shrine','monument','gallery','heritage'],
+ food:['market','street','food','culinary','bazaar','night market'],
+ relax:['beach','park','lake','garden','island','spa','hot spring','resort','waterfall'],
+ activity:['tower','view','bridge','ski','surf','theme park','waterfall','trail','hike','cable']
+};
+const BADRX=/rebellion|incident|siege|battle|war\b|treaty|earthquake|plague|riot|massacre|coup|invasion|sack of|destruction|accident|disaster|flood|eruption|storm|crash|assassinat|scandal|election|protest|strike\b|census|population|demograph|geograph|economy of|history of|station|terminus|depot|airport|seaport|\bport\b|railway|railroad|metro|subway|tram|bus\b|highway|interchange|junction|district|neighborhood|quarter|ward\b|line\b|route\b/i;
+const GOODRX=/temple|shrine|castle|palace|museum|gallery|park\b|garden|tower|pagoda|church|cathedral|mosque|monument|memorial|historic|heritage|unesco|world heritage|landmark|market|bazaar|festival|bridge|viewpoint|observatory|library|theat|opera|arena|stadium|zoo|aquarium|botanical|onsen|hot spring|beach|island|lake|waterfall|canyon|cave|cliff|mountain|volcano|desert|forest\b|national park|ski|surf|theme park|amusement|fort|ruins|archaeolog|abbey|monastery|basilica|stupa|torii|sanctuary|former|oldest|largest|tallest|famous|iconic|masterpiece|architect/i;
+function slugify(s){return s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').replace(/-+/g,'-')}
+function esc(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
+const EN2DEST={'jeju island':'jeju','busan':'busan','naha':'okinawa','fukuoka':'fukuoka','tokyo':'tokyo','osaka':'osaka','kyoto':'osaka','singapore':'singapore','bangkok':'bangkok','kuala lumpur':'kl','ho chi minh city':'hcmc','da nang':'danang','honolulu':'hawaii'};
+const KO2DEST={jeju:'jeju','제주':'jeju',gangwon:'gangwon','강릉':'gangwon','속초':'gangwon',busan:'busan','부산':'busan','경주':'busan',okinawa:'okinawa','오키나와':'okinawa','나하':'okinawa',fukuoka:'fukuoka','후쿠오카':'fukuoka',tokyo:'tokyo','도쿄':'tokyo',osaka:'osaka','오사카':'osaka','교토':'osaka',bangkok:'bangkok','방콕':'bangkok',danang:'danang','다낭':'danang',hoian:'hoian','호이안':'hoian',phuket:'phuket','푸켓':'phuket',singapore:'singapore','싱가포르':'singapore',kl:'kl','쿠알라룸푸르':'kl','말레이시아':'kl',hcmc:'hcmc','호치민':'hcmc',hawaii:'hawaii','하와이':'hawaii',guam:'guam','괌':'guam',saipan:'saipan','사이판':'saipan'};
+const TRIPMAP={1:'0-1',3:'2-3',5:'4-5',7:'6-7'};
+function costUrl(names,days,A,K){
+ const s=(names||[]).filter(Boolean).join(' ').toLowerCase();
+ let dest=null;
+ for(const en in EN2DEST)if(s.includes(en)){dest=EN2DEST[en];break}
+ if(!dest)for(const kw in KO2DEST)if(s.includes(kw)){dest=KO2DEST[kw];break}
+ let u='/familytrip/tools/family-cost-calculator.html';
+ if(dest)u+='?dest='+dest+'&adults='+A+'&kids='+K+'&trip='+(TRIPMAP[days]||'2-3');
+ return u;
+}
+function rank(sights,style,kids){
+ const kws=KW[style]||[];
+ return sights.map((s,i)=>{
+  let sc=0;const t=s[0]+(s[1]||'');
+  kws.forEach((k,j)=>{if(t.includes(k))sc+=10-j});
+  if(kids>0&&/어린이|체험|공원|박물관|수족관|동물원/.test(t))sc+=6;
+  return {s,i,sc};
+ }).sort((a,b)=>b.sc-a.sc||a.i-b.i).map(x=>x.s);
+}
+function goDB(){
+ const c=TRIP_CITIES.find(x=>x.n===sel.value);if(!c)return;
+ const A=+document.getElementById('tp-ad').value,K=+document.getElementById('tp-kd').value;
+ const days=+document.getElementById('tp-days').value,style=document.getElementById('tp-style').value;
+ const ds=DSTYLE[style];let per=ds.per;
+ if(A+K>=5)per=Math.max(2,per-1);
+ if(days===1)per=Math.min(per+1,5);
+ const sights=rank(c.s.slice(),style,K);
+ if(!sights.length){document.getElementById('tp-out').innerHTML='<p style="color:#595959">이 도시의 명소 데이터가 부족합니다.</p>';return}
+ const need=days*per;
+ const cyc=[];for(let i=0;i<need;i++)cyc.push(sights[i%sights.length]);
+ const foods=c.f||[];
+ let html='<div style="margin-top:22px">'
+  +'<div style="background:linear-gradient(135deg,#0f766e,#14b8a6);color:#fff;border-radius:14px;padding:18px 20px;margin-bottom:16px">'
+  +'<div style="font-size:20px;font-weight:800">'+esc(c.n)+' ('+esc(c.en)+') '+days+'일 코스</div>'
+  +'<div style="font-size:13px;opacity:.9;margin-top:4px">성인 '+A+'명'+(K?' · 소아 '+K+'명':'')+' · '+document.getElementById('tp-style').selectedOptions[0].textContent+' · '+ds.note+'</div></div>'
+  +'<div id="tp-fp"></div>';
+ for(let d=0;d<days;d++){
+  const items=cyc.slice(d*per,(d+1)*per);
+  html+='<div style="background:#fff;border:1px solid #eee;border-radius:12px;padding:16px 18px;margin-bottom:12px">'
+   +'<div style="font-size:15px;font-weight:800;color:#0f766e;margin-bottom:10px">DAY '+(d+1)+(days===1?' · 당일치기':'')+'</div>';
+  const isKR=c.co==='한국',cslug=slugify(c.en);
+  items.forEach((s,j)=>{
+   const slot=j===0?'☀️ 오전':(j===1?'🌤️ 오후':'🌆 오후 늦게');
+   const q=encodeURIComponent(s[0]+' '+c.n);
+   let detUrl='';
+   if(s[2]&&/^\d+$/.test(s[2]))detUrl='/familytrip/korea/attr-'+s[2]+'.html';
+   else if(s[3])detUrl='/familytrip/places/'+s[3]+'.html';
+   if(detUrl){
+    html+='<a href="'+detUrl+'" style="display:block;margin-bottom:10px;border:1px solid #99e5d8;border-radius:10px;padding:12px 14px;background:#f0fdfa;text-decoration:none">'
+     +'<div style="font-size:14.5px;font-weight:700;color:#0f766e">'+slot+' — '+esc(s[0])+' <span style="font-size:11px;font-weight:400">▸ 상세 페이지로 이동 →</span></div>'
+     +(s[1]?'<div style="font-size:12.5px;color:#444;line-height:1.7;margin-top:6px">'+esc(s[1])+'</div>':'')
+     +'<div style="font-size:11.5px;color:#0f766e;font-weight:700;margin-top:8px">📋 소개·가는 법·운영시간·입장료·지도 보기 →</div></a>';return;}
+   let det='<div style="font-size:12.5px;color:#444;line-height:1.7;margin:8px 0 0 4px">';
+   if(s[1])det+='<p style="margin:0 0 8px">'+esc(s[1])+'</p>';
+   det+='<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px">'
+   if(isKR){
+    det+=
+   }
+   det+='</div>';
+   det+='<a href="/familytrip/cities/'+cslug+'.html" style="font-size:12.5px;color:#0f766e;font-weight:700;text-decoration:none">도시 가이드에서 '+esc(s[0])+' 상세 보기 →</a><br>';
+   det+='</div>';
+   html+='<details style="margin-bottom:10px;border:1px solid #eee;border-radius:10px;padding:10px 14px;background:#fafafa">'
+    +'<summary style="cursor:pointer;font-size:14.5px;font-weight:700;list-style:none">'+slot+' — '+esc(s[0])+' <span style="font-size:11px;color:#0f766e;font-weight:400">▸ 클릭하면 상세 정보</span></summary>'+det+'</details>';});
+  if(c.mv)html+='<div style="font-size:12.5px;color:#666;margin:-2px 0 8px">🚇 도시 교통 팁: '+esc(c.mv)+'</div>';
+  const fi=(d*2)%Math.max(foods.length,1);
+  if(foods.length){
+   html+='<div style="border-top:1px dashed #eee;margin-top:6px;padding-top:8px;font-size:13px;color:#92400e">'
+    +'🍽️ 점심: '+esc(foods[fi][0])+'<br>🍷 저녁: '+esc(foods[(fi+1)%foods.length][0])+'</div>';}
+  html+='</div>';}
+ if(days>=4&&c.dt&&c.dt.length){
+  html+='<div style="background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:14px 18px;font-size:13.5px;margin-bottom:12px">'
+   +'💡 '+days+'일 이상이면 당일치기로 <b>'+esc(c.dt[0].split('(')[0])+'</b>도 추천합니다 ('+esc(c.dt[0])+').</div>';}
+ if(c.tips&&c.tips.length){
+  html+='<div style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:12px;padding:14px 18px;font-size:13px;margin-bottom:12px">'
+   +'<b>📌 '+esc(c.n)+' 팁</b><ul style="margin:6px 0 0 18px">'+c.tips.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul></div>';}
+ html+='<div style="display:flex;gap:10px;flex-wrap:wrap">'
+  +'<a href="/familytrip/cities/'+slugify(c.en)+'.html" style="background:#0f766e;color:#fff;padding:10px 18px;border-radius:8px;font-weight:700;text-decoration:none;font-size:14px">도시 가이드 보기 →</a>'
+  +'🚄 서울→'+esc(c.n)+' 교통편 검색 →'
+  +'<a href="'+costUrl([c.en,c.n],days,A,K)+'" style="background:#fff;border:1px solid #d1d5db;padding:10px 18px;border-radius:8px;font-weight:700;color:#374151;text-decoration:none;font-size:14px">경비 계산기 →</a>'
+  +'<a href="/familytrip/tools/packing-checklist.html" style="background:#fff;border:1px solid #d1d5db;padding:10px 18px;border-radius:8px;font-weight:700;color:#374151;text-decoration:none;font-size:14px">짐싸기 리스트 →</a></div></div>';
+ document.getElementById('tp-out').innerHTML=html;
+ document.getElementById('tp-out').scrollIntoView({behavior:'smooth'});
+ loadFlightCard([c.en,c.n].filter(Boolean));
+}
+async function jget(u){const r=await fetch(u);if(!r.ok)throw new Error('http '+r.status);return r.json()}
+async function wikiOpS(lang,q){try{const d=await jget('https://'+lang+'.wikipedia.org/w/api.php?action=opensearch&search='+encodeURIComponent(q)+'&limit=1&namespace=0&format=json&origin=*');return(d[1]&&d[1][0])||null}catch(e){return null}}
+async function wikiSum(lang,title){try{const d=await jget('https://'+lang+'.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(title.replace(/ /g,'_')));return{title:d.title||title,extract:(d.extract||'').trim(),img:(d.thumbnail&&d.thumbnail.source)||'',url:(d.content_urls&&d.content_urls.desktop&&d.content_urls.desktop.page)||('https://'+lang+'.wikipedia.org/wiki/'+encodeURIComponent(title.replace(/ /g,'_')))}}catch(e){return null}}
+function hav(a,b,c,d){const R=6371000,x=(c-a)*Math.PI/180,y=(d-b)*Math.PI/180,h=Math.sin(x/2)**2+Math.cos(a*Math.PI/180)*Math.cos(c*Math.PI/180)*Math.sin(y/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
+function samplePoints(c){
+ const pts=[[c.lat,c.lon]],bb=c.bbox;
+ if(bb&&bb.length===4){const s=+bb[0],n=+bb[1],w=+bb[2],e=+bb[3];
+  if(n-s>0.04||e-w>0.04){pts.push([(s+n)/2,w],[(s+n)/2,e],[s,(w+e)/2],[n,(w+e)/2]);
+   if(n-s>0.12||e-w>0.12)pts.push([(s+n)/2,(w+e)/2]);}}
+ return pts.slice(0,6);
+}
+async function fetchNearbyItems(c,self){
+ const items=[],seen={};
+ for(const pt of samplePoints(c)){
+  try{
+   const gs=await jget('https://en.wikipedia.org/w/api.php?action=query&list=geosearch&gscoord='+encodeURIComponent(pt[0]+'|'+pt[1])+'&gsradius=10000&gslimit=100&format=json&origin=*');
+   (gs.query&&gs.query.geosearch?gs.query.geosearch:[]).forEach(p=>{
+    if(typeof p.lat!=='number'||seen[p.pageid]||/^(list of|portal:|template:|category:|index of)/i.test(p.title))return;
+    seen[p.pageid]={pageid:p.pageid,title:p.title,lat:p.lat,lon:p.lon,dist:hav(c.lat,c.lon,p.lat,p.lon)};
+   });
+  }catch(e){}
+ }
+ const pages=Object.values(seen).sort((a,b)=>a.dist-b.dist).slice(0,90);
+ const allRows=[];
+ for(let i=0;i<pages.length;i+=45){
+  const chunk=pages.slice(i,i+45);
+  try{
+   const ex=await jget('https://en.wikipedia.org/w/api.php?action=query&pageids='+chunk.map(p=>p.pageid).join('|')+'&prop=extracts|langlinks|pageimages&pithumbsize=400&exintro&explaintext&lllang=ko&format=json&origin=*');
+   const pmap={};chunk.forEach(p=>pmap[p.pageid]=p);
+   (ex&&ex.query&&ex.query.pages?Object.values(ex.query.pages):[]).filter(p=>p.pageid!==-1&&p.extract).forEach(p=>{
+    const g2=pmap[p.pageid]||{},kl=(p.langlinks||[]).find(l=>l.lang==='ko');
+    allRows.push({title:p.title,ko:kl?kl['*']:'',extract:(p.extract||'').replace(/\s+/g,' ').trim(),dist:g2.dist||999999,lat:g2.lat,lon:g2.lon,img:(p.thumbnail&&p.thumbnail.source)||''});
+   });
+  }catch(e){}
+ }
+ const rowsAll=allRows.sort((a,b)=>a.dist-b.dist).filter(r=>{
+  if(self.has(r.title.toLowerCase())||BADRX.test(r.title))return false;
+  return GOODRX.test(r.title)||GOODRX.test(r.extract.slice(0,400));
+ }).slice(0,30);
+ const kot=rowsAll.filter(r=>r.ko).map(r=>r.ko);
+ const komap={};
+ if(kot.length){
+  try{
+   const ke=await jget('https://ko.wikipedia.org/w/api.php?action=query&titles='+encodeURIComponent(kot.join('|'))+'&prop=extracts|pageimages&pithumbsize=400&exintro&explaintext&redirects=1&format=json&origin=*');
+   if(ke&&ke.query&&ke.query.pages)Object.values(ke.query.pages).forEach(p=>{if(p.extract&&!p.missing)komap[p.title]={ex:p.extract.replace(/\s+/g,' ').trim(),img:(p.thumbnail&&p.thumbnail.source)||''}});
+  }catch(e){}
+ }
+ items.push(...rowsAll.map(r=>{
+  const km=r.ko?komap[r.ko]:null,useKo=!!(km&&km.ex);
+  const name=useKo?r.ko:r.title;
+  return{name,desc:(useKo?km.ex:r.extract||'').slice(0,240),dist:r.dist,lat:r.lat,lon:r.lon,ko:r.ko||'',img:useKo?(km.img||r.img):r.img,
+   url:useKo?'https://ko.wikipedia.org/wiki/'+encodeURIComponent(r.ko.replace(/ /g,'_')):'https://en.wikipedia.org/wiki/'+encodeURIComponent(r.title.replace(/ /g,'_')),
+   lang:useKo?'ko':'en'};
+ }).filter(r=>r.desc&&r.name));
+ try{
+  const gk=await jget('https://ko.wikipedia.org/w/api.php?action=query&list=geosearch&gscoord='+encodeURIComponent(c.lat+'|'+c.lon)+'&gsradius=10000&gslimit=40&format=json&origin=*');
+  const kp=(gk.query&&gk.query.geosearch?gk.query.geosearch:[]).filter(p=>!/^(목록|포털|틀:|분류:|위키)/.test(p.title));
+  const kids=kp.slice(0,30).map(p=>p.pageid);
+  if(kids.length){
+   const kex=await jget('https://ko.wikipedia.org/w/api.php?action=query&pageids='+kids.join('|')+'&prop=extracts|pageimages&pithumbsize=400&exintro&explaintext&format=json&origin=*');
+   const kgeo={};kp.forEach(p=>kgeo[p.pageid]=p);
+   const haveKo=new Set(items.map(i=>i.ko).filter(Boolean));
+   const haveNm=new Set(items.map(i=>i.name));
+   if(kex&&kex.query&&kex.query.pages)Object.values(kex.query.pages).forEach(p=>{
+    if(!p||p.pageid===-1||!p.extract)return;
+    const t=p.title;
+    if(haveKo.has(t)||haveNm.has(t)||self.has(t.toLowerCase()))return;
+    if(BADRX.test(t))return;
+    const ex=(p.extract||'').replace(/\s+/g,' ').trim();
+    if(!GOODRX.test(t)&&!GOODRX.test(ex.slice(0,400)))return;
+    const g2=kgeo[p.pageid]||{};
+    items.push({name:t,desc:ex.slice(0,240),dist:g2.dist||999999,lat:g2.lat,lon:g2.lon,ko:'',img:(p.thumbnail&&p.thumbnail.source)||'',
+     url:'https://ko.wikipedia.org/wiki/'+encodeURIComponent(t.replace(/ /g,'_')),lang:'ko'});
+   });
+  }
+ }catch(e){}
+ return items;
+}
+async function resolveCustom(q){
+ try{
+  const cands=[];
+  try{
+   const nom=await jget('https://nominatim.openstreetmap.org/search?format=json&limit=5&accept-language=ko&q='+encodeURIComponent(q));
+   (nom||[]).slice(0,4).forEach(n=>{const fn=n.display_name||'';cands.push({lat:+n.lat,lon:+n.lon,bbox:n.boundingbox||null,fullName:fn,placeName:fn.split(',')[0].trim()||q,name:n.name||''})});
+  }catch(e){}
+  if(!cands.length){
+   try{
+    const ph=await jget('https://photon.komoot.io/api/?limit=5&lang=ko&q='+encodeURIComponent(q));
+    (ph.features||[]).slice(0,3).forEach(f=>{if(f.geometry){const c=f.geometry.coordinates,p=f.properties||{};cands.push({lat:c[1],lon:c[0],fullName:[p.name,p.city,p.country].filter(Boolean).join(', ')||q,placeName:p.name||q,name:p.name||''})}});
+   }catch(e){}
+  }
+  if(!cands.length)return{error:'「'+esc(q)+'」 위치를 찾지 못했습니다. 도시명이나 국가명을 더 구체적으로 입력해 주세요.'};
+  let best=null;
+  const alts=[];
+  for(const c of cands){
+   const self=new Set([c.placeName.toLowerCase(),(c.name||'').toLowerCase(),q.toLowerCase()]);
+   c.items=await fetchNearbyItems(c,self);
+   alts.push({placeName:c.placeName,fullName:c.fullName,q:c.fullName,n:c.items.length,sel:false});
+   if(!best||c.items.length>best.items.length)best=c;
+   if(c.items.length>=10)break;
+  }
+  alts.forEach(a=>{a.sel=a.placeName===best.placeName&&a.fullName===best.fullName});
+  let intro=null,t=null;
+  t=await wikiOpS('ko',q)||await wikiOpS('ko',best.placeName);
+  if(t)intro=await wikiSum('ko',t);
+  if(!intro){t=await wikiOpS('en',q)||await wikiOpS('en',best.placeName)||await wikiOpS('en',best.name||'');
+   if(t)intro=await wikiSum('en',t);}
+  return{lat:best.lat,lon:best.lon,placeName:best.placeName,fullName:best.fullName,intro,items:best.items,alts};
+ }catch(e){return{error:'외부 데이터를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.'}}
+}
+function rankCustom(items,style){
+ const kw=KW[style]||[],kwe=KWE[style]||[];
+ return items.map((s,i)=>{
+  let sc=0;const t=(s.name+' '+s.desc).toLowerCase();
+  kw.forEach((k,j)=>{if(t.includes(k))sc+=10-j});
+  kwe.forEach((k,j)=>{if(t.includes(k))sc+=8-j});
+  sc-=Math.min(s.dist/3000,6);
+  return{s,i,sc};
+ }).sort((a,b)=>b.sc-a.sc||a.i-b.i).map(x=>x.s);
+}
+async function koTranslate(it){
+ try{
+  const t=await wikiOpS('ko',it.name);
+  if(!t)return it;
+  const s=await wikiSum('ko',t);
+  if(!s||!s.extract)return it;
+  return{...it,name:s.title||t,desc:s.extract.slice(0,240),url:s.url,lang:'ko',img:s.img||it.img};
+ }catch(e){return it}
+}
+function nnOrder(list,slat,slon){
+ const rem=list.slice(),out=[];let cur={lat:slat,lon:slon};
+ while(rem.length){
+  let bi=-1,bd=1e18;
+  rem.forEach((s,i)=>{if(typeof s.lat!=='number'||typeof s.lon!=='number')return;const d=hav(cur.lat,cur.lon,s.lat,s.lon);if(d<bd){bd=d;bi=i}});
+  if(bi<0)break;
+  const s=rem.splice(bi,1)[0];out.push(s);cur={lat:s.lat,lon:s.lon};
+ }
+ return out.concat(rem);
+}
+function initMap(r,dayItems){
+ const el=document.getElementById('tp-map');if(!el||!window.L)return;
+ const all=dayItems.flat().filter(s=>typeof s.lat==='number'&&typeof s.lon==='number');
+ if(!all.length)return;
+ el.style.display='block';
+ const map=L.map(el,{scrollWheelZoom:false}).setView([r.lat,r.lon],12);
+ L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{attribution:'© OpenStreetMap contributors © CARTO',maxZoom:19}).addTo(map);
+ const colors=['#0f766e','#2563eb','#d97706','#7c3aed','#dc2626','#0891b2','#65a30d','#9333ea'],b=[];
+ dayItems.forEach((items,d)=>{
+  const col=colors[d%colors.length];let j=0;
+  items.forEach(s=>{
+   if(typeof s.lat!=='number'||typeof s.lon!=='number')return;j++;
+   b.push([s.lat,s.lon]);
+   L.marker([s.lat,s.lon],{icon:L.divIcon({className:'',html:'<div style="background:'+col+';color:#fff;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)">'+j+'</div>',iconSize:[24,24],iconAnchor:[12,12]})}).addTo(map).bindPopup('<b>DAY '+(d+1)+' · '+j+'</b> '+esc(s.name)+'<br><a href="'+s.url+'" target="_blank" rel="noopener">위키백과 보기</a>');
+  });
+  const pts=items.filter(s=>typeof s.lat==='number'&&typeof s.lon==='number').map(s=>[s.lat,s.lon]);
+  if(pts.length>1)L.polyline(pts,{color:col,weight:3,opacity:.65,dashArray:'7 7'}).addTo(map);
+ });
+ if(b.length)map.fitBounds(L.latLngBounds(b).pad(0.2));
+}
+function transportCard(r,isKR){
+ const distKm=hav(37.5665,126.978,r.lat,r.lon)/1000;
+ const flyH=(distKm/800+1.5);
+ const fn=r.fullName||'',isJP=/일본|Japan/i.test(fn),isJeju=/제주|Jeju/i.test(fn+','+r.placeName);
+ const card=(icon,name,body,links)=>'<div style="background:#fff;border:1px solid #eee;border-radius:12px;padding:14px 16px">'
+  +'<div style="font-size:14px;font-weight:800;color:#0f766e;margin-bottom:6px">'+icon+' '+name+'</div>'
+  +'<div style="font-size:12.5px;color:#444;line-height:1.6;margin-bottom:8px">'+body+'</div>'
+  +'<div style="display:flex;flex-wrap:wrap;gap:6px">'+links+'</div></div>';
+ const aLink=(href,txt,bg,fg)=>'<a href="'+href+'" target="_blank" rel="noopener" style="font-size:12px;background:'+bg+';color:'+fg+';padding:4px 10px;border-radius:14px;text-decoration:none;font-weight:600">'+txt+'</a>';
+ const gFlights='https://www.google.com/travel/flights?q='+encodeURIComponent('flights from Seoul to '+r.placeName);
+ let cards='';
+ cards+=card('✈️','항공','직선거리 약 <b>'+Math.round(distKm).toLocaleString()+'km</b> · 비행시간 약 <b>'+flyH.toFixed(1)+'시간</b> (공항 이동·탑승 수속 시간 별도, 환승 시 증가)',
+  aLink(gFlights,'Google 항공권','#e8f5e9','#166534')+aLink('https://flight.naver.com','네이버 항공권','#e8f5e9','#166534')+aLink('https://www.klook.com/flight/','Klook 항공','#fef3c7','#92400e'));
+ if(isKR){
+  if(isJeju){
+   cards+=card('⛴️','페리·카페리','제주↔부산(삼천포)·목포·완도 등 여객선·카페리 운항 — 차량·오토바이·자전거 반입 가능, 소요 4~8시간. 당일치기~당일 도착 가능',
+  }else{
+   const ktxH=(distKm*1.2/300+0.5);
+   cards+=card('🚄','KTX·SRT','서울 기준 철로 거리 추정 약 '+Math.round(distKm*1.2).toLocaleString()+'km · 소요 약 <b>'+ktxH.toFixed(1)+'시간</b>대 (서울 출발 기준, 도착지에 따라 역이 다름)',
+    aLink('https://www.letskorail.com/','레츠코레일(코레일 통합)','#e8f5e9','#166534')+aLink('https://www.korail.com/','코레일','#e8f5e9','#166534'));
+   cards+=card('🚌','고속·시외버스','KTX보다 저렴하지만 시간은 김 — 서울고속버스터미널·동서울에서 출발. 막차 시간 확인 필수',
+    aLink('https://www.bustago.or.kr/','버스타고(통합 예매)','#e8f5e9','#166534'));
+  }
+  cards+=card('✈️','국내선 항공','서울(김포/인천)·부산·대구·광주·제주 등 국내선 — 1시간 내외. 실시간 운항정보는 우리 항공편 페이지 참고',
+   aLink('/familytrip/korea/flights.html','실시간 항공편 보기','#e8f5e9','#166534'));
+ }else if(isJP){
+  cards+=card('⛴️','페리·고속선','부산·제주에서 일본 주요 도시(후쿠오카·오사카·나고야·삿포로·오키나와)로 페리·고속선 운항 — 소요 5~20시간, 차량 반입 가능. 항공보다 저렴하지만 시간이 김',
+   aLink('https://www.rome2rio.com/s/'+encodeURIComponent('Busan')+'/'+encodeURIComponent(r.placeName),'부산발 교통편','#e8f5e9','#166534'));
+ }
+ if(distKm>6000)cards+='<div style="font-size:12px;color:#595959;margin-top:2px">💡 장거리 노선은 직항이 없을 수 있습니다 — 중동·유럽/미주 경유 노선이 일반적이며, Rome2Rio에서 경로 조합을 확인하세요.</div>';
+ return '<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:16px 18px;margin-bottom:12px">'
+  +'<div style="font-size:15px;font-weight:800;color:#0f766e;margin-bottom:4px">🚄 서울 → '+esc(r.placeName)+' 이동 방법</div>'
+  +'<div style="font-size:12px;color:#595959;margin-bottom:12px">Rome2Rio 방식의 수단별 비교 — 소요시간은 직선거리 기반 추정치입니다.</div>'
+  +'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px">'+cards+'</div></div>';
+}
+const TP_PROXY='https://jeju-cctv-proxy.jaehoonlee80.workers.dev/tp';
+const AIRN={'KE':'대한항공','OZ':'아시아나','LJ':'진에어','TW':'티웨이','BX':'에어부산','RS':'에어서울','7C':'제주항공','4V':'플라이강원','YP':'에어프레미아','MU':'중국동방','CA':'중국국제','CZ':'중국남방','HO':'준야오','MF':'샤먼항공','UO':'홍콩익스프레스','VJ':'비엣젯','BL':'파타항공','QH':'뱀부항공','FD':'타이에어아시아','DD':'노크에어','AK':'에어아시아','SL':'타이라이온','PG':'방콕항공','PR':'필리핀항공','5J':'세부퍼시픽','HU':'하이난항공','NH':'전일본공수','JL':'일본항공','SQ':'싱가포르항공','TK':'터키항공','TR':'터키항공','G9':'에어아라비아','FZ':'플라이두바이','QR':'카타르항공','EY':'에티하드','EK':'에미레이트','SV':'사우디아','AT':'모로코항공','TP':'타파항공','AF':'에어프랑스','KL':'KLM','LH':'루프트한자','LX':'스위스','OS':'오스트리아','IB':'이베리아','AZ':'알리탈리아','LO':'LOT폴란드','SK':'스칸디나비안','AY':'핀에어','SU':'아에로플로트','S7':'S7항공','BA':'영국항공','VS':'버진애틀랜틱','DL':'델타','AA':'아메리칸','UA':'유나이티드','AC':'에어캐나다','WS':'웨스트젯','B6':'젯블루','U2':'이지젯','FR':'라이언에어','W6':'위즈에어','VY':'부엘링','EI':'에어린가스','SN':'브뤼셀항공','UX':'에어유로파','EW':'유로윙스','DE':'콘도르','LA':'LATAM','AR':'아에로리네아스','AM':'아에로멕시코','AV':'아비앤카','CM':'코파항공','ET':'에티오피안항공','KQ':'케냐항공','SA':'남아공항공'};
+function aviaLink(o,d,dep,ret,pax){
+ const dd=s=>{const m=(s||'').match(/(\d{4})-(\d{2})-(\d{2})/);return m?m[3]+m[2]:''};
+ return 'https://www.aviasales.com/search/'+o+dd(dep)+d+(ret?dd(ret):'')+Math.max(1,pax||1)+'?currency=krw';
+}
+function tHM(iso){const m=(iso||'').match(/T(\d{2}):(\d{2})/);return m?m[1]+':'+m[2]:''}
+function mdHM(iso){const m=(iso||'').match(/(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/);return m?(+m[2])+'/'+(+m[3])+' '+m[4]+':'+m[5]:''}
+function dayGap(dep,ret){const a=(dep||'').slice(0,10),b=(ret||'').slice(0,10);if(!a||!b)return 0;return Math.round((new Date(b+'T00:00:00Z')-new Date(a+'T00:00:00Z'))/864e5)}
+async function loadFlightCard(queries){
+ const el=document.getElementById('tp-fp');if(!el)return;
+ const pax=Math.max(1,(+document.getElementById('tp-ad').value||1)+(+document.getElementById('tp-kd').value||0));
+ for(const q of queries){
+  try{
+   const r=await fetch(TP_PROXY+'?place='+encodeURIComponent(q));
+   const j=await r.json();
+   if(!j||!j.ok||(!j.prices||!j.prices.length)&&(!j.calendar||!j.calendar.length))continue;
+   const code=j.place.code;
+   const cal=(j.calendar||[]).slice().sort((a,b)=>(a.dep||a.date).localeCompare(b.dep||b.date));
+   const pr=(j.prices||[]).slice(0,4);
+   const rowA='display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:9px 12px;border:1px solid #eee;border-radius:10px;background:#fafafa;text-decoration:none;color:inherit;margin-bottom:6px';
+   let h='<div style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:16px 18px;margin-bottom:12px">'
+    +'<div style="font-size:15px;font-weight:800;color:#0f766e;margin-bottom:4px">✈️ 서울 → '+esc(j.place.name||q)+' 항공권</div>'
+    +'<div style="font-size:12px;color:#0f766e;background:#f0fdfa;border-radius:8px;padding:6px 10px;margin-bottom:12px">👇 아래 항목을 클릭하면 Aviasales에서 해당 날짜의 <b>실제 항공편(항공사·편명·출도착 시각·가격)</b>을 확인할 수 있습니다.</div>';
+   const firstDep=(cal[0]&&(cal[0].dep||cal[0].date||'').slice(0,7))||'';
+   const minP=cal.length?Math.min(...cal.map(c=>c.price)):(pr.length?Math.min(...pr.map(p=>p.price)):0);
+   const sugP=minP?Math.round(minP*0.9/10000)*10000:0;
+   const alUrl='/familytrip/tools/price-alert.html?place='+encodeURIComponent(j.place.name||q)
+    +(firstDep?'&dep='+firstDep:'')+(sugP?'&price='+sugP:'')+'&adults='+Math.max(1,(+document.getElementById('tp-ad').value||1))+'&kids='+(+document.getElementById('tp-kd').value||0);
+   h+='<div style="margin-bottom:12px"><a href="'+alUrl+'" style="display:inline-block;background:#0f766e;color:#fff;padding:9px 16px;border-radius:8px;font-weight:700;text-decoration:none;font-size:13px">🔔 이 노선 최저가 알림 설정 →</a>'
+    +(sugP?'<span style="font-size:11.5px;color:#595959;margin-left:8px">현재 최저가 대비 10% 낮은 목표가(₩'+sugP.toLocaleString()+'원)로 자동 입력됩니다</span>':'')
+    +'</div>';
+   if(cal.length){
+    h+='<div style="font-size:13px;font-weight:800;color:#334155;margin-bottom:6px">🗓️ 날짜별 최저가 — 출발일 기준 스케줄</div>';
+    cal.forEach(c=>{
+     const air=((c.airline&&(AIRN[c.airline]||c.airline))||'항공사 미정')+(c.flight?' '+c.flight:'');
+     const gap=dayGap(c.dep,c.ret);
+     const route=(mdHM(c.dep)||c.date)+' → '+(mdHM(c.ret)||'?')+(gap>0?' (+'+gap+'일)':'');
+     h+='<a href="'+aviaLink('SEL',code,c.dep||c.date,c.ret,pax)+'" target="_blank" rel="noopener" style="'+rowA+'">'
+      +'<span style="font-size:13px;font-weight:800;color:#0f766e;min-width:86px">'+esc(mdHM(c.dep).split(' ')[0]||c.date)+'</span>'
+      +'<span style="font-size:12px;color:#444;flex:1;min-width:150px">'+esc(air)+' · '+esc(route)+'</span>'
+      +'<span style="font-size:11.5px;color:#595959">경유 '+(c.transfers||0)+'회</span>'
+      +'<b style="font-size:14px;color:#b45309">'+c.price.toLocaleString()+'원</b>'
+      +'<span style="font-size:11px;color:#0f766e;font-weight:700">검색 →</span></a>';});}
+   if(pr.length){
+    h+='<div style="font-size:13px;font-weight:800;color:#334155;margin:14px 0 6px">💰 최근 실제 검색된 최저가</div>'
+     +'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px">';
+    pr.forEach(p=>{
+     h+='<a href="'+aviaLink('SEL',code,p.depart,p.ret,pax)+'" target="_blank" rel="noopener" style="display:block;background:#f8fafc;border:1px solid #eee;border-radius:10px;padding:10px 12px;text-decoration:none;color:inherit">'
+      +'<div style="font-size:16px;font-weight:800;color:#b45309">'+p.price.toLocaleString()+'원</div>'
+      +'<div style="font-size:11.5px;color:#666;margin-top:2px">'+p.depart+' ~ '+(p.ret||'편도')+'</div>'
+      +'<div style="font-size:11px;color:#999;margin-top:1px">'+(p.changes?'경유 '+p.changes+'회':'직항')+' · 약 '+p.hours+'시간'+(p.agency?' · '+esc(p.agency):'')+'</div></a>';});
+    h+='</div>';}
+   h+='<div style="font-size:11.5px;color:#94a3b8;margin-top:12px;line-height:1.6">ℹ️ '+esc(j.note||'최근 검색된 운임 기준')+' · IATA 코드 '+esc(code)+(j.place.country?' · '+esc(j.place.country):'')+' · 가격은 출발일·귀국일·인원('+pax+'명)에 따라 달라집니다.</div></div>';
+   el.innerHTML=h;return;
+  }catch(e){}
+ }
+ el.innerHTML='';
+}
+function loadMeta(r){
+ const el=document.getElementById('tp-meta');if(!el)return;
+ fetch('https://archive-api.open-meteo.com/v1/archive?latitude='+r.lat+'&longitude='+r.lon+'&start_date=2021-01-01&end_date=2023-12-31&daily=temperature_2m_max,temperature_2m_min,precipitation_sum&timezone=auto').then(x=>x.json()).then(d=>{
+  const tz=d.timezone||'UTC';
+  const off=(new Intl.DateTimeFormat('en',{timeZone:tz,timeZoneName:'longOffset'}).formatToParts(new Date()).find(p=>p.type==='timeZoneName')||{}).value||'';
+  const now=new Date().toLocaleTimeString('ko-KR',{timeZone:tz,hour:'2-digit',minute:'2-digit',hour12:false});
+  let season='';
+  if(d.daily&&d.daily.time&&d.daily.temperature_2m_max){
+   const agg={};d.daily.time.forEach((t,i)=>{const m=+t.slice(5,7);(agg[m]=agg[m]||{t:0,p:0,n:0});agg[m].t+=(d.daily.temperature_2m_max[i]||0);agg[m].p+=(d.daily.precipitation_sum[i]||0);agg[m].n++});
+   const sc=Object.keys(agg).map(m=>{const a=agg[m];return{m:+m,score:-(Math.abs(a.t/a.n-22)*1.5+(a.p/a.n)*10)}}).sort((a,b)=>b.score-a.score);
+   if(sc.length){const top=sc.slice(0,2).sort((a,b)=>a.m-b.m);season=' · 추천 시기 <b>'+top.map(x=>x.m+'월').join('·')+'</b>'}
+  }
+  el.innerHTML='<div style="background:#fff;border:1px solid #eee;border-radius:12px;padding:14px 18px;font-size:13px;color:#444;margin-bottom:12px">🕐 현지 시각 <b>'+now+'</b> ('+off+')'+season+'</div>';
+ }).catch(()=>{});
+}
+async function renderCustom(r){
+ const A=+document.getElementById('tp-ad').value,K=+document.getElementById('tp-kd').value;
+ const days=+document.getElementById('tp-days').value,style=document.getElementById('tp-style').value;
+ const ds=DSTYLE[style];let per=ds.per;
+ if(A+K>=5)per=Math.max(2,per-1);
+ if(days===1)per=Math.min(per+1,5);
+ const sights=rankCustom(r.items.slice(),style);
+ const isKR=r.lat>33&&r.lat<39.5&&r.lon>124&&r.lon<132.5;
+ const gq=encodeURIComponent(r.placeName+' 여행 코스');
+ let html='<div style="margin-top:22px">'
+  +'<div style="background:linear-gradient(135deg,#0f766e,#14b8a6);color:#fff;border-radius:14px;padding:18px 20px;margin-bottom:16px">'
+  +'<div style="font-size:20px;font-weight:800">'+esc(r.placeName)+' '+days+'일 코스 <span style="font-size:11px;font-weight:400;background:rgba(255,255,255,.2);padding:3px 8px;border-radius:10px;vertical-align:middle">🌐 웹 데이터 기반</span></div>'
+  +'<div style="font-size:13px;opacity:.9;margin-top:4px">'+esc(r.fullName||r.placeName)+' · 성인 '+A+'명'+(K?' · 소아 '+K+'명':'')+' · '+document.getElementById('tp-style').selectedOptions[0].textContent+' · '+ds.note+'</div>'
+  +'<div style="font-size:11.5px;opacity:.75;margin-top:6px">출처: OpenStreetMap · Wikipedia — 참고용 정보이며 상세 페이지가 아닌 실시간 검색 결과입니다.</div></div>';
+ if(r.intro&&r.intro.extract){
+  html+='<div style="background:#fff;border:1px solid #eee;border-radius:12px;padding:16px 18px;margin-bottom:12px">'
+   +'<div style="font-size:14px;font-weight:800;color:#0f766e;margin-bottom:8px">📖 '+esc(r.intro.title||r.placeName)+'</div>'
+   +(r.intro.img?'<img src="'+r.intro.img+'" loading="lazy" style="width:100%;max-height:200px;object-fit:cover;border-radius:8px;margin-bottom:8px" alt="">':'')
+   +'<div style="font-size:13px;color:#444;line-height:1.7">'+esc(r.intro.extract).slice(0,600)+'</div>'
+   +(r.intro.url?'<a href="'+r.intro.url+'" target="_blank" rel="noopener" style="font-size:12.5px;color:#0f766e;font-weight:700;text-decoration:none">위키백과에서 더 보기 →</a>':'')
+   +'<div class="wx" data-lat="'+r.lat+'" data-lon="'+r.lon+'" data-label="'+esc(r.placeName)+'" style="margin-top:10px"></div></div>';}
+ else{
+  html+='<div class="wx" data-lat="'+r.lat+'" data-lon="'+r.lon+'" data-label="'+esc(r.placeName)+'" style="background:#fff;border:1px solid #eee;border-radius:12px;padding:16px 18px;margin-bottom:12px"></div>';}
+ html+='<div id="tp-map" style="display:none;height:340px;border-radius:12px;margin-bottom:12px;border:1px solid #e5e7eb"></div><div id="tp-meta"></div>';
+ html+=transportCard(r,isKR);
+ html+='<div id="tp-fp"></div>';
+ if(!sights.length){
+  html+='<div style="background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:14px 18px;font-size:13.5px;margin-bottom:12px">'
+   +'이 지역의 위키백과 기반 명소 데이터를 충분히 가져오지 못했습니다. 아래 링크로 직접 검색해 보세요.</div>';}
+ const need=days*per,cyc=[];
+ if(sights.length)for(let i=0;i<need;i++)cyc.push(sights[i%sights.length]);
+ const used=[];cyc.forEach(s=>{if(s&&!used.includes(s))used.push(s)});
+ await Promise.all(used.slice(0,16).map(async s=>{if(s.lang!=='ko'){const tr=await koTranslate(s);if(tr!==s)Object.assign(s,tr)}}));
+ const dayItems=[];let prevEnd=null;
+ for(let d=0;d<days;d++){
+  const st=prevEnd||{lat:r.lat,lon:r.lon};
+  const ord=nnOrder(cyc.slice(d*per,(d+1)*per),st.lat,st.lon);
+  dayItems.push(ord);
+  const last=ord.filter(s=>typeof s.lat==='number'&&typeof s.lon==='number').pop();
+  if(last)prevEnd={lat:last.lat,lon:last.lon};
+ }
+ for(let d=0;d<days;d++){
+  const items=dayItems[d];
+  html+='<div style="background:#fff;border:1px solid #eee;border-radius:12px;padding:16px 18px;margin-bottom:12px">'
+   +'<div style="font-size:15px;font-weight:800;color:#0f766e;margin-bottom:10px">DAY '+(d+1)+(days===1?' · 당일치기':'')+'</div>';
+  items.forEach((s,j)=>{
+   const slot=j===0?'☀️ 오전':(j===1?'🌤️ 오후':'🌆 오후 늦게');
+   const q=encodeURIComponent(s.name+' '+r.placeName);
+   html+='<details style="margin-bottom:10px;border:1px solid #eee;border-radius:10px;padding:10px 14px;background:#fafafa">'
+    +'<summary style="cursor:pointer;font-size:14.5px;font-weight:700;list-style:none">'+slot+' — '+esc(s.name)+' <span style="font-size:11px;color:#595959;font-weight:400">'+(s.dist<1000?'':(s.dist/1000).toFixed(1)+'km · ')+'▸ 클릭하면 상세 정보</span></summary>'
+    +'<div style="font-size:12.5px;color:#444;line-height:1.7;margin:8px 0 0 4px">'
+    +(s.img?'<img src="'+s.img+'" loading="lazy" style="width:100%;max-height:190px;object-fit:cover;border-radius:8px;margin-bottom:8px" alt="'+esc(s.name)+'">':'')
+    +(s.desc?'<p style="margin:0 0 8px">'+esc(s.desc)+'</p>':'')
+    +'<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px">'
+    +'<a href="'+s.url+'" target="_blank" rel="noopener" style="font-size:12px;background:#e8f5e9;color:#166534;padding:4px 10px;border-radius:14px;text-decoration:none;font-weight:600">📖 위키백과</a>'
+    +'🎫 예매·투어'
+    +(isKR?:'')
+    +'</div></div></details>';});
+  html+='</div>';}
+ if(r.alts&&r.alts.length>1&&r.items.length<6){
+  html+='<div style="background:#fff;border:1px solid #fde68a;border-radius:12px;padding:14px 18px;font-size:13px;margin-bottom:12px">🔍 명소 정보가 적습니다. 혹시 다른 지역을 찾으시나요? '
+   +r.alts.map(a=>'<button class="tp-alt" data-q="'+esc(a.fullName)+'" style="margin:4px 4px 0 0;padding:6px 12px;border:1px solid #f59e0b;border-radius:16px;background:#fffbeb;color:#92400e;font-size:12.5px;cursor:pointer;font-weight:600">'+esc(a.placeName)+(a.n?' · '+a.n+'곳':'')+'</button>').join('')+'</div>';}
+ html+='<div style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:12px;padding:14px 18px;font-size:13px;margin-bottom:12px">'
+  +'<b>📌 '+esc(r.placeName)+' 팁</b><ul style="margin:6px 0 0 18px">'
+  +'<li>위키백과·OpenStreetMap 기반 자동 생성 코스입니다 — 방문 전 각 명소 상세 페이지에서 위치와 교통 정보를 확인하세요.</li>'
+  +'<li>날씨는 위 지역 좌표 기준 실시간 예보입니다. 지도는 방문 동선 순서대로 번호가 매겨져 있습니다.</li></ul></div>';
+ html+='<div style="display:flex;gap:10px;flex-wrap:wrap">'
+  +(isKR?'<a href="/familytrip/live/korea-cctv.html" style="background:#fff;border:1px solid #d1d5db;padding:10px 18px;border-radius:8px;font-weight:700;color:#374151;text-decoration:none;font-size:14px">📹 실시간 CCTV →</a>':'')
+  +'🚄 서울→'+esc(r.placeName)+' 교통편 검색 →'
+  +'<a href="'+costUrl([r.placeName,r.fullName],days,A,K)+'" style="background:#fff;border:1px solid #d1d5db;padding:10px 18px;border-radius:8px;font-weight:700;color:#374151;text-decoration:none;font-size:14px">경비 계산기 →</a>'
+  +'<a href="/familytrip/tools/packing-checklist.html" style="background:#fff;border:1px solid #d1d5db;padding:10px 18px;border-radius:8px;font-weight:700;color:#374151;text-decoration:none;font-size:14px">짐싸기 리스트 →</a></div></div>';
+ document.getElementById('tp-out').innerHTML=html;
+ document.querySelectorAll('#tp-out .wx').forEach(el=>{if(window.mountWx)window.mountWx(el)});
+ initMap(r,dayItems);
+ loadMeta(r);
+ document.querySelectorAll('.tp-alt').forEach(b=>{b.onclick=()=>{document.getElementById('tp-custom').value=b.dataset.q;go()}});
+ document.getElementById('tp-out').scrollIntoView({behavior:'smooth'});
+ loadFlightCard([r.placeName,r.fullName].filter((v,i,a)=>v&&a.indexOf(v)===i));
+}
+async function go(){
+ const cq=(document.getElementById('tp-custom').value||'').trim();
+ if(cq){
+  const hit=TRIP_CITIES.find(x=>x.n===cq||x.en.toLowerCase()===cq.toLowerCase());
+  if(hit){sel.value=hit.n;goDB();return}
+  document.getElementById('tp-out').innerHTML='<div style="margin-top:22px;background:#f0fdfa;border:1px solid #99e5d8;border-radius:12px;padding:18px;font-size:14px;color:#0f766e">🌐 「'+esc(cq)+'」 위치와 주변 명소 정보를 검색하고 있습니다… (지역이 넓거나 후보가 여러 개면 20~30초 걸릴 수 있습니다)</div>';
+  const r=await resolveCustom(cq);
+  if(r.error){document.getElementById('tp-out').innerHTML='<div style="margin-top:22px;background:#fef2f2;border:1px solid #fecaca;border-radius:12px;padding:16px 18px;color:#991b1b;font-size:14px">'+r.error+'</div>';return}
+  await renderCustom(r);return;
+ }
+ goDB();
+}
+document.getElementById('tp-go').onclick=go;
+</script>
+<div class="page-foot" style="margin-top:40px;padding-top:16px;border-top:1px solid #eee;font-size:12.5px;color:#767676">최종 업데이트: 2026-11-24 · 정보 출처: 각 페이지에 명시된 공식 채널·공공기관·관광공사 공개 자료</div><div class="rel-box" style="margin-top:36px;padding-top:16px;border-top:1px solid #eee"><h2 style="font-size:17px">관련 콘텐츠</h2><ul><li style="margin:4px 0"><a href="/familytrip/tools/airport-transfer.html">공항→시내 교통 비교기 — 인원·짐에 맞는 최적 교통수단</a></li><li style="margin:4px 0"><a href="/familytrip/tools/currency-converter.html">여행 환율 계산기 — 실시간 환율로 여행 경비 즉시 환산</a></li><li style="margin:4px 0"><a href="/familytrip/tools/family-cost-calculator.html">가족여행 경비 계산기 — 지역·인원·일정·예산 범위로 총예산 자동 예측</a></li></ul></div></main>
+<footer>
+  온 가족 여행 연구소 — 가족과 함께하는 여행 정보<br>
+  이 페이지는 제휴 링크를 포함할 수 있으며, 예약 시 수수료가 발생할 수 있습니다.<br>
+  <a href="/familytrip/privacy.html" style="color:#9ca3af">개인정보처리방침</a> ·
+  <a href="/familytrip/terms.html" style="color:#9ca3af">이용약관</a> ·
+  문의: (준비 중)
+</footer>
+<script src="/familytrip/live/lightbox.js"></script>
+<script src="/familytrip/live/weather.js"></script>
+</body>
+</html>

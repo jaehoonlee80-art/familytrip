@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>전국 맛집 지도 — 한국관광공사 등록 음식점 3,500+곳</title>
+<meta name="description" content="한국관광공사 TourAPI 음식점 데이터 기반 전국 등록 맛집 검색. 지역·음식 종류별 필터, 지도 위치, 전화번호 확인.">
+<link rel="canonical" href="https://jaehoonlee80-art.github.io/familytrip/korea/restaurants.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="전국 맛집 지도 — 한국관광공사 등록 음식점 3,500+곳">
+<meta property="og:description" content="한국관광공사 TourAPI 음식점 데이터 기반 전국 등록 맛집 검색. 지역·음식 종류별 필터, 지도 위치, 전화번호 확인.">
+<meta property="og:url" content="https://jaehoonlee80-art.github.io/familytrip/korea/restaurants.html">
+<meta property="og:image" content="https://jaehoonlee80-art.github.io/familytrip/assets/og-main.jpg">
+<meta property="og:site_name" content="온 가족 여행 연구소">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="전국 맛집 지도 — 한국관광공사 등록 음식점 3,500+곳">
+<meta name="twitter:description" content="한국관광공사 TourAPI 음식점 데이터 기반 전국 등록 맛집 검색. 지역·음식 종류별 필터, 지도 위치, 전화번호 확인.">
+<meta name="twitter:image" content="https://jaehoonlee80-art.github.io/familytrip/assets/og-main.jpg">
+<link rel="icon" href="/familytrip/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/familytrip/assets/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/familytrip/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/familytrip/assets/site.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="/familytrip/">온 가족 여행 연구소</a>
+  <nav>
+    <a href="/familytrip/tripfinder.html">내 여행 찾아줌</a>
+    <a href="/familytrip/live.html">실시간 카메라</a>
+    <a href="/familytrip/cities.html">세계 도시 100</a>
+    <a href="/familytrip/places.html">가볼만한 곳</a>
+    <a href="/familytrip/korea.html">한국 여행</a>
+  </nav>
+</header>
+<main><div class="meta">한국 여행 · 2026-11-23</div><h1>전국 맛집 지도 — 한국관광공사 등록 음식점 3,500+곳</h1><p>한국관광공사 <strong>TourAPI</strong>에 등록된 전국 음식점 <strong>3,565곳</strong>을 모았습니다. 지역과 음식 종류로 필터링하고 지도에서 위치를 확인할 수 있습니다.</p>
+<blockquote>
+<p>각 음식점의 주소·전화·분류는 공식 등록 정보입니다. 영업시간·메뉴는 변동되므로 방문 전 전화 확인을 권장합니다.</p>
+</blockquote>
+<p>
+<input id="rq" type="search" placeholder="맛집 이름·주소 검색 (예: 을지로, 흑백요리사, 회센터)" style="width:100%;padding:11px;border:1px solid #ddd;border-radius:8px;font-size:15px">
+<select id="rsido" style="padding:8px;border:1px solid #ddd;border-radius:8px;font-size:14px;margin-top:8px"><option value="">전국</option></select>
+<select id="rcat" style="padding:8px;border:1px solid #ddd;border-radius:8px;font-size:14px;margin-top:8px"><option value="">전체 종류</option></select>
+<span id="rcount" style="font-size:13px;color:#888;margin-left:10px"></span>
+</p>
+<div id="rmap" style="height:360px;border-radius:12px;margin:12px 0"></div>
+<div id="rgrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px"></div>
+
+<script src="restaurants-data.js"></script>
+<p><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous"></p>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
+<script>
+(function(){
+const RS=window.REST||[];
+const sS=document.getElementById('rsido'),sC=document.getElementById('rcat');
+[...new Set(RS.map(r=>r.s))].sort().forEach(s=>{const o=document.createElement('option');o.value=s;o.textContent=s+' ('+RS.filter(r=>r.s===s).length+')';sS.appendChild(o);});
+[...new Set(RS.map(r=>r.cat))].sort().forEach(s=>{const o=document.createElement('option');o.value=s;o.textContent=s; sC.appendChild(o);});
+function esc(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
+let map=null,marks=[];
+function render(){
+ const q=document.getElementById('rq').value.trim();
+ const s=sS.value,c=sC.value;
+ const list=RS.filter(r=>(!s||r.s===s)&&(!c||r.cat===c)&&(!q||(r.n+r.a).includes(q)));
+ document.getElementById('rcount').textContent=list.length+'곳';
+ document.getElementById('rgrid').innerHTML=list.slice(0,300).map(r=>
+  '<a class="card" href="rst-'+r.id+'.html" style="display:block"><div class="body">'
+  +(r.img?'<img src="'+esc(r.img)+'" loading="lazy" style="width:100%;height:130px;object-fit:cover;border-radius:8px;margin-bottom:8px" onerror="this.style.display=\'none\'">':'')
+  +'<h3 style="font-size:15px;margin:0 0 4px">'+esc(r.n)+' <span class="badge">'+esc(r.s)+'</span></h3>'
+  +'<p style="font-size:12px;color:#888;margin:2px 0">'+esc(r.cat)+(r.tel?' · '+esc(r.tel):'')+'</p>'
+  +'<p style="font-size:12px;color:#555;margin:4px 0">📍 '+esc(r.a)+'</p>'
+  +'<p style="font-size:12px;color:#0f766e;margin:4px 0 0">클릭하면 상세 정보·사진·가는 법 →</p>'
+  +'</div></a>').join('')+(list.length>300?'<p style="grid-column:1/-1;color:#888;font-size:13px">검색 조건을 좁혀주세요 ('+list.length+'곳 중 300곳 표시).</p>':'');
+ drawMap(list);
+}
+function drawMap(list){
+ const el=document.getElementById('rmap');
+ if(!window.L){el.innerHTML='<p style="padding:16px;color:#888">지도를 불러오는 중…</p>';return;}
+ if(!map){map=L.map('rmap').setView([36.3,127.9],7);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap'}).addTo(map);}
+ marks.forEach(m=>map.removeLayer(m));marks=[];
+ const show=list.slice(0,500);
+ show.forEach(r=>{const m=L.circleMarker([r.lat,r.lon],{radius:4,color:'#dc2626',weight:1,fillColor:'#dc2626',fillOpacity:.5}).addTo(map);
+  m.on('click',()=>{location.href='rst-'+r.id+'.html';});marks.push(m);});
+ if(show.length===1)map.setView([show[0].lat,show[0].lon],13);
+ else if(show.length>1){const b=L.latLngBounds(show.map(r=>[r.lat,r.lon]));if(b.isValid())map.fitBounds(b.pad(0.05));}
+}
+['rq','rsido','rcat'].forEach(id=>document.getElementById(id).addEventListener('input',render));
+render();
+})();
+</script>
+
+<h2>데이터 안내</h2>
+<ul>
+<li>출처: 한국관광공사 TourAPI 음식점(categoryId) 등록 정보</li>
+<li>이 목록은 <strong>관광공사에 등록된 음식점</strong> 기준입니다 — 모든 맛집이 아니라 공인 관광 음식점 위주입니다</li>
+<li>지역 축제·시장 먹거리는 <a href="markets.html">전통시장 페이지</a>에서 볼 수 있습니다</li>
+</ul>
+<h2>함께 보기</h2>
+<ul>
+<li><a href="destinations.html">전국 관광지 지도</a></li>
+<li><a href="markets.html">전통시장 1,439곳</a></li>
+<li><a href="transport.html">한국 여행 교통</a></li>
+</ul>
+<div class="page-foot" style="margin-top:40px;padding-top:16px;border-top:1px solid #eee;font-size:12.5px;color:#767676">최종 업데이트: 2026-11-23 · 정보 출처: 각 페이지에 명시된 공식 채널·공공기관·관광공사 공개 자료</div><div class="rel-box" style="margin-top:36px;padding-top:16px;border-top:1px solid #eee"><h2 style="font-size:17px">관련 콘텐츠</h2><ul><li style="margin:4px 0"><a href="/familytrip/korea/airports.html">한국 공항 가이드 — 전국 공항별 시내 이동 방법·비용 비교</a></li><li style="margin:4px 0"><a href="/familytrip/korea/area-busan.html">부산 여행지 — 시군구별 관광지 23곳</a></li><li style="margin:4px 0"><a href="/familytrip/korea/area-chungbuk.html">충북 여행지 — 시군구별 관광지 24곳</a></li></ul></div></main>
+<footer>
+  온 가족 여행 연구소 — 가족과 함께하는 여행 정보<br>
+  이 페이지는 제휴 링크를 포함할 수 있으며, 예약 시 수수료가 발생할 수 있습니다.<br>
+  <a href="/familytrip/privacy.html" style="color:#9ca3af">개인정보처리방침</a> ·
+  <a href="/familytrip/terms.html" style="color:#9ca3af">이용약관</a> ·
+  문의: (준비 중)
+</footer>
+<script src="/familytrip/live/lightbox.js"></script>
+<script src="/familytrip/live/weather.js"></script>
+</body>
+</html>

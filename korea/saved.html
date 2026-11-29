@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>저장한 카메라 — 내가 찜한 실시간 화면 모아보기</title>
+<meta name="description" content="해변 카메라 등 마음에 드는 실시간 CCTV를 저장해 두고 한곳에서 모아보는 페이지입니다.">
+<link rel="canonical" href="https://jaehoonlee80-art.github.io/familytrip/korea/saved.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="저장한 카메라 — 내가 찜한 실시간 화면 모아보기">
+<meta property="og:description" content="해변 카메라 등 마음에 드는 실시간 CCTV를 저장해 두고 한곳에서 모아보는 페이지입니다.">
+<meta property="og:url" content="https://jaehoonlee80-art.github.io/familytrip/korea/saved.html">
+<meta property="og:image" content="https://jaehoonlee80-art.github.io/familytrip/assets/og-main.jpg">
+<meta property="og:site_name" content="온 가족 여행 연구소">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="저장한 카메라 — 내가 찜한 실시간 화면 모아보기">
+<meta name="twitter:description" content="해변 카메라 등 마음에 드는 실시간 CCTV를 저장해 두고 한곳에서 모아보는 페이지입니다.">
+<meta name="twitter:image" content="https://jaehoonlee80-art.github.io/familytrip/assets/og-main.jpg">
+<link rel="icon" href="/familytrip/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/familytrip/assets/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/familytrip/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/familytrip/assets/site.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="/familytrip/">온 가족 여행 연구소</a>
+  <nav>
+    <a href="/familytrip/tripfinder.html">내 여행 찾아줌</a>
+    <a href="/familytrip/live.html">실시간 카메라</a>
+    <a href="/familytrip/cities.html">세계 도시 100</a>
+    <a href="/familytrip/places.html">가볼만한 곳</a>
+    <a href="/familytrip/korea.html">한국 여행</a>
+  </nav>
+</header>
+<main><div class="meta">한국 여행 · 2026-11-24</div><h1>저장한 카메라 — 내가 찜한 실시간 화면 모아보기</h1><p>각 카메라의 ☆ 버튼으로 저장한 화면을 모아 보는 페이지입니다. 저장은 이 브라우저의 <code>localStorage</code>에 기록되어 <strong>기기·브라우저를 바꾸지 않는 한 영구적으로 유지</strong>됩니다.</p>
+<div id="saved-wall" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin:20px 0"></div>
+<p id="saved-empty" style="display:none;color:#595959">저장한 카메라가 없습니다. <a href="../korea/beach-cams.html">전국 해변 카메라</a>에서 ☆ 버튼을 눌러 저장해 보세요.</p>
+<p style="color:#595959;font-size:13px">※ 저장한 카메라는 최대 5분 주기 스냅샷입니다. 끊김 없는 실시간 영상은 각 카메라 상세 페이지의 공식 링크에 있습니다.</p>
+
+<script>
+const BP='../';
+const SKEY='kr_saved_cams';
+function getSaved(){try{return JSON.parse(localStorage.getItem(SKEY)||'[]')}catch(e){return[]}}
+function paint(){
+ const w=document.getElementById('saved-wall');
+ const a=getSaved();
+ document.getElementById('saved-empty').style.display=a.length?'none':'block';
+ w.innerHTML=a.map(c=>{
+  const img=BP+c.snap+'?t='+Date.now();
+  return '<div class="card" style="padding:0;overflow:hidden">'
+   +'<a href="'+BP+c.page+'" style="display:block;position:relative">'
+   +'<img src="'+img+'" loading="lazy" alt="'+c.name+' 실시간" style="width:100%;aspect-ratio:4/3;object-fit:cover;background:#111">'
+   +'<span style="position:absolute;top:8px;left:8px;background:rgba(0,0,0,.65);color:#fff;font-size:11px;padding:3px 8px;border-radius:8px">'+(c.sido||c.region||'')+'</span>'
+   +'<span style="position:absolute;bottom:8px;left:8px;background:rgba(0,0,0,.65);color:#fff;font-size:12px;padding:3px 8px;border-radius:8px">'+c.name+' LIVE</span></a>'
+   +'<div class="body" style="display:flex;justify-content:space-between;align-items:center">'
+   +'<p style="font-size:13px;color:#555;margin:0">'+c.region+'<br><a href="'+BP+c.page+'">상세·실시간 →</a></p>'
+   +'<button onclick="unsave(\''+c.id+'\')" style="border:1px solid #fecaca;background:#fff;color:#b91c1c;border-radius:6px;padding:5px 10px;font-size:12px;cursor:pointer;white-space:nowrap">삭제</button></div></div>';
+ }).join('')||'';
+ setInterval(()=>{document.querySelectorAll('#saved-wall img').forEach(i=>{i.src=i.src.replace(/t=\d+/,'t='+Date.now());});},300000);
+}
+function unsave(id){
+ const a=getSaved().filter(x=>x.id!==id);
+ localStorage.setItem(SKEY,JSON.stringify(a));paint();
+}
+paint();
+</script>
+<div class="page-foot" style="margin-top:40px;padding-top:16px;border-top:1px solid #eee;font-size:12.5px;color:#767676">최종 업데이트: 2026-11-24 · 정보 출처: 각 페이지에 명시된 공식 채널·공공기관·관광공사 공개 자료</div><div class="rel-box" style="margin-top:36px;padding-top:16px;border-top:1px solid #eee"><h2 style="font-size:17px">관련 콘텐츠</h2><ul><li style="margin:4px 0"><a href="/familytrip/korea/airports.html">한국 공항 가이드 — 전국 공항별 시내 이동 방법·비용 비교</a></li><li style="margin:4px 0"><a href="/familytrip/korea/area-busan.html">부산 여행지 — 시군구별 관광지 23곳</a></li><li style="margin:4px 0"><a href="/familytrip/korea/area-chungbuk.html">충북 여행지 — 시군구별 관광지 24곳</a></li></ul></div></main>
+<footer>
+  온 가족 여행 연구소 — 가족과 함께하는 여행 정보<br>
+  이 페이지는 제휴 링크를 포함할 수 있으며, 예약 시 수수료가 발생할 수 있습니다.<br>
+  <a href="/familytrip/privacy.html" style="color:#9ca3af">개인정보처리방침</a> ·
+  <a href="/familytrip/terms.html" style="color:#9ca3af">이용약관</a> ·
+  문의: (준비 중)
+</footer>
+<script src="/familytrip/live/lightbox.js"></script>
+<script src="/familytrip/live/weather.js"></script>
+</body>
+</html>

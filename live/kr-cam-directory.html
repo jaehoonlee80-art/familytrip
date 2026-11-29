@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>한국 실시간 카메라 디렉토리 — 산·바다·제주 공공 CCTV 190곳 지도</title>
+<meta name="description" content="국립공원·연안포털·지자체·KBS 재난포털 등 공공기관 실시간 카메라 190곳을 지도와 카테고리 탭으로 탐색. 마커를 클릭하면 바로 실시간 화면이 열립니다.">
+<link rel="canonical" href="https://jaehoonlee80-art.github.io/familytrip/live/kr-cam-directory.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="한국 실시간 카메라 디렉토리 — 산·바다·제주 공공 CCTV 190곳 지도">
+<meta property="og:description" content="국립공원·연안포털·지자체·KBS 재난포털 등 공공기관 실시간 카메라 190곳을 지도와 카테고리 탭으로 탐색. 마커를 클릭하면 바로 실시간 화면이 열립니다.">
+<meta property="og:url" content="https://jaehoonlee80-art.github.io/familytrip/live/kr-cam-directory.html">
+<meta property="og:image" content="https://jaehoonlee80-art.github.io/familytrip/assets/og-main.jpg">
+<meta property="og:site_name" content="온 가족 여행 연구소">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="한국 실시간 카메라 디렉토리 — 산·바다·제주 공공 CCTV 190곳 지도">
+<meta name="twitter:description" content="국립공원·연안포털·지자체·KBS 재난포털 등 공공기관 실시간 카메라 190곳을 지도와 카테고리 탭으로 탐색. 마커를 클릭하면 바로 실시간 화면이 열립니다.">
+<meta name="twitter:image" content="https://jaehoonlee80-art.github.io/familytrip/assets/og-main.jpg">
+<link rel="icon" href="/familytrip/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/familytrip/assets/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/familytrip/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/familytrip/assets/site.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="/familytrip/">온 가족 여행 연구소</a>
+  <nav>
+    <a href="/familytrip/tripfinder.html">내 여행 찾아줌</a>
+    <a href="/familytrip/live.html">실시간 카메라</a>
+    <a href="/familytrip/cities.html">세계 도시 100</a>
+    <a href="/familytrip/places.html">가볼만한 곳</a>
+    <a href="/familytrip/korea.html">한국 여행</a>
+  </nav>
+</header>
+<main><div class="meta">실시간 카메라 · 2026-11-26</div><h1>한국 실시간 카메라 디렉토리 — 산·바다·제주 공공 CCTV 190곳 지도</h1><p><link rel="stylesheet" href="/familytrip/lib/leaflet.css"></p>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.18/dist/hls.min.js" integrity="sha384-R2JqybiEexSXz60H6Zz28MdsqWWnMQlP+NDb7nIhDHWxx6sM7Otw7OWCq9EBCPsz" crossorigin="anonymous"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Pretendard','Malgun Gothic',system-ui,sans-serif;background:#f6f4ef;color:#2b2b2b;line-height:1.6}
+a{color:#2563eb;text-decoration:none}
+header{background:#fff;border-bottom:1px solid #eee;padding:12px 5%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:900}
+header .logo{font-weight:800;font-size:19px;color:#0f766e}
+nav a{margin-left:16px;font-size:13px;color:#555}
+main{max-width:1400px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin-bottom:4px}
+.sub{color:#595959;font-size:13px;margin-bottom:10px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{border:1px solid #ddd;background:#fff;border-radius:18px;padding:6px 14px;font-size:12.5px;cursor:pointer;color:#444}
+.tabs button.on{background:#0f766e;color:#fff;border-color:#0f766e}
+#map{height:calc(100vh - 210px);min-height:480px;border-radius:14px;border:1px solid #e5e0d8;z-index:1}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:#666;margin-top:8px;align-items:center}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px}
+.count{font-size:12px;color:#999;margin-left:auto}
+/* 카메라 뷰어 모달 */
+#lmodal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:2000;align-items:center;justify-content:center;padding:18px}
+#lmodal.open{display:flex}
+.lm-card{background:#111;border-radius:14px;overflow:hidden;width:min(960px,100%);max-height:92vh;display:flex;flex-direction:column}
+.lm-hd{display:flex;align-items:center;gap:10px;padding:10px 14px;color:#fff;background:#1c1c1c}
+.lm-hd .nm{font-weight:700;font-size:15px}
+.lm-hd .meta{font-size:11.5px;color:#999}
+.lm-hd .sp{flex:1}
+.lm-hd a{color:#7dd3fc;font-size:12px;white-space:nowrap}
+.lm-x{background:none;border:0;color:#fff;font-size:22px;cursor:pointer;line-height:1;padding:0 4px}
+.lm-bd{position:relative;background:#000;flex:1;min-height:280px;display:flex;align-items:center;justify-content:center}
+.lm-bd video,.lm-bd img{display:block;width:100%;max-height:68vh;object-fit:contain;background:#000}
+.lm-bd .ph{color:#aaa;font-size:13px;padding:40px;text-align:center}
+.lm-bd .ph a{color:#7dd3fc}
+.lm-ft{padding:8px 14px;color:#595959;font-size:11.5px;background:#1c1c1c;display:flex;justify-content:space-between;gap:8px}
+.lm-snap{position:absolute;left:10px;top:10px;background:rgba(0,0,0,.6);color:#fff;font-size:10.5px;padding:3px 8px;border-radius:6px;z-index:2}
+@media(max-width:700px){#map{height:calc(100vh - 240px)}.lm-hd{flex-wrap:wrap;row-gap:4px}.lm-hd .nm{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.lm-hd a{font-size:11px}.tabs button{padding:5px 10px;font-size:11.5px}.bar{flex-wrap:wrap}}
+@media(max-width:400px){#lmodal{padding:0}.lm-card{width:100%;max-height:100vh;border-radius:0}.lm-bd video,.lm-bd img{max-height:100vh}}
+footer{background:#1f2937;color:#9ca3af;text-align:center;padding:20px;font-size:12.5px}
+</style>
+<script src="/familytrip/lib/leaflet.js"></script>
+
+<main>
+<h1>📷 한국 실시간 카메라 디렉토리</h1>
+<p class="sub">공공기관 카메라 <strong id="total">190</strong>곳 — 마커를 클릭하면 바로 실시간 화면이 열립니다.</p>
+<div class="bar">
+  <div class="tabs" id="tabs"></div>
+</div>
+<div id="map"></div>
+<div class="legend">
+  <span><i class="dot" style="background:#0f766e"></i>제주</span>
+  <span><i class="dot" style="background:#7c3aed"></i>산·등산</span>
+  <span><i class="dot" style="background:#0284c7"></i>해안·바다</span>
+  <span><i class="dot" style="background:#65a30d"></i>하천</span>
+  <span><i class="dot" style="background:#dc2626"></i>도시·기타</span>
+  <span class="count" id="mapcount"></span>
+</div>
+<p class="sub" style="margin-top:10px"><a href="../live.html">← 카메라 메뉴 목록으로 보기</a></p>
+<div class="rel-box" style="margin-top:36px;padding-top:16px;border-top:1px solid #eee"><h2 style="font-size:17px">관련 콘텐츠</h2><ul><li style="margin:4px 0"><a href="/familytrip/live/airport-port-cctv.html">공항·항만 실시간 CCTV — 인천공항·인천항 라이브</a></li><li style="margin:4px 0"><a href="/familytrip/live/cctv-map.html">전국 CCTV 지도 — 한국 공공 카메라 800+ 실시간 위치 검색</a></li><li style="margin:4px 0"><a href="/familytrip/live/daegu-cctv.html">대구 실시간 CCTV — 전역 186개 라이브</a></li></ul></div></main>
+
+<div id="lmodal" role="dialog" aria-modal="true" aria-label="카메라 실시간 화면"><div class="lm-card">
+  <div class="lm-hd"><span class="nm" id="lm-name"></span><span class="meta" id="lm-meta"></span><span class="sp"></span>
+    <a id="lm-official" href="#" target="_blank" rel="noopener">공식 페이지 ↗</a>
+    <button class="lm-x" id="lm-x">✕</button></div>
+  <div class="lm-bd" id="lm-bd"></div>
+  <div class="lm-ft"><span id="lm-src"></span><span id="lm-note"></span></div>
+</div></div>
+
+<script>
+const PROXY='https://jeju-cctv-proxy.jaehoonlee80.workers.dev';
+const KF='https://coast.mof.go.kr/serviceGateway.jsp?'+encodeURIComponent('http://10.176.62.134:9001/tilemapApi.do?url=');
+const KF_IMG=u=>KF+encodeURIComponent('http://220.95.232.18:8080/img/'+u+'_0.jpg');
+const SNAP='cams/';
+const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const TABS=[
+ {id:'all',label:'전체',test:()=>true},
+ {id:'jeju',label:'제주',test:c=>c.region_id==='jeju'||['jejusi-wave','jeju-danger','seogwipo','hallasan'].includes(c.src)},
+ {id:'mountain',label:'산·등산',test:c=>c.cats.some(x=>['mountain','national-park','hiking'].includes(x))},
+ {id:'coast',label:'해안·바다',test:c=>c.cats.some(x=>['coast','beach'].includes(x))},
+ {id:'river',label:'하천·강',test:c=>c.cats.includes('river')},
+ {id:'city',label:'도시·기타',test:c=>!['jeju','mountain','coast','river'].some(t=>TABS.find(x=>x.id===t).test(c))||c.cats.includes('city')},
+];
+let CAMS=[],MAP,MARKERS={},KBS={};
+const CAT_COLOR={jeju:'#0f766e',mountain:'#7c3aed',coast:'#0284c7',river:'#65a30d',city:'#dc2626'};
+function camColor(c){
+ if(c.region_id==='jeju'||['jejusi-wave','jeju-danger','seogwipo','hallasan'].includes(c.src))return CAT_COLOR.jeju;
+ if(c.cats.some(x=>['mountain','national-park','hiking'].includes(x)))return CAT_COLOR.mountain;
+ if(c.cats.some(x=>['coast','beach'].includes(x)))return CAT_COLOR.coast;
+ if(c.cats.includes('river'))return CAT_COLOR.river;
+ return CAT_COLOR.city;
+}
+function tabsHTML(){
+ document.getElementById('tabs').innerHTML=TABS.map(t=>'<button data-t="'+t.id+'" class="'+(t.id==='all'?'on':'')+'">'+t.label+'</button>').join('');
+ document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+  render(b.dataset.t);
+ });
+}
+function inTab(c,tid){return TABS.find(t=>t.id===tid).test(c);}
+function render(tid){
+ const list=CAMS.filter(c=>inTab(c,tid));
+ document.getElementById('mapcount').textContent='표시 중 '+list.length+'개';
+ Object.values(MARKERS).forEach(m=>MAP.removeLayer(m));MARKERS={};
+ list.forEach(c=>{
+  const m=L.circleMarker([c.lat,c.lon],{radius:8,color:'#fff',weight:1.5,fillColor:camColor(c),fillOpacity:.92}).addTo(MAP);
+  m.bindPopup('<div style="min-width:150px"><b>'+esc(c.short)+'</b><br><span style="color:#666;font-size:11px">'+esc(c.region)+(c.approx?' · 위치 추정':'')+'</span><br><a href="javascript:void(0)" onclick="showCam(\''+c.id+'\');return false;" style="color:#0284c7;font-weight:700">▶ 실시간 보기</a></div>',{closeButton:false});
+  m.on('click',()=>showCam(c.id));
+  MARKERS[c.id]=m;
+ });
+ if(list.length&&tid!=='all'){const g=L.latLngBounds(list.map(c=>[c.lat,c.lon]));MAP.fitBounds(g.pad(0.15));}
+}
+// ── 카메라 뷰어 ──
+function showCam(id){
+ const c=CAMS.find(x=>x.id===id);if(!c)return;
+ document.getElementById('lm-name').textContent=c.short;
+ document.getElementById('lm-meta').textContent=c.region+(c.approx?' · 위치 추정':'');
+ document.getElementById('lm-official').href=c.official;
+ document.getElementById('lm-src').textContent=c.source||'';
+ document.getElementById('lm-note').textContent='';
+ const bd=document.getElementById('lm-bd');
+ bd.innerHTML='<div class="ph">불러오는 중…</div>';
+ document.getElementById('lmodal').classList.add('open');
+ window._lmPrev=document.activeElement;
+ document.getElementById('lm-x').focus();
+ const card={dataset:{id:c.id},querySelector:sel=>bd.querySelector(sel)};
+ mount(card);
+}
+function closeModal(){
+ document.getElementById('lmodal').classList.remove('open');
+ if(window._lmPrev&&window._lmPrev.focus){try{window._lmPrev.focus();}catch(_){}}window._lmPrev=null;
+ try{if(window._wrpc){window._wrpc.Stop&&window._wrpc.Stop();window._wrpc.Terminate&&window._wrpc.Terminate();window._wrpc=null;}}catch(_){}
+ document.querySelectorAll('#lm-bd video').forEach(v=>{try{v.pause();}catch(_){} try{if(v._hls){v._hls.destroy();v._hls=null;}}catch(_){} try{v.removeAttribute('src');v.load();}catch(_){}});
+ document.getElementById('lm-bd').innerHTML='';
+}
+document.getElementById('lm-x').onclick=closeModal;
+document.getElementById('lmodal').onclick=e=>{if(e.target.id==='lmodal')closeModal();};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+// ── embed ──
+function mount(card){
+ const c=CAMS.find(x=>x.id===card.dataset.id);if(!c)return;
+ const bd=document.getElementById('lm-bd');
+ switch(c.embed){
+  case 'hls': bd.innerHTML='<video muted playsinline autoplay></video>'; playHls(bd.querySelector('video'),c.hls); break;
+  case 'proxy': bd.innerHTML='<video muted playsinline autoplay></video><div class="ph" style="position:absolute;inset:0;display:none">연결 중…</div>'; startProxy(c,bd.querySelector('video')); break;
+  case 'webrtc': startWebrtc(c,bd); break;
+  case 'snap': bd.innerHTML='<img loading="lazy" src="'+KF_IMG(c.code)+'" alt="'+esc(c.short)+'">'; snapRefresh(bd.querySelector('img'),()=>KF_IMG(c.code),20000); break;
+  case 'kbs': bd.innerHTML='<div class="ph">불러오는 중…</div>'; startKbs(c,bd); break;
+  case 'snapjob':
+   bd.innerHTML=snapjobHTML(c);
+   const _im=bd.querySelector('img');
+   _im.onerror=()=>{if(_im.dataset.dead)return;_im.dataset.dead=1;bd.innerHTML='<div class="ph"><a href="'+c.official+'" target="_blank" rel="noopener">스냅샷 준비 중 — 공식 페이지에서 보기 ↗</a></div>';};
+   snapRefresh(_im,()=>SNAP+c.snap+'?t='+Date.now(),60000);
+   break;
+  default: bd.innerHTML='<div class="ph"><a href="'+c.official+'" target="_blank" rel="noopener">공식 페이지에서 실시간 화면 보기 ↗</a></div>';
+ }
+}
+function snapjobHTML(c){
+ return '<img loading="lazy" src="'+SNAP+c.snap+'" alt="'+esc(c.short)+'"><div class="lm-snap">스냅샷</div>';
+}
+function snapRefresh(img,urlFn,ms){
+ if(!img)return;
+ img.onerror=()=>{img.style.opacity=.35;};
+ setInterval(()=>{if(!img.isConnected)return;const u=urlFn();const t=new Image();t.onload=()=>{if(img.isConnected)img.src=u;};t.src=u;},ms);
+}
+function playHls(video,url){
+ if(video.canPlayType('application/vnd.apple.mpegurl')){video.src=url;return;}
+ if(window.Hls&&Hls.isSupported()){const h=new Hls({maxBufferLength:8});h.loadSource(url);h.attachMedia(video);video._hls=h;return;}
+ video.parentElement.insertAdjacentHTML('beforeend','<div class="ph">이 브라우저는 HLS를 지원하지 않습니다</div>');
+}
+async function startProxy(c,video){
+ try{
+  const r=await fetch(PROXY+'/jejusi?cam='+c.cam);
+  const j=await r.json();
+  if(!j.url)throw 0;
+  const purl=PROXY+'/?url='+encodeURIComponent(j.url);
+  playHls(video,purl);
+  setTimeout(()=>{if(video.isConnected)startProxy(c,video);},50*60*1000);
+ }catch(e){const ph=video.parentElement.querySelector('.ph');if(ph)ph.style.display='flex';}
+}
+async function startKbs(c,bd){
+ const kbsImgFallback=()=>{
+  const k=KBS[c.sid];
+  if(k&&k.img){bd.innerHTML='<img loading="lazy" decoding="async" src="'+k.img+'" alt="'+esc(c.short)+'">';snapRefresh(bd.querySelector('img'),()=>KBS[c.sid]?KBS[c.sid].img:k.img,90000);bd.querySelector('img').onerror=()=>{bd.innerHTML='<div class="ph"><a href="'+c.official+'" target="_blank" rel="noopener">공식 페이지에서 보기 ↗</a></div>';};}
+  else bd.innerHTML='<div class="ph"><a href="'+c.official+'" target="_blank" rel="noopener">공식 페이지에서 보기 ↗</a></div>';
+ };
+ try{
+  if(!Object.keys(KBS).length){
+   const r=await fetch('kbs-cams.json');KBS={};(await r.json()).forEach(k=>KBS[k.id]=k);
+  }
+  const k=KBS[c.sid];
+  if(!k||!k.api){kbsImgFallback();return;}
+  // 라이브 HLS 시도 — api URL을 프록시로 조회하면 m3u8 URL이 텍스트로 반환됨
+  bd.innerHTML='<video muted playsinline autoplay></video><div class="ph" style="position:absolute;inset:0">연결 중…</div>';
+  const v=bd.querySelector('video');
+  const pr=await fetch(PROXY+'/?url='+encodeURIComponent(k.api));
+  const pl=(await pr.text()||'').trim();
+  if(!pl.includes('.m3u8')){kbsImgFallback();return;}
+  playHls(v,PROXY+'/?url='+encodeURIComponent(pl));
+  let ok=false;const chk=()=>{if(v.videoWidth>0)ok=true;};v.addEventListener('playing',chk,{once:true});
+  setTimeout(()=>{if(!ok&&v.isConnected)kbsImgFallback();},12000);
+ }catch(e){kbsImgFallback();}
+}
+// KNPS 플레이어는 연결 실패 시 alert()를 500ms마다 무한 반복 → alert 무력화
+window.alert=()=>{};
+function startWebrtc(c,bd){
+ bd.innerHTML='<video id="wv-'+c.id+'" autoplay muted playsinline style="width:100%;max-height:68vh;object-fit:contain;background:#000"></video><div class="ph" style="position:absolute;inset:0">연결 중…</div>';
+ const done=()=>{const ph=bd.querySelector('.ph');if(ph)ph.remove();};
+ if(!window.UnrealWebRTCPlayer){
+  const s1=document.createElement('script');s1.src='https://live.knps.or.kr/play/rtc/webrtcadapter.js';s1.integrity='sha384-9zbLKDICscbLUT+S08F9f2fSb7iQa+0gYVYBmU7ADOjiaY18tchrDp0HiQAyGRNY';s1.crossOrigin='anonymous';
+  s1.onload=()=>{const s2=document.createElement('script');s2.src='https://live.knps.or.kr/play/rtc/unrealwebrtcplayer_knps.js';s2.integrity='sha384-f/dC7Wu/GVO6DUhJfxBxGwZf7AQSR48Apgydlwxs2Iui6hUCrwjw3wjcQya2wmvl';s2.crossOrigin='anonymous';s2.onload=()=>initWrtc(c,bd,done);document.head.appendChild(s2);};
+  document.head.appendChild(s1);
+ }else initWrtc(c,bd,done);
+}
+function initWrtc(c,bd,done){
+ try{
+  const p=new UnrealWebRTCPlayer('wv-'+c.id,c.alias,'','live.knps.or.kr','448',true,true,'tcp');
+  window._wrpc=p;
+  p.Play();
+  const vid=document.getElementById('wv-'+c.id);
+  let ok=false;
+  const check=()=>{if(vid&&vid.videoWidth>0)ok=true;};
+  vid&&vid.addEventListener('playing',check,{once:true});
+  setTimeout(()=>{
+   check();
+   if(ok){done();return;}
+   try{p.Stop&&p.Stop();p.Terminate&&p.Terminate();}catch(_){}
+   bd.innerHTML='<div class="ph"><a href="'+c.official+'" target="_blank" rel="noopener">실시간 연결 실패 — 공식 페이지에서 보기 ↗</a></div>';
+  },15000);
+ }catch(e){const ph=bd.querySelector('.ph');if(ph)ph.textContent='연결 실패';}
+}
+// ── boot ──
+fetch('kr-cams.json').then(r=>r.json()).then(cams=>{
+ CAMS=cams;
+ document.getElementById('total').textContent=cams.length;
+ MAP=L.map('map',{scrollWheelZoom:true}).setView([36.4,127.9],7);
+ L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{
+  attribution:'Tiles © Esri — Source: Esri, DeLorme, NAVTEQ, USGS, NPS',maxZoom:19}).addTo(MAP);
+ tabsHTML();render('all');
+});
+</script>
+<div class="page-foot" style="margin-top:40px;padding-top:16px;border-top:1px solid #eee;font-size:12.5px;color:#767676">최종 업데이트: 2026-11-26 · 정보 출처: 각 페이지에 명시된 공식 채널·공공기관·관광공사 공개 자료</div></main>
+<footer>
+  온 가족 여행 연구소 — 가족과 함께하는 여행 정보<br>
+  이 페이지는 제휴 링크를 포함할 수 있으며, 예약 시 수수료가 발생할 수 있습니다.<br>
+  <a href="/familytrip/privacy.html" style="color:#9ca3af">개인정보처리방침</a> ·
+  <a href="/familytrip/terms.html" style="color:#9ca3af">이용약관</a> ·
+  문의: (준비 중)
+</footer>
+<script src="/familytrip/live/lightbox.js"></script>
+<script src="/familytrip/live/weather.js"></script>
+</body>
+</html>

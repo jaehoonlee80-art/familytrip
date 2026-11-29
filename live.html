@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>실시간 카메라</title>
+<meta name="description" content="아이와 함께 가도 후회 없는 여행, 직접 다녀온 가족여행 가이드">
+<link rel="canonical" href="https://jaehoonlee80-art.github.io/familytrip/live.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="실시간 카메라">
+<meta property="og:description" content="아이와 함께 가도 후회 없는 여행, 직접 다녀온 가족여행 가이드">
+<meta property="og:url" content="https://jaehoonlee80-art.github.io/familytrip/live.html">
+<meta property="og:image" content="https://jaehoonlee80-art.github.io/familytrip/assets/og-main.jpg">
+<meta property="og:site_name" content="온 가족 여행 연구소">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="실시간 카메라">
+<meta name="twitter:description" content="아이와 함께 가도 후회 없는 여행, 직접 다녀온 가족여행 가이드">
+<meta name="twitter:image" content="https://jaehoonlee80-art.github.io/familytrip/assets/og-main.jpg">
+<link rel="icon" href="/familytrip/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/familytrip/assets/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/familytrip/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/familytrip/assets/site.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="/familytrip/">온 가족 여행 연구소</a>
+  <nav>
+    <a href="/familytrip/tripfinder.html">내 여행 찾아줌</a>
+    <a href="/familytrip/live.html">실시간 카메라</a>
+    <a href="/familytrip/cities.html">세계 도시 100</a>
+    <a href="/familytrip/places.html">가볼만한 곳</a>
+    <a href="/familytrip/korea.html">한국 여행</a>
+  </nav>
+</header>
+<main><div class="gs-wrap" style="margin:14px 0 20px">
+<input id="gsq" type="search" placeholder="도시·가이드·카메라 검색…" aria-label="사이트 내 검색"
+ style="width:100%;max-width:420px;padding:11px 16px;border:1px solid #d1d5db;border-radius:10px;font-size:15px">
+<div id="gsr" style="margin-top:8px;font-size:14px"></div></div>
+<script src="/familytrip/search-index.js"></script>
+<script>
+(function(){{var q=document.getElementById('gsq'),r=document.getElementById('gsr');if(!q||!window.SI)return;
+q.addEventListener('input',function(){{var t=q.value.trim().toLowerCase();
+ if(t.length<1){{r.innerHTML='';return;}}
+ var hits=SI.filter(function(x){{return (x.t+' '+x.c).toLowerCase().indexOf(t)>-1}}).slice(0,12);
+ r.innerHTML=hits.length?hits.map(function(x){{return '<div style="margin:3px 0"><a href="'+x.u+'">'+x.t+'</a> <span style="color:#767676;font-size:12px">'+x.c+'</span></div>'}}).join(''):'<span style="color:#767676">결과 없음</span>';}});}})();
+</script><style>
+.gx-hero{background:linear-gradient(135deg,#0f766e,#14b8a6);color:#fff;border-radius:16px;padding:26px 24px;margin:6px 0 8px}
+.gx-hero h1{color:#fff;margin:0 0 6px;font-size:26px}
+.gx-hero p{color:rgba(255,255,255,.88);margin:0;font-size:14px}
+.gx-hero .cnt{display:inline-block;background:rgba(255,255,255,.18);border-radius:20px;padding:3px 12px;font-size:12px;margin-top:10px}
+.gx-sec{margin:30px 0 6px}
+.gx-sec>h2{display:flex;align-items:baseline;gap:8px;font-size:20px;margin:0 0 4px}
+.gx-sec>h2 .em{font-size:22px}
+.gx-sec .sub{font-size:13px;color:#595959;margin:0 0 14px}
+.gx-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.gx-card{display:block;background:#fff;border:1px solid #e9e5df;border-radius:14px;padding:16px;text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s,border-color .15s}
+.gx-card:hover{border-color:#14b8a6;box-shadow:0 8px 22px rgba(15,118,110,.13);transform:translateY(-2px)}
+.gx-card .ic{font-size:22px;margin-bottom:8px}
+.gx-card h3{font-size:15px;margin:0 0 6px;color:#1f2937;line-height:1.4}
+.gx-card p{font-size:12.5px;color:#595959;margin:0;line-height:1.65;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.gx-card .go{display:inline-block;margin-top:10px;font-size:12px;color:#0f766e;font-weight:700}
+@media(max-width:560px){.gx-grid{grid-template-columns:1fr}}
+</style><style>
+.lx-hero{display:flex;align-items:center;gap:8px;background:#1f2937;color:#fff;border-radius:12px;padding:12px 18px;font-size:17px;font-weight:800;margin:4px 0 10px}
+.lx-hero .dot{width:9px;height:9px;border-radius:50%;background:#ef4444;animation:lxblink 1.6s infinite}
+@keyframes lxblink{0%,100%{opacity:1}50%{opacity:.25}}
+.lx-hero .cnt{margin-left:auto;background:rgba(255,255,255,.15);border-radius:20px;padding:2px 10px;font-size:12px;font-weight:600}
+.lx-sec{margin:10px 0 4px}
+.lx-sec h2{font-size:14px;margin:0 0 6px;display:flex;align-items:center;gap:6px;color:#374151}
+.lx-sec .sub{font-size:11.5px;color:#9ca3af;font-weight:400;margin-left:2px}
+.lx-row{display:flex;flex-wrap:wrap;gap:8px}
+.lx-chip{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid #e5e0d8;border-radius:10px;padding:8px 13px;font-size:13.5px;font-weight:600;color:#1f2937;text-decoration:none;transition:.15s}
+.lx-chip:hover{border-color:#0f766e;background:#f0fdfa;transform:translateY(-1px)}
+.lx-chip span{font-size:15px}
+.krdir-hero{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#0f766e,#0ea5e9);color:#fff;border-radius:14px;padding:18px 20px;margin:14px 0 6px;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.krdir-hero:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(14,165,233,.28)}
+.krdir-hero .ic{font-size:30px}
+.krdir-hero .tx h2{margin:0;font-size:17px}
+.krdir-hero .tx p{margin:3px 0 0;font-size:12.5px;color:rgba(255,255,255,.85)}
+.krdir-hero .go{margin-left:auto;font-size:13px;font-weight:700;white-space:nowrap}
+@media(max-width:560px){.krdir-hero{flex-wrap:wrap}.krdir-hero .go{margin-left:0}}
+</style><section class="lx-sec" style="margin-top:16px"><h2>📷 한국 공공 카메라 디렉토리 <span class="sub">공공기관 카메라 190곳 — 지도에서 점을 클릭하면 실시간 화면</span><a href="/familytrip/live/kr-cam-directory.html" style="font-size:12px;color:#0f766e;font-weight:700;white-space:nowrap">전체 화면 ↗</a></h2><iframe id="krdir-frame" src="/familytrip/live/kr-cam-directory.html" loading="lazy" style="width:100%;height:78vh;min-height:520px;border:1px solid #e5e0d8;border-radius:14px;background:#fff"></iframe></section><script>(function(){var f=document.getElementById("krdir-frame");if(!f)return;f.addEventListener("load",function(){try{var d=f.contentDocument;d.querySelectorAll("header,footer,nav").forEach(function(e){e.style.display="none";});var m=d.querySelector("main");if(m){m.style.padding="8px";m.style.maxWidth="none";}}catch(e){}});})();</script><section class="lx-sec"><div class="lx-row"><a class="lx-chip" href="/familytrip/live/cctv-map.html" title="전국 CCTV 지도 — 한국 공공 카메라 800+ 실시간 위치 검색"><span>🗺️</span>전국 지도</a><a class="lx-chip" href="/familytrip/live/korea-cctv.html" title="대한민국 실시간 카메라"><span>🗺️</span>대한민국 카메라</a><a class="lx-chip" href="/familytrip/live/airport-port-cctv.html" title="공항·항만 실시간 CCTV — 인천공항·인천항 라이브"><span>🛫</span>공항·항만</a><a class="lx-chip" href="/familytrip/live/seoul-cctv.html" title="서울 실시간 CCTV — 명소·교차로 113개 라이브"><span>🏙️</span>서울</a><a class="lx-chip" href="/familytrip/live/gyeonggi-cctv.html" title="경기도 실시간 CCTV — 인천공항·관광지 72개 라이브"><span>🏙️</span>경기도</a><a class="lx-chip" href="/familytrip/live/incheon-cctv.html" title="인천 실시간 CCTV — 송도·공항·항만 61개"><span>🏙️</span>인천</a><a class="lx-chip" href="/familytrip/live/daegu-cctv.html" title="대구 실시간 CCTV — 전역 186개 라이브"><span>🏙️</span>대구</a><a class="lx-chip" href="/familytrip/live/ulsan-cctv.html" title="울산 실시간 CCTV — 전 구 232개 라이브"><span>🏙️</span>울산</a><a class="lx-chip" href="/familytrip/live/jeju-cctv.html" title="제주도 실시간 CCTV — 40개 카메라 라이브 화면 모음"><span>🏙️</span>제주도</a><a class="lx-chip" href="/familytrip/live/tourist-live.html" title="실시간 관광명소 CCTV — 전국 명소 53곳 라이브 화면"><span>🎥</span>관광명소</a></div></section>
+</main>
+<footer>
+  온 가족 여행 연구소 — 가족과 함께하는 여행 정보<br>
+  이 페이지는 제휴 링크를 포함할 수 있으며, 예약 시 수수료가 발생할 수 있습니다.<br>
+  <a href="/familytrip/privacy.html" style="color:#9ca3af">개인정보처리방침</a> ·
+  <a href="/familytrip/terms.html" style="color:#9ca3af">이용약관</a> ·
+  문의: (준비 중)
+</footer>
+<script src="/familytrip/live/lightbox.js"></script>
+<script src="/familytrip/live/weather.js"></script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>원평 해변 실시간 카메라 — 강원특별자치도 삼척시</title>
+<meta name="description" content="원평 해변 해변의 실시간 CCTV 화면과 방문 정보. 해양수산부 연안포털 공식 카메라, 5분 자동 갱신.">
+<link rel="canonical" href="https://jaehoonlee80-art.github.io/familytrip/korea/cam-65-0.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="원평 해변 실시간 카메라 — 강원특별자치도 삼척시">
+<meta property="og:description" content="원평 해변 해변의 실시간 CCTV 화면과 방문 정보. 해양수산부 연안포털 공식 카메라, 5분 자동 갱신.">
+<meta property="og:url" content="https://jaehoonlee80-art.github.io/familytrip/korea/cam-65-0.html">
+<meta property="og:image" content="https://jaehoonlee80-art.github.io/familytrip/assets/og-main.jpg">
+<meta property="og:site_name" content="온 가족 여행 연구소">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="원평 해변 실시간 카메라 — 강원특별자치도 삼척시">
+<meta name="twitter:description" content="원평 해변 해변의 실시간 CCTV 화면과 방문 정보. 해양수산부 연안포털 공식 카메라, 5분 자동 갱신.">
+<meta name="twitter:image" content="https://jaehoonlee80-art.github.io/familytrip/assets/og-main.jpg">
+<link rel="icon" href="/familytrip/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/familytrip/assets/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/familytrip/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/familytrip/assets/site.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="/familytrip/">온 가족 여행 연구소</a>
+  <nav>
+    <a href="/familytrip/tripfinder.html">내 여행 찾아줌</a>
+    <a href="/familytrip/live.html">실시간 카메라</a>
+    <a href="/familytrip/cities.html">세계 도시 100</a>
+    <a href="/familytrip/places.html">가볼만한 곳</a>
+    <a href="/familytrip/korea.html">한국 여행</a>
+  </nav>
+</header>
+<main><div class="meta">한국 여행 · 2026-11-23</div><h1>원평 해변 실시간 카메라 — 강원특별자치도 삼척시</h1><p><strong>원평 해변</strong> 해변의 실시간 화면입니다. 해양수산부 연안포털 연안침식 모니터링 카메라가 4~5분 주기로 촬영한 공식 이미지를 보여주며, 5분마다 자동 갱신됩니다.</p>
+<h2>📷 실시간 화면</h2>
+<div style="position:relative;background:#000;border-radius:12px;overflow:hidden;margin:16px 0">
+<img loading="lazy" decoding="async" id="bimg" src="../live/cams/beach-65-0.jpg?t=1764000000" alt="원평 해변 해변 실시간 CCTV" style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block">
+<span style="position:absolute;top:10px;left:10px;background:rgba(0,0,0,.65);color:#fff;font-size:12px;padding:4px 10px;border-radius:8px">🏖️ 원평 해변 · LIVE</span>
+<span style="position:absolute;bottom:10px;right:10px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;padding:3px 8px;border-radius:8px">5분 자동갱신</span>
+</div>
+<p style="font-size:13px;color:#888">클릭하면 원본 크기로 확대됩니다. 화면이 검게 나오면 카메라 점검 중일 수 있습니다 — 잠시 후 다시 보면 됩니다.</p>
+<script>
+setInterval(()=>{const i=document.getElementById('bimg');if(i)i.src='../live/cams/beach-65-0.jpg?t='+Date.now();},300000);
+</script>
+
+<p style="margin:12px 0">
+<button id="saveBtn" style="border:1px solid #d1d5db;background:#fff;border-radius:8px;padding:8px 14px;font-size:14px;cursor:pointer">☆ 저장한 카메라에 추가</button>
+<a href="../korea/saved.html" style="margin-left:10px;font-size:14px">⭐ 저장한 카메라 모아보기 →</a>
+</p>
+<script>
+(function(){
+const SKEY='kr_saved_cams';
+const rec={id:'beach-65-0',name:'원평 해변',region:'강원특별자치도 삼척시',sido:'강원',page:'korea/cam-65-0.html',snap:'live/cams/beach-65-0.jpg'};
+let a=[];try{a=JSON.parse(localStorage.getItem(SKEY)||'[]')}catch(e){}
+const btn=document.getElementById('saveBtn');
+function paint(){const on=a.some(x=>x.id===rec.id);btn.textContent=on?'★ 저장됨 — 클릭하면 해제':'☆ 저장한 카메라에 추가';btn.style.borderColor=on?'#f59e0b':'#d1d5db';btn.style.color=on?'#b45309':'#555';}
+paint();
+btn.onclick=function(){
+ let a=[];try{a=JSON.parse(localStorage.getItem(SKEY)||'[]')}catch(e){}
+ const i=a.findIndex(x=>x.id===rec.id);
+ if(i>=0)a.splice(i,1);else a.push(rec);
+ localStorage.setItem(SKEY,JSON.stringify(a));paint();
+};
+})();
+</script>
+
+<h2>기본 정보</h2>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>해변</td>
+<td>원평 해변</td>
+</tr>
+<tr>
+<td>위치</td>
+<td>강원특별자치도 삼척시</td>
+</tr>
+<tr>
+<td>좌표</td>
+<td>37.31988, 129.27222</td>
+</tr>
+<tr>
+<td>제공</td>
+<td>해양수산부 연안포털 (연안침식 모니터링)</td>
+</tr>
+<tr>
+<td>화면 주기</td>
+<td>약 4~5분 저장 이미지</td>
+</tr>
+</tbody>
+</table>
+<p>공식 포털에서 실시간 영상 보기 ↗</p>
+<h2>방문 전 체크</h2>
+<ul>
+<li><strong>파도·바람</strong>: 위 날씨 위젯의 시간별 예보와 기상청 특보를 함께 보면 됩니다. 파고가 높거나 강풍 특보가 있으면 입수 금지입니다.</li>
+<li><strong>개장 기간</strong>: 수영장 개장 여부는 해당 지자체 공지에 따릅니다. 카메라는 연중 운영되지만 인명 구조는 개장 기간에만 있습니다.</li>
+<li><strong>혼잡도</strong>: 주말·휴가철 낮 시간대 화면으로 대략적인 인파를 가늠할 수 있습니다.</li>
+</ul>
+<h2>자주 묻는 질문</h2>
+<p><strong>실시간 영상도 볼 수 있나요?</strong>
+이 페이지는 5분 단위 저장 이미지입니다. 끊김 없는 실시간 영상은 위 공식 포털 링크에서 '해변 목록'에서 '원평'을 선택하면 볼 수 있습니다.</p>
+<p><strong>카메라가 설치된 정확한 위치는 어디인가요?</strong>
+카메라는 해수욕장 주변 고층 건물에 설치되어 있으며, 좌표는 공식 서비스가 제공한 참고 위치입니다. 촬영 방향과 정확한 설치 지점은 공개되지 않습니다.</p>
+<h2>함께 보기</h2>
+<ul>
+<li><a href="../korea/beach-cams.html">전국 해변 카메라 지도</a> — 39개 해변 전체 보기</li>
+<li><a href="../live/korea-cctv.html">전국 CCTV 허브</a></li>
+<li><a href="../live/tourist-live.html">실시간 관광명소 100곳</a></li>
+</ul>
+<div class="page-foot" style="margin-top:40px;padding-top:16px;border-top:1px solid #eee;font-size:12.5px;color:#767676">최종 업데이트: 2026-11-23 · 정보 출처: 각 페이지에 명시된 공식 채널·공공기관·관광공사 공개 자료</div><div class="rel-box" style="margin-top:36px;padding-top:16px;border-top:1px solid #eee"><h2 style="font-size:17px">관련 콘텐츠</h2><ul><li style="margin:4px 0"><a href="/familytrip/korea/airports.html">한국 공항 가이드 — 전국 공항별 시내 이동 방법·비용 비교</a></li><li style="margin:4px 0"><a href="/familytrip/korea/area-busan.html">부산 여행지 — 시군구별 관광지 23곳</a></li><li style="margin:4px 0"><a href="/familytrip/korea/area-chungbuk.html">충북 여행지 — 시군구별 관광지 24곳</a></li></ul></div></main>
+<footer>
+  온 가족 여행 연구소 — 가족과 함께하는 여행 정보<br>
+  이 페이지는 제휴 링크를 포함할 수 있으며, 예약 시 수수료가 발생할 수 있습니다.<br>
+  <a href="/familytrip/privacy.html" style="color:#9ca3af">개인정보처리방침</a> ·
+  <a href="/familytrip/terms.html" style="color:#9ca3af">이용약관</a> ·
+  문의: (준비 중)
+</footer>
+<script src="/familytrip/live/lightbox.js"></script>
+<script src="/familytrip/live/weather.js"></script>
+</body>
+</html>

@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>내 여행 찾아줌 — MBTI와 조건으로 여행지 3안 추천</title>
+<meta name="description" content="여행 인원만큼 MBTI 유형을 고르고 출발 월·지역·예산을 정하면 나에게 맞는 여행지 3안을 추천합니다. 장소를 고르면 AI가 일차별 여행코스까지 짜줍니다.">
+<link rel="canonical" href="https://jaehoonlee80-art.github.io/familytrip/tripfinder/find-my-trip.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="내 여행 찾아줌 — MBTI와 조건으로 여행지 3안 추천">
+<meta property="og:description" content="여행 인원만큼 MBTI 유형을 고르고 출발 월·지역·예산을 정하면 나에게 맞는 여행지 3안을 추천합니다. 장소를 고르면 AI가 일차별 여행코스까지 짜줍니다.">
+<meta property="og:url" content="https://jaehoonlee80-art.github.io/familytrip/tripfinder/find-my-trip.html">
+<meta property="og:image" content="https://jaehoonlee80-art.github.io/familytrip/assets/og-main.jpg">
+<meta property="og:site_name" content="온 가족 여행 연구소">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="내 여행 찾아줌 — MBTI와 조건으로 여행지 3안 추천">
+<meta name="twitter:description" content="여행 인원만큼 MBTI 유형을 고르고 출발 월·지역·예산을 정하면 나에게 맞는 여행지 3안을 추천합니다. 장소를 고르면 AI가 일차별 여행코스까지 짜줍니다.">
+<meta name="twitter:image" content="https://jaehoonlee80-art.github.io/familytrip/assets/og-main.jpg">
+<link rel="icon" href="/familytrip/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/familytrip/assets/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/familytrip/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/familytrip/assets/site.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="/familytrip/">온 가족 여행 연구소</a>
+  <nav>
+    <a href="/familytrip/tripfinder.html">내 여행 찾아줌</a>
+    <a href="/familytrip/live.html">실시간 카메라</a>
+    <a href="/familytrip/cities.html">세계 도시 100</a>
+    <a href="/familytrip/places.html">가볼만한 곳</a>
+    <a href="/familytrip/korea.html">한국 여행</a>
+  </nav>
+</header>
+<main><div class="meta">내 여행 찾아줌 · 2026-11-25</div><h1>내 여행 찾아줌 — MBTI와 조건으로 여행지 3안 추천</h1><p>여행 <strong>인원 수만큼 각자의 MBTI 유형</strong>을 고르고, <strong>출발 월·지역·예산</strong>을 정하면 — 규칙 엔진이 50여 개 여행지를 스코어링해 <strong>3안</strong>을 추천합니다. 마음에 드는 장소를 고르면 <strong>AI가 일차별 여행코스</strong>를 짜줍니다.</p>
+<blockquote>
+<p>⚠️ 추천은 일반적인 정보 기준입니다. 실제 항공권·숙소 가격과 운영 여부는 방문 전 확인하세요.</p>
+</blockquote>
+<h2>여행 조건 입력</h2>
+<div class="calc-box" style="background:#fff;border:1px solid #eee;border-radius:14px;padding:20px;margin:18px 0">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:16px">
+<div><label style="font-size:12px;font-weight:700;color:#4b5563">여행 인원</label><input id="p-pax" type="number" min="1" max="8" value="2" style="width:100%;margin-top:5px;padding:10px;border:1px solid #d1d5db;border-radius:8px;font-size:14px;box-sizing:border-box"></div>
+<div><label style="font-size:12px;font-weight:700;color:#4b5563">여행 기간 (일)</label><input id="p-days" type="number" min="1" max="30" value="4" style="width:100%;margin-top:5px;padding:10px;border:1px solid #d1d5db;border-radius:8px;font-size:14px;box-sizing:border-box"></div>
+<div><label style="font-size:12px;font-weight:700;color:#4b5563">총 예산 (만원)</label><input id="p-budget" type="number" min="50" max="5000" step="50" value="200" style="width:100%;margin-top:5px;padding:10px;border:1px solid #d1d5db;border-radius:8px;font-size:14px;box-sizing:border-box"></div>
+<div><label style="font-size:12px;font-weight:700;color:#4b5563">출발 월</label><select id="p-month" style="width:100%;margin-top:5px;padding:10px;border:1px solid #d1d5db;border-radius:8px;font-size:14px"></select></div>
+<div><label style="font-size:12px;font-weight:700;color:#4b5563">지역</label><select id="p-region" style="width:100%;margin-top:5px;padding:10px;border:1px solid #d1d5db;border-radius:8px;font-size:14px">
+<option value="">관계 없음</option>
+<option value="kr">국내</option>
+<option value="jp">일본</option>
+<option value="ea">동아시아 (대만·홍콩)</option>
+<option value="sea">동남아시아</option>
+<option value="eu">유럽</option>
+<option value="am">미주 (미국·괌·사이판)</option>
+<option value="me">중동</option>
+</select></div>
+</div>
+<div style="font-size:12px;font-weight:800;color:#334155;margin-bottom:8px">👥 인원별 MBTI·성별 선택 <span style="font-weight:400;color:#595959">(영어 유형만 표시 · 성별·연령대·MBTI 모두 선택 안 해도 됩니다)</span></div>
+<div id="mbti-slots" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px"></div>
+<div style="margin-top:12px;font-size:12px;color:#595959">💡 인원 수를 바꾸면 MBTI 선택 칸이 자동으로 늘어납니다. 추천 후 각 장소 카드의 <b>"이 장소로 코스 짜기"</b>를 누르면 일차별 일정이 나옵니다.</div>
+</div>
+
+<p><button id="tf-go" style="background:#0f766e;color:#fff;border:none;padding:14px 32px;border-radius:12px;font-size:16px;font-weight:800;cursor:pointer">✨ 3안 추천 받기</button></p>
+<div id="tf-status" style="font-size:13px;color:#666;margin-top:10px"></div>
+
+<div id="tf-result"></div>
+
+<script>
+// ── MBTI 16유형 (영어 코드만 표시) ──────────────────────────
+// 축 매핑: E/I→함께/혼자, J/P→계획/즉흥, F/T→경험/효율, S/N→자극/의미
+const MBTI_TYPES=[
+ {c:'ISTJ',dims:{e:'solo',p:'planner',s:'eff',i:'sense'}},
+ {c:'ISFJ',dims:{e:'solo',p:'planner',s:'exp',i:'sense'}},
+ {c:'INFJ',dims:{e:'solo',p:'planner',s:'exp',i:'deep'}},
+ {c:'INTJ',dims:{e:'solo',p:'planner',s:'eff',i:'deep'}},
+ {c:'ISTP',dims:{e:'solo',p:'spont',s:'eff',i:'sense'}},
+ {c:'ISFP',dims:{e:'solo',p:'spont',s:'exp',i:'sense'}},
+ {c:'INFP',dims:{e:'solo',p:'spont',s:'exp',i:'deep'}},
+ {c:'INTP',dims:{e:'solo',p:'spont',s:'eff',i:'deep'}},
+ {c:'ESTP',dims:{e:'social',p:'spont',s:'eff',i:'sense'}},
+ {c:'ESFP',dims:{e:'social',p:'spont',s:'exp',i:'sense'}},
+ {c:'ENFP',dims:{e:'social',p:'spont',s:'exp',i:'deep'}},
+ {c:'ENTP',dims:{e:'social',p:'spont',s:'eff',i:'deep'}},
+ {c:'ESTJ',dims:{e:'social',p:'planner',s:'eff',i:'sense'}},
+ {c:'ESFJ',dims:{e:'social',p:'planner',s:'exp',i:'sense'}},
+ {c:'ENFJ',dims:{e:'social',p:'planner',s:'exp',i:'deep'}},
+ {c:'ENTJ',dims:{e:'social',p:'planner',s:'eff',i:'deep'}}
+];
+// 성향 축 → 여행지 태그 부스트
+const DIM_BOOST={
+ social:['friends','reunion','fam','hot'],
+ solo:['solo','quiet','nature','trek'],
+ planner:['museum','culture','photo','hot'],
+ spont:['local','quiet','nature','relax'],
+ exp:['food','shop','market','night','beach','photo'],
+ eff:['easy','hot','packed'],
+ sense:['food','shop','market','night','beach','park'],
+ deep:['culture','museum','trek','nature','local']
+};
+// 지역 코드 → 여행지 필터
+const REGION_OF={
+ kr:d=>d.k===1,
+ jp:d=>d.c==='일본',
+ ea:d=>d.c==='대만'||d.c==='중국',
+ sea:d=>['태국','베트남','인도네시아','필리핀','말레이시아'].includes(d.c),
+ eu:d=>['프랑스','영국','이탈리아','스페인','체코','네덜란드','오스트리아','그리스','스위스','튀르키예'].includes(d.c),
+ am:d=>['미국'].includes(d.c),
+ me:d=>d.c==='UAE'
+};
+// ── 여행지 DB ──────────────────────────────────────────────
+const DESTS=[
+{n:'제주 서귀포·성산',c:'한국',k:1,t:['relax','nature','beach','photo','summer','autumn','car','hotel','pension','quiet','local'],b:2,h:1,s:'3~5,9~11',d:'성산일출봉·섭지코지·우도 — 자연과 바다'},
+{n:'제주 협재·함덕',c:'한국',k:1,t:['beach','relax','photo','summer','car','hotel','quiet'],b:2,h:1,s:'6~9',d:'에메랄드 바다와 카페 거리'},
+{n:'서울',c:'한국',k:1,t:['culture','shop','food','museum','night','transit','train','hot','packed','easy'],b:2,h:0,s:'3~5,9~11',d:'박물관·맛집·야경·쇼핑 모든 것'},
+{n:'부산',c:'한국',k:1,t:['beach','food','night','hot','summer','transit','train','hotel'],b:2,h:1,s:'5~10',d:'해운대·감천문화마을·자갈치'},
+{n:'경주',c:'한국',k:1,t:['culture','trek','photo','spring','autumn','car','transit','quiet','local'],b:1,h:1,s:'3~5,9~11',d:'신라 천년 고도 — 대릉원·불국사·첨성대'},
+{n:'강릉·주문진',c:'한국',k:1,t:['beach','relax','nature','car','pension','summer','autumn','quiet','local'],b:2,h:1,s:'5~10',d:'경포대·주문진 회센터·해동용궁사'},
+{n:'전주 한옥마을',c:'한국',k:1,t:['culture','food','photo','spring','autumn','transit','train','hot','local'],b:1,h:1,s:'3~5,9~11',d:'한옥 골목과 비빔밥의 도시'},
+{n:'여수',c:'한국',k:1,t:['beach','food','night','relax','car','summer','autumn','photo'],b:2,h:1,s:'4~6,9~11',d:'오동도·돌산공원·케이블카 야경'},
+{n:'통영',c:'한국',k:1,t:['beach','photo','culture','car','summer','autumn','quiet','local'],b:1,h:1,s:'4~6,9~11',d:'동피랑 벽화마을·대포항 미륵도'},
+{n:'포항',c:'한국',k:1,t:['beach','food','nature','car','summer','autumn','quiet','local'],b:1,h:1,s:'5~10',d:'영일대 해수욕장·호미곶·송도'},
+{n:'속초·설악산',c:'한국',k:1,t:['trek','nature','winter','snow','car','pension','autumn','summer'],b:2,h:1,s:'5~10,12~2',d:'설악산 케이블카와 동해안'},
+{n:'남이섬·여주',c:'한국',k:1,t:['nature','relax','photo','car','pension','spring','autumn'],b:1,h:0,s:'3~5,9~11',d:'메타세쿼이아 길과 자전거 나들이'},
+{n:'안동 하회마을',c:'한국',k:1,t:['culture','local','photo','car','transit','autumn','quiet'],b:1,h:1,s:'4~6,9~11',d:'유네스코 물돌이 마을과 하회탈춤'},
+{n:'목포',c:'한국',k:1,t:['food','beach','local','car','transit','autumn','winter','quiet'],b:1,h:1,s:'3~5,9~11',d:'유달산 등대·근대역사문화공간·낙지'},
+{n:'인천 송도',c:'한국',k:1,t:['photo','beach','culture','transit','train','summer'],b:1,h:0,s:'3~11',d:'트리플스트리트·센트럴파크·국제업무지구'},
+{n:'대구',c:'한국',k:1,t:['food','culture','hot','transit','train','night'],b:1,h:1,s:'3~11',d:'앞치마삼겹살·수성유원지·근대골목'},
+{n:'강릉',c:'한국',k:1,t:['beach','culture','food','car','transit','train','hot','summer','autumn'],b:1,h:1,s:'3~11',d:'커피거리·경포대·난타공연'},
+{n:'가평·춘천',c:'한국',k:1,t:['nature','relax','car','pension','spring','autumn','summer','quiet','local'],b:1,h:0,s:'3~11',d:'남이섬·레일바이크·닭갈비와 강'},
+{n:'울릉도',c:'한국',k:1,t:['nature','trek','beach','car','summer','autumn','quiet','local'],b:2,h:0,s:'5~9',d:'독도 근접·성인봉 트레킹·동해 절경'},
+{n:'여주 세종대왕릉',c:'한국',k:1,t:['culture','photo','car','quiet','local','spring','autumn'],b:1,h:0,s:'3~5,9~11',d:'세종대왕과 문종의 능·사색의 공간'},
+{n:'도쿄',c:'일본',k:0,t:['culture','shop','food','museum','night','photo','hot','packed','easy','transit','train','flight'],b:2,h:2.5,s:'3~5,9~11',d:'신사·스시·지브리미술관·시부야 야경'},
+{n:'오사카',c:'일본',k:0,t:['food','shop','culture','easy','flight','night','hot'],b:2,h:2.5,s:'3~5,10~11',d:'타코야키·유니버설스튜디오 재팬·신세카이'},
+{n:'교토',c:'일본',k:0,t:['culture','photo','trek','quiet','local','spring','autumn','flight','train'],b:2,h:2.5,s:'3~4,10~11',d:'기온·후시미인아리·단풍의 고도'},
+{n:'후쿠오카',c:'일본',k:0,t:['food','beach','easy','flight','hot','relax'],b:1,h:1.8,s:'3~5,10~11',d:'라멘·해변·가성비 도시'},
+{n:'삿포로',c:'일본',k:0,t:['winter','snow','food','trek','flight','hot'],b:2,h:3,s:'12~2,7~8',d:'눈축제·라멘·오타루 운하'},
+{n:'오키나와',c:'일본',k:0,t:['beach','relax','nature','flight','hotel','summer','photo'],b:2,h:3,s:'4~10',d:'에메랄드 바다와 미야코 섬'},
+{n:'타이베이',c:'대만',k:0,t:['food','shop','night','culture','easy','flight','hot','photo'],b:1,h:2.5,s:'10~4',d:'야시장·스카이라인·사원과 차'},
+{n:'홍콩',c:'중국',k:0,t:['shop','food','night','photo','hot','flight','packed'],b:2,h:3,s:'10~3',d:'빅토리아하버·미드레벨스·디저트'},
+{n:'방콕',c:'태국',k:0,t:['food','culture','shop','night','hot','flight','easy','packed','photo'],b:1,h:5.5,s:'11~2',d:'사원·야시장·맛집 천국'},
+{n:'치앙마이',c:'태국',k:0,t:['culture','nature','trek','relax','budget','quiet','local','flight','pension'],b:1,h:5.5,s:'11~2',d:'코끼리 보호소·사원·캠핑 리버사이드'},
+{n:'다낭',c:'베트남',k:0,t:['beach','food','relax','budget','flight','hotel'],b:1,h:4.5,s:'2~5,9~11',d:'미케비치·바나힐·분짜'},
+{n:'호치민',c:'베트남',k:0,t:['food','culture','shop','night','hot','flight','easy'],b:1,h:4.5,s:'12~4',d:'전쟁박물관·벤탄시장·분짜'},
+{n:'하노이',c:'베트남',k:0,t:['culture','food','trek','nature','quiet','local','flight'],b:1,h:4.5,s:'9~11,3~4',d:'하롱베이 근교·구시가지·분짜'},
+{n:'푸꾸옥',c:'베트남',k:0,t:['beach','relax','hotel','flight','photo'],b:1,h:5,s:'1~5,10~12',d:'사파리 케이블카·켄그랑 섬·빈펄 리조트'},
+{n:'발리 우붓',c:'인도네시아',k:0,t:['nature','relax','trek','culture','hotel','pension','quiet','flight'],b:1,h:7,s:'4~10',d:'테라스 논·사원·요가 리조트'},
+{n:'세부',c:'필리핀',k:0,t:['beach','hotel','flight','relax','active'],b:1,h:4.5,s:'1~5,8~12',d:'맑은 바다·카눈산·돌고래 쇼'},
+{n:'보라카이',c:'필리핀',k:0,t:['beach','photo','relax','hot','flight','hotel','summer'],b:2,h:4.5,s:'11~5',d:'화이트비치·석양의 섬'},
+{n:'코타키나발루',c:'말레이시아',k:0,t:['nature','trek','beach','culture','flight','hot','quiet'],b:1,h:5,s:'3~10',d:'키나발루산·오랑우탄 보호구역'},
+{n:'파리',c:'프랑스',k:0,t:['culture','museum','photo','food','hot','packed','flight','train','luxury'],b:3,h:12,s:'4~6,9~10',d:'에펠탑·루브르·카페와 패션'},
+{n:'런던',c:'영국',k:0,t:['culture','museum','shop','food','night','hot','flight','luxury'],b:3,h:11,s:'5~9',d:'박물관·웨스트엔드·애프터눈티'},
+{n:'로마',c:'이탈리아',k:0,t:['culture','photo','food','museum','hot','flight','train','luxury'],b:3,h:12,s:'4~6,9~10',d:'콜로세움·바티칸·트레비분수'},
+{n:'바르셀로나',c:'스페인',k:0,t:['culture','beach','photo','food','hot','flight','relax'],b:2,h:13,s:'5~10',d:'가우디·람블라스·지중해 해변'},
+{n:'프라하',c:'체코',k:0,t:['culture','photo','food','budget','flight','hot','winter','snow'],b:1,h:11,s:'4~6,9~10',d:'구시가지·카를교·저렴한 유럽'},
+{n:'암스테르담',c:'네덜란드',k:0,t:['culture','photo','museum','food','flight','hot'],b:3,h:11,s:'4~9',d:'운하·반 고흐 미술관·자전거'},
+{n:'비엔나',c:'오스트리아',k:0,t:['culture','photo','food','winter','flight'],b:2,h:11,s:'4~9',d:'슈넨브룬·음악의 도시'},
+{n:'산토리니',c:'그리스',k:0,t:['photo','beach','relax','flight','luxury','summer'],b:3,h:14,s:'5~10',d:'푸른 돔과 석양의 절경'},
+{n:'인터라켄',c:'스위스',k:0,t:['trek','nature','photo','winter','snow','relax','flight','quiet'],b:3,h:13,s:'6~9,12~3',d:'융프라우 철도·알프스 호수'},
+{n:'뉴욕',c:'미국',k:0,t:['culture','shop','food','night','photo','hot','packed','flight','luxury'],b:3,h:13,s:'4~6,9~11',d:'타임스퀘어·센트럴파크·브로드웨이'},
+{n:'하와이 오아후',c:'미국',k:0,t:['beach','relax','nature','active','flight','hotel','summer'],b:3,h:8,s:'4~10',d:'와이키키·다이아몬드헤드·폴리네시아'},
+{n:'두바이',c:'UAE',k:0,t:['luxury','photo','beach','hot','flight','hotel','winter','relax'],b:3,h:11,s:'11~3',d:'부르즈 칼리파·사막 사파리·쇼핑'},
+{n:'이스탄불',c:'튀르키예',k:0,t:['culture','food','photo','hot','flight','budget','winter','summer'],b:1,h:12,s:'4~6,9~11',d:'아야소피아·그랜드바자르·보스포러스'},
+{n:'괌',c:'미국',k:0,t:['beach','hotel','flight','relax','active','winter'],b:2,h:4.5,s:'12~5',d:'투몬 베이·피티해변·리조트'},
+{n:'사이판',c:'미국',k:0,t:['beach','hotel','flight','relax','active'],b:2,h:4,s:'12~5',d:'마이크로비치·러슈안 람사원·스노클링'}
+];
+const BUDGET_EST={1:[60,110],2:[100,180],3:[160,300]};
+const MONTH_SEASON=['winter','winter','spring','spring','spring','summer','summer','summer','autumn','autumn','autumn','winter'];
+const SEASON_KO={spring:'봄',summer:'여름',autumn:'가을',winter:'겨울'};
+
+// ── UI: MBTI 슬롯 (인원 수만큼) ─────────────────────────────
+const slotsBox=document.getElementById('mbti-slots');
+const paxInput=document.getElementById('p-pax');
+let mbtiSel=[]; // [{code:null, gender:null, age:null}]
+const GENDERS=[['','성별 선택 안 함'],['m','남성'],['f','여성'],['o','기타']];
+const AGES=[['','연령대'],['10','10대'],['20','20대'],['30','30대'],['40','40대'],['50','50대'],['60','60대'],['70','70대'],['80','80대'],['90','90대']];
+function renderSlots(){
+ const n=Math.min(8,Math.max(1,+paxInput.value||1));
+ paxInput.value=n;
+ while(mbtiSel.length<n)mbtiSel.push({code:null,gender:null,age:null});
+ mbtiSel.length=n;
+ slotsBox.innerHTML='';
+ mbtiSel.forEach((v,i)=>{
+  const w=document.createElement('div');
+  w.innerHTML='<label style="font-size:11.5px;font-weight:700;color:#4b5563">'+(i+1)+'번째 여행자</label>'
+   +'<div style="display:flex;gap:6px;margin-top:4px">'
+   +'<select class="mbti-sel" data-i="'+i+'" style="flex:1;padding:9px;border:1px solid #d1d5db;border-radius:8px;font-size:13.5px">'
+   +'<option value="">MBTI</option>'+MBTI_TYPES.map(t=>'<option value="'+t.c+'"'+(v.code===t.c?' selected':'')+'>'+t.c+'</option>').join('')
+   +'</select>'
+   +'<select class="gen-sel" data-i="'+i+'" style="width:76px;padding:9px;border:1px solid #d1d5db;border-radius:8px;font-size:13.5px">'
+   +GENDERS.map(([id,nm])=>'<option value="'+id+'"'+(v.gender===id?' selected':'')+'>'+nm+'</option>').join('')
+   +'</select>'
+   +'<select class="age-sel" data-i="'+i+'" style="width:76px;padding:9px;border:1px solid #d1d5db;border-radius:8px;font-size:13.5px">'
+   +AGES.map(([id,nm])=>'<option value="'+id+'"'+(v.age===id?' selected':'')+'>'+nm+'</option>').join('')
+   +'</select></div>';
+  slotsBox.appendChild(w);
+ });
+ slotsBox.querySelectorAll('.mbti-sel').forEach(s=>s.addEventListener('change',()=>{mbtiSel[+s.dataset.i].code=s.value||null}));
+ slotsBox.querySelectorAll('.gen-sel').forEach(s=>s.addEventListener('change',()=>{mbtiSel[+s.dataset.i].gender=s.value||null}));
+ slotsBox.querySelectorAll('.age-sel').forEach(s=>s.addEventListener('change',()=>{mbtiSel[+s.dataset.i].age=s.value||null}));
+}
+paxInput.addEventListener('input',renderSlots);
+renderSlots();
+
+const pm=document.getElementById('p-month');
+for(let m=1;m<=12;m++)pm.innerHTML+='<option value="'+m+'"'+(m===new Date().getMonth()+1?' selected':'')+'>'+m+'월</option>';
+
+function num(id){return Math.max(0,parseInt(document.getElementById(id).value)||0)}
+function pax(){return Math.min(8,Math.max(1,num('p-pax')))}
+function budgetTotal(){return +document.getElementById('p-budget').value||200}
+function budgetPer(){return Math.round(budgetTotal()/pax())}
+function region(){return document.getElementById('p-region').value}
+
+// ── 스코어링 ────────────────────────────────────────────────
+function score(d){
+ if(region()&&REGION_OF[region()]&&!REGION_OF[region()](d))return{sc:-999,why:[]};
+ let sc=0,why=[];
+ // MBTI 성향 부스트 — 인원별 성향을 합산 (다수 성향 가중)
+ const dimCount={};
+ mbtiSel.forEach(p=>{
+  const t=MBTI_TYPES.find(x=>x.c===p.code);if(!t)return;
+  Object.keys(t.dims).forEach(k=>{dimCount[t.dims[k]]=(dimCount[t.dims[k]]||0)+1});
+ });
+ Object.keys(dimCount).forEach(dim=>{
+  const share=dimCount[dim]/Math.max(1,mbtiSel.filter(p=>p.code).length||1);
+  (DIM_BOOST[dim]||[]).forEach(tag=>{
+   if(d.t.includes(tag)){sc+=1.5*share;why.push('MBTI 성향')}
+  });
+ });
+ const perBudget=budgetPer();
+ if(perBudget<60&&d.b===3)sc-=3;else if(perBudget<80&&d.b===3)sc-=1;
+ if(perBudget>200&&d.b===1)sc-=1;
+ const days=num('p-days');
+ if(days<=4&&!d.k&&d.h>5)sc-=2;if(days>=7&&!d.k)sc+=1;if(days<=3&&d.k)sc+=2;
+ const m=+pm.value,ms=MONTH_SEASON[m-1];
+ if(d.t.includes(ms))sc+=1.5;else sc-=0.5;
+ if(d.k)sc+=0.5;
+ return {sc,why:[...new Set(why)]};
+}
+function estCost(d){
+ const days=num('p-days')||4,n=pax();
+ const [lo,hi]=BUDGET_EST[d.b];
+ const per=Math.round((lo+(hi-lo)*0.5)/5*days/10)*10;
+ return {per,total:per*n,days,n};
+}
+function render(){
+ const days=num('p-days')||4,n=pax();
+ const ranked=DESTS.map(d=>({d,...score(d)})).filter(r=>r.sc>-900).sort((a,b)=>b.sc-a.sc);
+ const picks=[];
+ for(const r of ranked){
+  if(picks.length>=3)break;
+  if(picks.some(p=>p.d.c===r.d.c&&p.d.k===r.d.k))continue;
+  picks.push(r);
+ }
+ for(const r of ranked){if(picks.length>=3)break;if(!picks.includes(r))picks.push(r)}
+ const badge=['🥇 1안','🥈 2안','🥉 3안'];
+ let html='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:20px">';
+ picks.forEach((r,i)=>{
+  const d=r.d,c=estCost(d);
+  const seasonTxt=d.s.split(',').map(x=>{
+   const [a,b]=x.split('-').map(Number);
+   const names=['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'];
+   return names[a-1]+'~'+names[b-1];
+  }).join(', ');
+  html+='<div style="background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:20px;box-shadow:0 2px 8px rgba(0,0,0,.04)">'
+   +'<div style="font-size:13px;font-weight:800;color:#0f766e;margin-bottom:6px">'+badge[i]+' · '+(d.k?'국내':'해외')+' · '+d.c+'</div>'
+   +'<div style="font-size:19px;font-weight:800;color:#111;margin-bottom:4px">'+d.n+'</div>'
+   +'<div style="font-size:12.5px;color:#666;margin-bottom:10px">'+d.d+'</div>'
+   +'<div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px">'
+   +r.why.slice(0,6).map(w=>'<span style="font-size:11px;background:#f0fdfa;color:#0f766e;padding:3px 9px;border-radius:10px;font-weight:700">'+w+'</span>').join('')
+   +'</div>'
+   +'<div style="font-size:12.5px;color:#444;line-height:1.9;background:#f8fafc;border-radius:10px;padding:12px 14px">'
+   +'<b>💰 예상 비용</b> — 1인 약 '+c.per+'만원 × '+n+'명 ≈ <b>'+c.total+'만원</b> ('+days+'일 · 항공·숙소·식비 포함 대략치)<br>'
+   +'<b>📅 추천 기간</b> — '+days+'일 · 최적 시기 '+seasonTxt+(d.h?' · ICN에서 비행 약 '+d.h+'시간':'')+'<br>'
+   +'<b>🧭 이동</b> — '+(d.k?(d.n.includes('울릉')?'비행기+페리':'국내선/렌터카/기차'):'항공')+' · <b>🏨 숙소</b> — 상황에 맞게 선택'
+   +'</div>'
+   +'<button class="course-btn" data-idx="'+i+'" style="margin-top:12px;width:100%;background:#7c3aed;color:#fff;border:none;padding:11px;border-radius:10px;font-size:13.5px;font-weight:700;cursor:pointer">🗓️ 이 장소로 '+days+'일 코스 짜기</button>'
+   +'<div class="ai-box" id="ai-'+i+'" style="margin-top:10px;font-size:13px;color:#334155;line-height:1.8;background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:12px 14px;display:none"></div>'
+   +'<div class="course-box" id="course-'+i+'" style="margin-top:10px;font-size:13px;color:#1e293b;line-height:1.85;background:#eef2ff;border:1px solid #c7d2fe;border-radius:10px;padding:14px 16px;display:none;white-space:pre-wrap"></div>'
+   +'</div>';
+ });
+ html+='</div>';
+ document.getElementById('tf-result').innerHTML=html;
+ document.querySelectorAll('.course-btn').forEach(b=>b.addEventListener('click',()=>makeCourse(+b.dataset.idx,picks[+b.dataset.idx])));
+ return picks;
+}
+function mbtiSummary(){
+ const codes=mbtiSel.filter(p=>p.code).map(p=>p.code);
+ return codes.length?codes.join(', '):'미선택';
+}
+function partySummary(){
+ const g={m:0,f:0,o:0},ages={};
+ mbtiSel.forEach(p=>{if(p.gender&&g[p.gender]!==undefined)g[p.gender]++;if(p.age)ages[p.age]=(ages[p.age]||0)+1});
+ const parts=[];
+ if(g.m)parts.push('남성 '+g.m+'명');
+ if(g.f)parts.push('여성 '+g.f+'명');
+ if(g.o)parts.push('기타 '+g.o+'명');
+ const rest=pax()-g.m-g.f-g.o;
+ if(rest>0)parts.push('미지정 '+rest+'명');
+ const ap=Object.keys(ages).sort().map(a=>a+'대 '+ages[a]+'명');
+ if(ap.length)parts.push('연령: '+ap.join(', '));
+ return parts.join(', ')||pax()+'명';
+}
+function buildPrompt(picks){
+ const n=pax(),days=num('p-days')||4,bud=budgetTotal(),reg=document.getElementById('p-region');
+ const regName=reg.options[reg.selectedIndex].text;
+ let p='여행 조건: 인원='+n+'명('+partySummary()+', MBTI: '+mbtiSummary()+'), 기간='+days+'일, 총예산='+bud+'만원, 출발='+pm.value+'월, 지역='+regName+'.\n추천 후보 3곳:\n';
+ picks.forEach((r,i)=>{const d=r.d;p+='['+(i+1)+'안] '+d.n+' ('+d.c+(d.k?'·국내':'·해외')+') — '+d.d+'\n'});
+ p+='위 3곳 각각에 대해 순서대로 "===여행지명===" 다음 줄부터 3~4문장으로: 1) 이 조합에 왜 맞는지, 2) 추천 코스·먹거리·동선 팁, 3) 주의할 점이나 시즌 팁. 각 안을 ===이름=== 으로 구분해서 출력하세요.';
+ return p;
+}
+function coursePrompt(d){
+ const n=pax(),days=num('p-days')||4;
+ const reg=document.getElementById('p-region');
+ return '여행지: '+d.n+' ('+d.c+(d.k?'·국내':'·해외')+') — '+d.d+'.\n'
+  +'인원: '+n+'명('+partySummary()+', MBTI: '+mbtiSummary()+'), 기간: '+days+'일, 출발 월: '+pm.value+'월, 총예산: '+budgetTotal()+'만원, 희망 지역: '+reg.options[reg.selectedIndex].text+'.\n'
+  +'위 조건에 맞춰 '+d.n+'의 '+days+'일 여행코스를 일차별로 짜주세요. 형식: "1일차: ..." 형태로 각 일차당 3~5문장(아침/오후/저녁 동선 + 먹거리 + 이동팁, 인원 구성 고려). 마지막에 "💡 팁" 한 줄. 마크다운 없이 평문으로 출력하세요.';
+}
+async function aiCall(prompt){
+ const r=await fetch('https://jeju-cctv-proxy.jaehoonlee80.workers.dev/trip',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt})});
+ const j=await r.json();
+ if(!j.ok||!j.text)throw 0;
+ return j.text;
+}
+async function polish(picks){
+ try{
+  const text=await aiCall(buildPrompt(picks));
+  const parts=text.split(/===([^=\n]+)===/);
+  for(let i=1;i<parts.length;i+=2){
+   const name=parts[i].trim();
+   const body=parts[i+1].trim().slice(0,600);
+   picks.forEach((r2,idx)=>{
+    if(r2.d.n.includes(name)||name.includes(r2.d.n.split(' ')[0])){
+     const el=document.getElementById('ai-'+idx);
+     if(el){el.style.display='block';el.innerHTML='<b>✍️ AI 추천</b><br>'+body.replace(/\n/g,'<br>')}
+    }
+   });
+  }
+ }catch(e){
+  picks.forEach((r,idx)=>{
+   const el=document.getElementById('ai-'+idx);if(!el)return;
+   const d=r.d,why=r.why.slice(0,4).join('·');
+   el.style.display='block';
+   el.innerHTML='<b>✍️ 추천 메모</b><br>'+d.c+'의 '+d.n+' — '+d.d+' MBTI 성향과 조건에 맞춘 추천입니다. '+(d.k?'국내라 이동이 편하고':'비행 시간이 있지만 그만큼 색다른 경험을 줍니다')+'.';
+  });
+ }
+}
+async function makeCourse(idx,pick){
+ const d=pick.d,box=document.getElementById('course-'+idx),btn=document.querySelector('.course-btn[data-idx="'+idx+'"]');
+ box.style.display='block';box.textContent='⏳ AI가 '+d.n+' '+(num('p-days')||4)+'일 코스를 짜는 중…';
+ btn.disabled=true;btn.style.opacity='.6';
+ try{
+  const text=await aiCall(coursePrompt(d));
+  box.textContent=text.slice(0,6000);
+ }catch(e){
+  box.textContent='코스를 불러오지 못했습니다. 잠시 후 다시 시도해주세요.';
+ }
+ btn.disabled=false;btn.style.opacity='1';
+}
+document.getElementById('tf-go').addEventListener('click',()=>{
+ document.getElementById('tf-status').textContent='조건을 분석해 여행지를 추천하는 중…';
+ const picks=render();
+ polish(picks).finally(()=>{document.getElementById('tf-status').textContent='';});
+});
+</script>
+<div class="page-foot" style="margin-top:40px;padding-top:16px;border-top:1px solid #eee;font-size:12.5px;color:#767676">최종 업데이트: 2026-11-25 · 정보 출처: 각 페이지에 명시된 공식 채널·공공기관·관광공사 공개 자료</div><div class="rel-box" style="margin-top:36px;padding-top:16px;border-top:1px solid #eee"><h2 style="font-size:17px">관련 콘텐츠</h2><ul><li style="margin:4px 0"><a href="/familytrip/tripfinder/europe-family-guide.html">유럽 가족여행 완벽 가이드 — 도시 선택, 경비, 아이 동반 팁</a></li><li style="margin:4px 0"><a href="/familytrip/tripfinder/first-japan-family-guide.html">처음 가는 일본 가족여행 완벽 가이드 — 도시 선택부터 짐싸기까지</a></li><li style="margin:4px 0"><a href="/familytrip/tripfinder/jeju-family-guide.html">제주도 가족여행 완벽 가이드 — 동부/서부 동선, 아이 동반 시설, 물가와 교통</a></li></ul></div></main>
+<footer>
+  온 가족 여행 연구소 — 가족과 함께하는 여행 정보<br>
+  이 페이지는 제휴 링크를 포함할 수 있으며, 예약 시 수수료가 발생할 수 있습니다.<br>
+  <a href="/familytrip/privacy.html" style="color:#9ca3af">개인정보처리방침</a> ·
+  <a href="/familytrip/terms.html" style="color:#9ca3af">이용약관</a> ·
+  문의: (준비 중)
+</footer>
+<script src="/familytrip/live/lightbox.js"></script>
+<script src="/familytrip/live/weather.js"></script>
+</body>
+</html>
