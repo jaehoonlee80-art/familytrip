@@ -93,8 +93,8 @@ function init(){if(!LL)return;var m=L.map('mmap').setView(LL,16);L.tileLayer('ht
 var LL=null;fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&accept-language=ko&q='+encodeURIComponent("부산광역시 서구 아미동 2가 96-11")).then(function(x){return x.json()}).then(function(d){if(d&&d[0])LL=[+d[0].lat,+d[0].lon];go();}).catch(function(){document.getElementById('mmap').innerHTML='<p style=&quot;padding:16px;color:#888&quot;>지도를 불러오지 못했습니다. 주소로 검색해 주세요.</p>';});
 </script>
 
-<p><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous"></p>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
+<p><link rel="stylesheet" href="/familytrip/lib/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous"></p>
+<script src="/familytrip/lib/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
 
 <h2>📍 근처 다른 시장</h2>
 <ul><li><a href="mkt-734.html">대신시장</a> — 상설</li><li><a href="mkt-735.html">동대신1동골목시장</a> — 상설</li><li><a href="mkt-736.html">서대신1동골목시장</a> — 상설</li><li><a href="mkt-737.html">서대신동골목시장</a> — 상설</li><li><a href="mkt-739.html">송남시장</a> — 상설</li><li><a href="mkt-741.html">충무동골목시장</a> — 상설</li></ul>

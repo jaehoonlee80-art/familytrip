@@ -79,7 +79,7 @@ q.addEventListener('input',function(){{var t=q.value.trim().toLowerCase();
  function loadHls(cb){if(window.Hls){cb();return}
   if(hlsLoading){const t=setInterval(()=>{if(window.Hls){clearInterval(t);cb();}},200);return}hlsLoading=true;
   const s=document.createElement('script');
-  s.src='https://cdn.jsdelivr.net/npm/hls.js@1.5.18/dist/hls.min.js';
+  s.src='/familytrip/lib/hls.min.js';
   s.integrity='sha384-R2JqybiEexSXz60H6Zz28MdsqWWnMQlP+NDb7nIhDHWxx6sM7Otw7OWCq9EBCPsz';
   s.crossOrigin='anonymous';s.onload=cb;s.onerror=()=>{btn&&(btn.style.display='none')};
   document.head.appendChild(s);}

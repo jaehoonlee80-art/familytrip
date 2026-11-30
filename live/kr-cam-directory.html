@@ -36,7 +36,7 @@
   </nav>
 </header>
 <main><div class="meta">실시간 카메라 · 2026-11-26</div><h1>한국 실시간 카메라 디렉토리 — 산·바다·제주 공공 CCTV 190곳 지도</h1><p><link rel="stylesheet" href="/familytrip/lib/leaflet.css"></p>
-<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.18/dist/hls.min.js" integrity="sha384-R2JqybiEexSXz60H6Zz28MdsqWWnMQlP+NDb7nIhDHWxx6sM7Otw7OWCq9EBCPsz" crossorigin="anonymous"></script>
+<script src="/familytrip/lib/hls.min.js" integrity="sha384-R2JqybiEexSXz60H6Zz28MdsqWWnMQlP+NDb7nIhDHWxx6sM7Otw7OWCq9EBCPsz" crossorigin="anonymous"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Pretendard','Malgun Gothic',system-ui,sans-serif;background:#f6f4ef;color:#2b2b2b;line-height:1.6}
@@ -178,9 +178,20 @@ function mount(card){
  const bd=document.getElementById('lm-bd');
  switch(c.embed){
   case 'hls': bd.innerHTML='<video muted playsinline autoplay></video>'; playHls(bd.querySelector('video'),c.hls); break;
+  case 'hlsnap':
+   bd.innerHTML='<video muted playsinline autoplay></video><div class="ph" style="position:absolute;inset:0">연결 중…</div>';
+   {const v=bd.querySelector('video');let ok=false;
+    const fallback=()=>{if(ok||!v.isConnected)return;try{if(v._hls){v._hls.destroy();v._hls=null;}}catch(_){}v.remove();
+     bd.innerHTML=snapjobHTML(c);const im=bd.querySelector('img');
+     im.onerror=()=>{bd.innerHTML='<div class="ph"><a href="'+c.official+'" target="_blank" rel="noopener">실시간 연결 실패 — 공식 페이지에서 보기 ↗</a></div>';};
+     snapRefresh(im,()=>SNAP+c.snap+'?t='+Date.now(),60000);};
+    v.addEventListener('playing',()=>{ok=true;const ph=bd.querySelector('.ph');if(ph)ph.remove();},{once:true});
+    playHls(v,c.hls);
+    setTimeout(fallback,15000);}
+   break;
   case 'proxy': bd.innerHTML='<video muted playsinline autoplay></video><div class="ph" style="position:absolute;inset:0;display:none">연결 중…</div>'; startProxy(c,bd.querySelector('video')); break;
   case 'webrtc': startWebrtc(c,bd); break;
-  case 'snap': bd.innerHTML='<img loading="lazy" src="'+KF_IMG(c.code)+'" alt="'+esc(c.short)+'">'; snapRefresh(bd.querySelector('img'),()=>KF_IMG(c.code),20000); break;
+  case 'snap': bd.innerHTML='<img loading="lazy" src="'+KF_IMG(c.code)+'" alt="'+esc(c.short)+'">'; snapRefresh(bd.querySelector('img'),()=>KF_IMG(c.code),6000); break;
   case 'kbs': bd.innerHTML='<div class="ph">불러오는 중…</div>'; startKbs(c,bd); break;
   case 'snapjob':
    bd.innerHTML=snapjobHTML(c);
