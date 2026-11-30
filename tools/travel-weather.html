@@ -39,6 +39,15 @@
 <div id="wxGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin:20px 0"></div>
 <p style="font-size:13px;color:#595959">데이터: Open-Meteo · 새로고침하면 최신값으로 갱신됩니다</p>
 
+<h2>🔍 여행지 날씨 검색</h2>
+<p>도시·지역 이름을 입력하면 <strong>일별 예보·주간 요약·월별 기후(평균 기온·강수량)</strong> 를 바로 보여줍니다.</p>
+<div style="display:flex;gap:8px;margin:14px 0;flex-wrap:wrap">
+<input id="wx-q" type="text" placeholder="도시 이름 검색 — 예: 방콕, 파리, 삿포로, 발리" style="flex:1;min-width:220px;padding:12px 14px;border:1px solid #d1d5db;border-radius:10px;font-size:14px">
+<button id="wx-go" style="background:#0f766e;color:#fff;border:none;padding:12px 22px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer">검색</button>
+</div>
+<div id="wx-cands" style="margin-bottom:10px"></div>
+<div id="wx-detail"></div>
+
 <h2>도시별 날씨 상세</h2>
 <p>각 도시의 상세 기상 정보와 카메라 확인 링크입니다.</p>
 <table>
@@ -115,6 +124,113 @@ CITIES.forEach(c=>{
   card.innerHTML='<b>'+c.name+'</b><div style="font-size:13px;color:#999">날씨 정보를 불러오지 못했습니다</div>';
  });
 });
+
+// ── 여행지 검색 + 일별/주간/월별 날씨 ──────────────────────
+const $=id=>document.getElementById(id);
+const WD=['일','월','화','수','목','금','토'];
+const MN=['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'];
+const geoBase='https://api.open-meteo.com/v1/';
+const arcBase='https://archive-api.open-meteo.com/v1/archive';
+function fdate(s){const d=new Date(s+'T00:00:00');return (d.getMonth()+1)+'/'+d.getDate()+'('+WD[d.getDay()]+')';}
+function dim(s){return '<span style="color:#999">'+s+'</span>';}
+
+async function searchWx(){
+ const q=$('wx-q').value.trim();if(!q)return;
+ $('wx-cands').innerHTML=dim('검색 중…');$('wx-detail').innerHTML='';
+ try{
+  const r=await fetch('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(q)+'&count=6&language=ko&format=json');
+  const j=await r.json(),rs=j.results||[];
+  if(!rs.length){$('wx-cands').innerHTML=dim('검색 결과가 없습니다 — 도시명을 다시 입력해보세요.');return;}
+  window._wxRs=rs;
+  $('wx-cands').innerHTML=rs.map((p,i)=>'<button class="wx-cand" data-i="'+i+'" style="margin:0 6px 6px 0;padding:8px 14px;border:1px solid #d1d5db;background:#fff;border-radius:18px;font-size:13px;cursor:pointer">'+p.name+(p.admin1?', '+p.admin1:'')+(p.country?', '+p.country:'')+'</button>').join('');
+  document.querySelectorAll('.wx-cand').forEach(b=>b.onclick=()=>loadWx(window._wxRs[+b.dataset.i]));
+ }catch(e){$('wx-cands').innerHTML='<span style="color:#c00;font-size:13px">검색 실패 — 네트워크를 확인하세요</span>';}
+}
+$('wx-go').onclick=searchWx;
+$('wx-q').addEventListener('keydown',e=>{if(e.key==='Enter')searchWx()});
+
+async function loadWx(p){
+ $('wx-cands').innerHTML='';
+ $('wx-detail').innerHTML='<div style="background:#fff;border:1px solid #eee;border-radius:14px;padding:20px;margin-top:12px"><b>'+p.name+'</b> <span style="color:#999;font-size:13px">'+(p.country||'')+'</span><div style="font-size:13px;color:#999;margin-top:6px">날씨 불러오는 중…</div></div>';
+ try{
+  const [f,c]=await Promise.all([
+   fetch(geoBase+'forecast?latitude='+p.latitude+'&longitude='+p.longitude+'&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum&timezone=auto&forecast_days=7').then(r=>r.json()),
+   fetch(geoBase+'forecast?latitude='+p.latitude+'&longitude='+p.longitude+'&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m&timezone=auto').then(r=>r.json())
+  ]);
+  renderWx(p,f,c&&c.current);
+ }catch(e){
+  $('wx-detail').innerHTML='<div style="background:#fff;border:1px solid #eee;border-radius:14px;padding:20px;margin-top:12px;color:#c00;font-size:13px">날씨 정보를 불러오지 못했습니다</div>';
+ }
+}
+
+function renderWx(p,f,cur){
+ const dd=f.daily,times=dd.time;
+ const sel='<select id="wx-m" style="padding:8px 10px;border:1px solid #d1d5db;border-radius:8px;font-size:13px">'+MN.map((m,i)=>'<option value="'+(i+1)+'"'+(i===new Date().getMonth()?' selected':'')+'>'+m+'</option>').join('')+'</select>';
+ let h='<div style="background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:20px;margin-top:12px">'
+  +'<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">'
+  +'<div><b style="font-size:18px">'+p.name+'</b> <span style="color:#999;font-size:13px">'+(p.admin1?p.admin1+', ':'')+(p.country||'')+'</span></div>'
+  +(cur?'<div style="font-size:13px;color:#444">지금 '+icon(cur.weather_code)+' '+Math.round(cur.temperature_2m)+'°C · 체감 '+Math.round(cur.apparent_temperature)+'° · 풍속 '+Math.round(cur.wind_speed_10m)+'km/h</div>':'')
+  +'</div>';
+ // ── 일별 예보 ──
+ h+='<h3 style="font-size:15px;margin:18px 0 8px">📅 일별 예보 (향후 7일)</h3>'
+  +'<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13px">'
+  +'<tr style="background:#f8fafc"><th style="padding:8px;text-align:left">날짜</th><th>날씨</th><th>최고</th><th>최저</th><th>강수량</th></tr>'
+  +times.map((t,i)=>'<tr style="border-top:1px solid #f1f5f9"><td style="padding:8px">'+fdate(t)+'</td><td style="text-align:center">'+icon(dd.weather_code[i])+'</td><td style="text-align:center;font-weight:700">'+Math.round(dd.temperature_2m_max[i])+'°</td><td style="text-align:center">'+Math.round(dd.temperature_2m_min[i])+'°</td><td style="text-align:center">'+(dd.precipitation_sum[i]>0?dd.precipitation_sum[i].toFixed(1)+'mm':'—')+'</td></tr>').join('')
+  +'</table></div>';
+ // ── 주간 요약 ──
+ const avgMax=times.reduce((a,_,i)=>a+dd.temperature_2m_max[i],0)/times.length;
+ const avgMin=times.reduce((a,_,i)=>a+dd.temperature_2m_min[i],0)/times.length;
+ const totPre=times.reduce((a,_,i)=>a+dd.precipitation_sum[i],0);
+ const wetDays=times.filter((_,i)=>dd.precipitation_sum[i]>=1).length;
+ const rainy=times.map((t,i)=>({t,p:dd.precipitation_sum[i]})).sort((a,b)=>b.p-a.p)[0];
+ h+='<h3 style="font-size:15px;margin:18px 0 8px">📊 주간 요약</h3>'
+  +'<div style="display:flex;flex-wrap:wrap;gap:8px;font-size:13px">'
+  +'<span style="background:#f0fdfa;border-radius:10px;padding:8px 12px">평균 최고 <b>'+Math.round(avgMax)+'°C</b></span>'
+  +'<span style="background:#f0fdfa;border-radius:10px;padding:8px 12px">평균 최저 <b>'+Math.round(avgMin)+'°C</b></span>'
+  +'<span style="background:#eff6ff;border-radius:10px;padding:8px 12px">주간 강수량 <b>'+totPre.toFixed(1)+'mm</b></span>'
+  +'<span style="background:'+(wetDays?'#fef2f2':'#f0fdf4')+';border-radius:10px;padding:8px 12px">비 오는 날 <b>'+wetDays+'일</b>/7일</span>'
+  +(rainy&&rainy.p>0?'<span style="background:#fff7ed;border-radius:10px;padding:8px 12px">최다 강수 '+fdate(rainy.t)+' <b>'+rainy.p.toFixed(1)+'mm</b></span>':'')
+  +'</div>';
+ // ── 월별 기후 ──
+ h+='<h3 style="font-size:15px;margin:18px 0 8px">🗓️ 월별 기후 (과거 실측 평균)</h3>'
+  +'<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;margin-bottom:10px">월 선택: '+sel+' <span style="color:#999">해당 월의 최근 1년 실측 평균 기온·강수량입니다</span></div>'
+  +'<div id="wx-month"></div></div>';
+ $('wx-detail').innerHTML=h;
+ $('wx-m').onchange=e=>loadMonth(p,+e.target.value);
+ loadMonth(p,+$('wx-m').value);
+}
+const _monthCache={};
+async function loadMonth(p,m){
+ const key=p.latitude+','+p.longitude+','+m;
+ const box=$('wx-month');
+ if(box)box.innerHTML=dim('해당 월 기후 데이터 불러오는 중…');
+ try{
+  let j=_monthCache[key];
+  if(!j){
+   const now=new Date(),cy=now.getFullYear(),cm=now.getMonth()+1;
+   const y=(m<cm)?cy:cy-1;
+   const last=new Date(y,m,0).getDate();
+   const s=y+'-'+String(m).padStart(2,'0')+'-01',e=y+'-'+String(m).padStart(2,'0')+'-'+String(last).padStart(2,'0');
+   j=await fetch(arcBase+'?latitude='+p.latitude+'&longitude='+p.longitude+'&start_date='+s+'&end_date='+e+'&daily=temperature_2m_max,temperature_2m_min,precipitation_sum&timezone=auto').then(r=>r.json());
+   _monthCache[key]=j;
+  }
+  const dd=j.daily;if(!dd||!dd.time){if(box)box.innerHTML=dim('데이터 없음');return;}
+  const n=dd.time.length;
+  const aMax=dd.temperature_2m_max.reduce((a,b)=>a+b,0)/n;
+  const aMin=dd.temperature_2m_min.reduce((a,b)=>a+b,0)/n;
+  const tot=dd.precipitation_sum.reduce((a,b)=>a+b,0);
+  const wet=dd.precipitation_sum.filter(x=>x>=1).length;
+  const mx=Math.max(...dd.precipitation_sum);
+  if(box)box.innerHTML='<div style="display:flex;flex-wrap:wrap;gap:8px;font-size:13px">'
+   +'<span style="background:#f0fdfa;border-radius:10px;padding:8px 12px">평균 최고 <b>'+Math.round(aMax)+'°C</b></span>'
+   +'<span style="background:#f0fdfa;border-radius:10px;padding:8px 12px">평균 최저 <b>'+Math.round(aMin)+'°C</b></span>'
+   +'<span style="background:#eff6ff;border-radius:10px;padding:8px 12px">월 강수량 <b>'+tot.toFixed(0)+'mm</b></span>'
+   +'<span style="background:'+(wet?'#fef2f2':'#f0fdf4')+';border-radius:10px;padding:8px 12px">비 오는 날 <b>'+wet+'일</b>/'+n+'일</span>'
+   +(mx>0?'<span style="background:#fff7ed;border-radius:10px;padding:8px 12px">최다 일강수 <b>'+mx.toFixed(1)+'mm</b></span>':'')
+   +'<span style="background:#f8fafc;border-radius:10px;padding:8px 12px;color:#666">기준: '+j.daily.time[0].slice(0,7)+' 실측</span>'
+   +'</div>';
+ }catch(e){if(box)box.innerHTML='<span style="color:#c00;font-size:13px">월별 데이터 로드 실패</span>';}
+}
 </script>
 <div class="page-foot" style="margin-top:40px;padding-top:16px;border-top:1px solid #eee;font-size:12.5px;color:#767676">최종 업데이트: 2026-11-20 · 정보 출처: 각 페이지에 명시된 공식 채널·공공기관·관광공사 공개 자료</div><div class="rel-box" style="margin-top:36px;padding-top:16px;border-top:1px solid #eee"><h2 style="font-size:17px">관련 콘텐츠</h2><ul><li style="margin:4px 0"><a href="/familytrip/tools/airport-transfer.html">공항→시내 교통 비교기 — 인원·짐에 맞는 최적 교통수단</a></li><li style="margin:4px 0"><a href="/familytrip/tools/currency-converter.html">여행 환율 계산기 — 실시간 환율로 여행 경비 즉시 환산</a></li><li style="margin:4px 0"><a href="/familytrip/tools/family-cost-calculator.html">가족여행 경비 계산기 — 지역·인원·일정·예산 범위로 총예산 자동 예측</a></li></ul></div></main>
 <footer>

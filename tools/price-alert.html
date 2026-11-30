@@ -98,7 +98,23 @@ function show(t,ok){msg.style.display='block';msg.className='msg '+(ok?'ok':'err
  // datalist에 인기 목적지 채우기
  const pops=['도쿄','오사카','교토','후쿠오카','오키나와','제주','방콕','다낭','호이안','푸켓','싱가포르','쿠알라룸푸르','호치민','하와이','괌','사이판','파리','런던','로마','바르셀로나','프라하','방콕'];
  const dl=document.getElementById('pa-places');
- pops.forEach(p=>{const o=document.createElement('option');o.value=p;dl.appendChild(o)});
+ pops.forEach(p=>{const o=document.createElement('option');o.value=p;o.label='인기 여행지';dl.appendChild(o)});
+ // 입력하면 전 세계 도시 자동완성 (Open-Meteo 지오코딩)
+ let _acT=null;
+ pl.addEventListener('input',()=>{
+  clearTimeout(_acT);
+  const q=pl.value.trim();
+  if(q.length<2)return;
+  _acT=setTimeout(async()=>{
+   try{
+    const r=await fetch('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(q)+'&count=8&language=ko&format=json');
+    const j=await r.json(),rs=j.results||[];
+    if(!rs.length)return;
+    dl.innerHTML='';
+    rs.forEach(p=>{const o=document.createElement('option');o.value=p.name;o.label=[p.admin1,p.country].filter(Boolean).join(', ');dl.appendChild(o)});
+   }catch(e){}
+  },250);
+ });
 })();
 document.getElementById('pa-submit').onclick=async()=>{
  const btn=document.getElementById('pa-submit');

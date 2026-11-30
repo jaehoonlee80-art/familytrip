@@ -159,11 +159,7 @@ function goDB(){
      +'<div style="font-size:11.5px;color:#0f766e;font-weight:700;margin-top:8px">📋 소개·가는 법·운영시간·입장료·지도 보기 →</div></a>';return;}
    let det='<div style="font-size:12.5px;color:#444;line-height:1.7;margin:8px 0 0 4px">';
    if(s[1])det+='<p style="margin:0 0 8px">'+esc(s[1])+'</p>';
-   det+='<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px">'
-   if(isKR){
-    det+=
-   }
-   det+='</div>';
+   det+='<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px">';
    det+='<a href="/familytrip/cities/'+cslug+'.html" style="font-size:12.5px;color:#0f766e;font-weight:700;text-decoration:none">도시 가이드에서 '+esc(s[0])+' 상세 보기 →</a><br>';
    det+='</div>';
    html+='<details style="margin-bottom:10px;border:1px solid #eee;border-radius:10px;padding:10px 14px;background:#fafafa">'
@@ -363,7 +359,7 @@ function transportCard(r,isKR){
   aLink(gFlights,'Google 항공권','#e8f5e9','#166534')+aLink('https://flight.naver.com','네이버 항공권','#e8f5e9','#166534')+aLink('https://www.klook.com/flight/','Klook 항공','#fef3c7','#92400e'));
  if(isKR){
   if(isJeju){
-   cards+=card('⛴️','페리·카페리','제주↔부산(삼천포)·목포·완도 등 여객선·카페리 운항 — 차량·오토바이·자전거 반입 가능, 소요 4~8시간. 당일치기~당일 도착 가능',
+   cards+=card('⛴️','페리·카페리','제주↔부산(삼천포)·목포·완도 등 여객선·카페리 운항 — 차량·오토바이·자전거 반입 가능, 소요 4~8시간. 당일치기~당일 도착 가능','');
   }else{
    const ktxH=(distKm*1.2/300+0.5);
    cards+=card('🚄','KTX·SRT','서울 기준 철로 거리 추정 약 '+Math.round(distKm*1.2).toLocaleString()+'km · 소요 약 <b>'+ktxH.toFixed(1)+'시간</b>대 (서울 출발 기준, 도착지에 따라 역이 다름)',
@@ -513,7 +509,6 @@ async function renderCustom(r){
     +'<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px">'
     +'<a href="'+s.url+'" target="_blank" rel="noopener" style="font-size:12px;background:#e8f5e9;color:#166534;padding:4px 10px;border-radius:14px;text-decoration:none;font-weight:600">📖 위키백과</a>'
     +'🎫 예매·투어'
-    +(isKR?:'')
     +'</div></div></details>';});
   html+='</div>';}
  if(r.alts&&r.alts.length>1&&r.items.length<6){

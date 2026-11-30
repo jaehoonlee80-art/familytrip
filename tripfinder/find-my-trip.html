@@ -166,6 +166,41 @@ const DESTS=[
 {n:'사이판',c:'미국',k:0,t:['beach','hotel','flight','relax','active'],b:2,h:4,s:'12~5',d:'마이크로비치·러슈안 람사원·스노클링'}
 ];
 const BUDGET_EST={1:[60,110],2:[100,180],3:[160,300]};
+// 여행지별 실제 가격대 (만원) — air: 해외 왕복 항공 1인 / move: 국내 교통비 1인 왕복 / hotel: 1박 숙소 평균
+const PRICE={
+'제주 서귀포·성산':{move:[5,15],hotel:[10,35]},'제주 협재·함덕':{move:[5,15],hotel:[10,35]},
+'서울':{move:[3,10],hotel:[12,45]},'부산':{move:[4,12],hotel:[10,35]},'경주':{move:[3,8],hotel:[8,28]},
+'강릉·주문진':{move:[4,10],hotel:[9,30]},'전주 한옥마을':{move:[3,8],hotel:[8,28]},'여수':{move:[4,12],hotel:[9,30]},
+'통영':{move:[3,8],hotel:[8,28]},'포항':{move:[3,8],hotel:[8,28]},'속초·설악산':{move:[4,12],hotel:[9,32]},
+'남이섬·여주':{move:[2,7],hotel:[8,28]},'안동 하회마을':{move:[3,8],hotel:[8,28]},'목포':{move:[3,8],hotel:[8,28]},
+'인천 송도':{move:[2,7],hotel:[10,38]},'대구':{move:[3,10],hotel:[9,32]},'강릉':{move:[3,9],hotel:[9,30]},
+'가평·춘천':{move:[2,7],hotel:[8,28]},'울릉도':{move:[15,35],hotel:[10,32]},'여주 세종대왕릉':{move:[2,6],hotel:[8,25]},
+'도쿄':{air:[25,75],hotel:[15,50]},'오사카':{air:[25,70],hotel:[12,42]},'교토':{air:[25,70],hotel:[12,42]},
+'후쿠오카':{air:[20,60],hotel:[10,38]},'삿포로':{air:[30,80],hotel:[15,48]},'오키나와':{air:[30,85],hotel:[18,55]},
+'타이베이':{air:[30,75],hotel:[12,40]},'홍콩':{air:[35,85],hotel:[15,48]},
+'방콕':{air:[35,85],hotel:[8,32]},'치앙마이':{air:[35,90],hotel:[6,28]},
+'다낭':{air:[35,90],hotel:[7,28]},'호치민':{air:[35,90],hotel:[8,30]},'하노이':{air:[35,95],hotel:[8,30]},
+'푸꾸옥':{air:[40,100],hotel:[10,38]},
+'발리 우붓':{air:[45,110],hotel:[10,38]},
+'세부':{air:[40,100],hotel:[10,38]},'보라카이':{air:[40,105],hotel:[12,42]},
+'코타키나발루':{air:[45,110],hotel:[12,40]},
+'파리':{air:[90,210],hotel:[25,75]},'런던':{air:[85,200],hotel:[25,75]},'로마':{air:[90,210],hotel:[22,70]},
+'바르셀로나':{air:[90,210],hotel:[20,65]},'프라하':{air:[80,180],hotel:[15,50]},
+'암스테르담':{air:[90,210],hotel:[25,75]},'비엔나':{air:[90,210],hotel:[20,60]},
+'산토리니':{air:[100,230],hotel:[30,85]},'인터라켄':{air:[100,240],hotel:[25,75]},
+'뉴욕':{air:[100,250],hotel:[30,85]},'하와이 오아후':{air:[90,210],hotel:[25,75]},
+'두바이':{air:[80,190],hotel:[20,65]},'이스탄불':{air:[70,170],hotel:[12,45]},
+'괌':{air:[45,115],hotel:[15,55]},'사이판':{air:[40,105],hotel:[12,48]}
+};
+const MOVE_TXT={
+'제주':'김포/김해→제주공항 직항 약 1시간, KTX+페리도 가능',
+'울릉':'울릉공항 직항(포항/무안 출발) + 고성/강릉 페리',
+'_kr':'KTX·고속버스·렌터카 중 선택 — 수도권 기준 2~5시간',
+'_osaka':'KIX 공항 → 난카·우메다 직통 리무진버스·난카이철도',
+'_tokyo':'나리타/하네다 → 스카이라이너·게이세이·모노레일',
+'_seoul':'KTX·공항철도·버스 환승 — 도심권 역세권 도보 이동',
+'_jeju':'제주공항 → 600/600번 버스·공항리무진, 시내 렌터카 1일 4~6만원'
+};
 const MONTH_SEASON=['winter','winter','spring','spring','spring','summer','summer','summer','autumn','autumn','autumn','winter'];
 const SEASON_KO={spring:'봄',summer:'여름',autumn:'가을',winter:'겨울'};
 
@@ -217,6 +252,7 @@ function score(d){
  if(region()&&REGION_OF[region()]&&!REGION_OF[region()](d))return{sc:-999,why:[]};
  let sc=0,why=[];
  // MBTI 성향 부스트 — 인원별 성향을 합산 (다수 성향 가중)
+ const DIM_KO={social:'사교형',solo:'혼행·조용한 여행 선호',planner:'계획형',spont:'즉흥형',exp:'경험·즐김 선호',eff:'효율·알찬 동선',sense:'현지 먹거리·쇼핑',deep:'문화·역사·자연'};
  const dimCount={};
  mbtiSel.forEach(p=>{
   const t=MBTI_TYPES.find(x=>x.c===p.code);if(!t)return;
@@ -225,24 +261,32 @@ function score(d){
  Object.keys(dimCount).forEach(dim=>{
   const share=dimCount[dim]/Math.max(1,mbtiSel.filter(p=>p.code).length||1);
   (DIM_BOOST[dim]||[]).forEach(tag=>{
-   if(d.t.includes(tag)){sc+=1.5*share;why.push('MBTI 성향')}
+   if(d.t.includes(tag)){sc+=1.5*share;if(!why.includes(DIM_KO[dim]))why.push(DIM_KO[dim])}
   });
  });
  const perBudget=budgetPer();
- if(perBudget<60&&d.b===3)sc-=3;else if(perBudget<80&&d.b===3)sc-=1;
+ if(perBudget<60&&d.b===3){sc-=3;why.push('예산 빠듯 — 절약 필요')}
+ else if(perBudget<80&&d.b===3){sc-=1;why.push('예산 빠듯')}
  if(perBudget>200&&d.b===1)sc-=1;
+ if(perBudget>=80&&perBudget<=180&&d.b===2)why.push('예산대 적합');
  const days=num('p-days');
- if(days<=4&&!d.k&&d.h>5)sc-=2;if(days>=7&&!d.k)sc+=1;if(days<=3&&d.k)sc+=2;
+ if(days<=4&&!d.k&&d.h>5){sc-=2;why.push('짧은 일정엔 멀리')}
+ if(days>=7&&!d.k){sc+=1;why.push('긴 일정에 적합')}
+ if(days<=3&&d.k){sc+=2;why.push('짧은 국내 여행에 최적')}
  const m=+pm.value,ms=MONTH_SEASON[m-1];
- if(d.t.includes(ms))sc+=1.5;else sc-=0.5;
- if(d.k)sc+=0.5;
+ if(d.t.includes(ms)){sc+=1.5;why.push(SEASON_KO[ms]+'이 최적 시즌')}
+ else {sc-=0.5;why.push('비수기 — 덜 붐비는 장점')}
+ if(d.k){sc+=0.5;why.push('국내 — 이동 편함')}
  return {sc,why:[...new Set(why)]};
 }
 function estCost(d){
  const days=num('p-days')||4,n=pax();
- const [lo,hi]=BUDGET_EST[d.b];
- const per=Math.round((lo+(hi-lo)*0.5)/5*days/10)*10;
- return {per,total:per*n,days,n};
+ const pr=PRICE[d.n]||{air:[40,90],hotel:[10,35],move:[5,15]};
+ const tr=d.k?pr.move:pr.air;
+ const trm=(tr[0]+tr[1])/2, hm=(pr.hotel[0]+pr.hotel[1])/2;
+ const rooms=Math.ceil(n/2);
+ const total=Math.round((n*trm+rooms*hm*(days-1)+n*days*12)/10)*10;
+ return {per:Math.round(total/n),total,days,n};
 }
 function render(){
  const days=num('p-days')||4,n=pax();
@@ -259,10 +303,18 @@ function render(){
  picks.forEach((r,i)=>{
   const d=r.d,c=estCost(d);
   const seasonTxt=d.s.split(',').map(x=>{
-   const [a,b]=x.split('-').map(Number);
+   const [a,b]=x.split('~').map(Number);
    const names=['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'];
-   return names[a-1]+'~'+names[b-1];
+   return a&&b?names[a-1]+'~'+names[b-1]:x;
   }).join(', ');
+  const pr=PRICE[d.n]||{air:[40,90],hotel:[10,35],move:[5,15]};
+  const tr=d.k?pr.move:pr.air;
+  const trLabel=d.k?'교통':'항공 왕복';
+  const moveTxt=d.k
+   ?(d.n.includes('울릉')?'항공(포항/무안→울릉)+울릉항 페리':'KTX·고속버스·렌터카 중 선택 — 수도권 기준 2~5시간')
+   :(d.n==='도쿄'?'나리타/하네다→스카이라이너·게이세이 직결, 시내까지 1시간 내외'
+    :d.n==='오사카'||d.n==='교토'?'간사이공항→난카이·JR 직통, 우메다/난바까지 1시간 내외'
+    :'직항/경유 항공 — 공항에서 시내까지 리무진버스·철도 연결');
   html+='<div style="background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:20px;box-shadow:0 2px 8px rgba(0,0,0,.04)">'
    +'<div style="font-size:13px;font-weight:800;color:#0f766e;margin-bottom:6px">'+badge[i]+' · '+(d.k?'국내':'해외')+' · '+d.c+'</div>'
    +'<div style="font-size:19px;font-weight:800;color:#111;margin-bottom:4px">'+d.n+'</div>'
@@ -271,9 +323,10 @@ function render(){
    +r.why.slice(0,6).map(w=>'<span style="font-size:11px;background:#f0fdfa;color:#0f766e;padding:3px 9px;border-radius:10px;font-weight:700">'+w+'</span>').join('')
    +'</div>'
    +'<div style="font-size:12.5px;color:#444;line-height:1.9;background:#f8fafc;border-radius:10px;padding:12px 14px">'
-   +'<b>💰 예상 비용</b> — 1인 약 '+c.per+'만원 × '+n+'명 ≈ <b>'+c.total+'만원</b> ('+days+'일 · 항공·숙소·식비 포함 대략치)<br>'
+   +'<b>💰 예상 비용</b> — '+trLabel+' 1인 약 '+tr[0]+'~'+tr[1]+'만원 · 숙소 1박 '+pr.hotel[0]+'~'+pr.hotel[1]+'만원 → 총 약 <b>'+c.total+'만원</b> ('+days+'일·'+n+'명·항공/교통+숙소+식비 포함 대략치)<br>'
    +'<b>📅 추천 기간</b> — '+days+'일 · 최적 시기 '+seasonTxt+(d.h?' · ICN에서 비행 약 '+d.h+'시간':'')+'<br>'
-   +'<b>🧭 이동</b> — '+(d.k?(d.n.includes('울릉')?'비행기+페리':'국내선/렌터카/기차'):'항공')+' · <b>🏨 숙소</b> — 상황에 맞게 선택'
+   +'<b>🧭 이동</b> — '+moveTxt+'<br>'
+   +'<b>🏨 숙소</b> — 1박 평균 '+pr.hotel[0]+'~'+pr.hotel[1]+'만원 · 호텔/리조트/게스트하우스 중 선택'
    +'</div>'
    +'<button class="course-btn" data-idx="'+i+'" style="margin-top:12px;width:100%;background:#7c3aed;color:#fff;border:none;padding:11px;border-radius:10px;font-size:13.5px;font-weight:700;cursor:pointer">🗓️ 이 장소로 '+days+'일 코스 짜기</button>'
    +'<div class="ai-box" id="ai-'+i+'" style="margin-top:10px;font-size:13px;color:#334155;line-height:1.8;background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:12px 14px;display:none"></div>'
