@@ -193,6 +193,25 @@ function mount(card){
   case 'webrtc': startWebrtc(c,bd); break;
   case 'snap': bd.innerHTML='<img loading="lazy" src="'+KF_IMG(c.code)+'" alt="'+esc(c.short)+'">'; snapRefresh(bd.querySelector('img'),()=>KF_IMG(c.code),6000); break;
   case 'kbs': bd.innerHTML='<div class="ph">불러오는 중…</div>'; startKbs(c,bd); break;
+  case 'hlsraw':
+   if(window.LOCAL_PROXY){
+    bd.innerHTML='<video muted playsinline autoplay></video><div class="ph" style="position:absolute;inset:0">연결 중…</div>';
+    {const v=bd.querySelector('video');let ok=false;
+     const purl=LOCAL_PROXY+'/p?u='+encodeURIComponent(c.hls_raw);
+     const fallback=()=>{if(ok||!v.isConnected)return;try{if(v._hls){v._hls.destroy();v._hls=null;}}catch(_){}v.remove();
+      bd.innerHTML=snapjobHTML(c);const im=bd.querySelector('img');
+      im.onerror=()=>{bd.innerHTML='<div class="ph">실시간 연결 실패</div>';};
+      snapRefresh(im,()=>SNAP+c.snap+'?t='+Date.now(),60000);};
+     v.addEventListener('playing',()=>{ok=true;const ph=bd.querySelector('.ph');if(ph)ph.remove();},{once:true});
+     playHls(v,purl);
+     setTimeout(fallback,15000);}
+   }else{
+    bd.innerHTML=snapjobHTML(c);
+    const _imA=bd.querySelector('img');
+    _imA.onerror=()=>{bd.innerHTML='<div class="ph">실시간 연결 실패</div>';};
+    snapRefresh(_imA,()=>SNAP+c.snap+'?t='+Date.now(),60000);
+   }
+   break;
   case 'snapjob':
    bd.innerHTML=snapjobHTML(c);
    const _im=bd.querySelector('img');
@@ -277,6 +296,8 @@ function initWrtc(c,bd,done){
  }catch(e){const ph=bd.querySelector('.ph');if(ph)ph.textContent='연결 실패';}
 }
 // ── boot ──
+window.LOCAL_PROXY='';
+fetch('local-proxy.json').then(r=>r.json()).then(j=>{if(j&&j.url)window.LOCAL_PROXY=j.url;}).catch(()=>{}).finally(()=>{
 fetch('kr-cams.json').then(r=>r.json()).then(cams=>{
  CAMS=cams;
  document.getElementById('total').textContent=cams.length;
@@ -284,6 +305,7 @@ fetch('kr-cams.json').then(r=>r.json()).then(cams=>{
  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{
   attribution:'Tiles © Esri — Source: Esri, DeLorme, NAVTEQ, USGS, NPS',maxZoom:19}).addTo(MAP);
  tabsHTML();render('all');
+});
 });
 </script>
 <div class="page-foot" style="margin-top:40px;padding-top:16px;border-top:1px solid #eee;font-size:12.5px;color:#767676">최종 업데이트: 2026-11-26 · 정보 출처: 각 페이지에 명시된 공식 채널·공공기관·관광공사 공개 자료</div></main>
