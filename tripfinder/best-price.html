@@ -244,7 +244,7 @@ function gHotels(){
         '<tr style="background:#f9fafb"><th style="text-align:left;padding:8px">가격</th><th style="text-align:left;padding:8px">호텔</th><th style="text-align:left;padding:8px">등급</th><th style="text-align:left;padding:8px">구역</th><th style="text-align:left;padding:8px">요금제</th></tr>';
       hs.forEach((h,i)=>{
         html+='<tr style="border-top:1px solid #f3f4f6'+(i===0?';background:#f0fdfa':'')+'"><td style="padding:8px;font-weight:800;color:'+(i===0?'#0f766e':'#111')+'">'+won(h.price)+(i===0?' 🏆':'')+'</td>'+
-        '<td style="padding:8px">'+esc(h.name)+(h.room?' <span style="color:#9ca3af;font-size:11px">'+esc(h.room.slice(0,30))+'</span>':'')+'</td>'+
+        '<td style="padding:8px">'+(h.photo?'<img src="'+esc(h.photo)+'" loading="lazy" style="width:44px;height:32px;object-fit:cover;border-radius:6px;vertical-align:middle;margin-right:6px" onerror="this.remove()">':'')+esc(h.name)+(h.room?' <span style="color:#9ca3af;font-size:11px">'+esc(h.room.slice(0,30))+'</span>':'')+'</td>'+
         '<td style="padding:8px;font-size:12px">'+esc(h.stars||'-')+'</td><td style="padding:8px;font-size:12px">'+esc(h.zone||'-')+'</td>'+
         '<td style="padding:8px;font-size:12px">'+esc(h.board||'-')+'</td></tr>';
       });
