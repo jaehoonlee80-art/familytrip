@@ -69,7 +69,12 @@
 <option value="dates" selected>날짜 지정 검색</option>
 <option value="month">월별 최저가 캘린더</option>
 </select></div>
-<div id="f-dates-wrap"><label style="font-size:12px;font-weight:700;color:#4b5563">출발일 → 귀국일</label>
+<div><label style="font-size:12px;font-weight:700;color:#4b5563">항공권 종류</label>
+<select id="f-ow" style="width:100%;margin-top:5px;padding:10px;border:1px solid #d1d5db;border-radius:8px;font-size:14px">
+<option value="0" selected>왕복</option>
+<option value="1">편도</option>
+</select></div>
+<div id="f-dates-wrap"><label style="font-size:12px;font-weight:700;color:#4b5563">출발일 <span id="f-ret-label">→ 귀국일</span></label>
 <div style="display:flex;gap:6px;margin-top:5px">
 <input id="f-dep" type="date" style="flex:1;min-width:0;padding:9px;border:1px solid #d1d5db;border-radius:8px;font-size:13px">
 <input id="f-ret" type="date" style="flex:1;min-width:0;padding:9px;border:1px solid #d1d5db;border-radius:8px;font-size:13px">
@@ -140,6 +145,13 @@ mode.onchange=()=>{
   document.getElementById('f-dates-wrap').style.display=d?'block':'none';
   document.getElementById('f-month-wrap').style.display=d?'none':'block';
 };
+const owSel=document.getElementById('f-ow');
+owSel.onchange=()=>{
+  const one=owSel.value==='1';
+  document.getElementById('f-ret-label').textContent=one?'(편도 — 귀국일 불필요)':'→ 귀국일';
+  document.getElementById('f-ret').style.opacity=one?'.4':'1';
+  document.getElementById('f-ret').disabled=one;
+};
 // 기본값: 30일 후 3박
 const iso=d=>d.toISOString().slice(0,10);
 const d30=new Date(Date.now()+30*864e5),d33=new Date(Date.now()+33*864e5);
@@ -150,8 +162,10 @@ function gFlights(){
   const org=document.getElementById('f-org').value,dest=document.getElementById('f-dest').value.trim();
   if(!dest){document.getElementById('f-status').textContent='목적지를 입력하세요.';return;}
   const p=new URLSearchParams({place:dest,origin:org});
-  if(mode.value==='dates'){p.set('dep',document.getElementById('f-dep').value);p.set('ret',document.getElementById('f-ret').value);}
-  else p.set('dep',document.getElementById('f-month').value||iso(d30).slice(0,7));
+  const one=owSel.value==='1';
+  if(one) p.set('oneway','1');
+  if(mode.value==='dates'){p.set('dep',document.getElementById('f-dep').value);if(!one)p.set('ret',document.getElementById('f-ret').value);}
+  else {p.set('dep',document.getElementById('f-month').value||iso(d30).slice(0,7));if(!one)p.set('ret',document.getElementById('f-month').value||iso(d33).slice(0,7));}
   document.getElementById('f-status').textContent='실제 검색 운임 데이터를 가져오는 중… (최대 20초)';
   document.getElementById('f-result').innerHTML='';
   fetch(WP+'/tp?'+p,{headers:{'Origin':'https://jaehoonlee80-art.github.io'}})
@@ -169,15 +183,15 @@ function gFlights(){
         '<div style="font-size:12px;font-weight:800;color:#0f766e">🏆 이 조건 최저가</div>'+
         '<div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:6px">'+
         '<span style="font-size:26px;font-weight:900;color:#0f766e">'+won(low.price)+'</span>'+
-        '<span style="font-size:13px;color:#6b7280">'+esc(low.depart||'')+(low.ret?' → '+esc(low.ret):' · 편도/미정')+'</span></div>'+
+        '<span style="font-size:13px;color:#6b7280">'+esc(low.depart||'')+(one?' · 편도':(low.ret?' → '+esc(low.ret):' · 편도/미정'))+'</span></div>'+
         '<div style="font-size:12px;color:#6b7280;margin-top:6px">'+
         (low.changes===0?'직항':low.changes+'회 경유')+' · 비행 '+low.hours+'시간'+(low.agency?' · '+esc(low.agency):'')+'</div></div>';
       html+='<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13px">'+
-        '<tr style="background:#f9fafb"><th style="text-align:left;padding:8px">가격</th><th style="text-align:left;padding:8px">출발일</th><th style="text-align:left;padding:8px">귀국일</th><th style="text-align:left;padding:8px">경유</th><th style="text-align:left;padding:8px">소요</th></tr>';
+        '<tr style="background:#f9fafb"><th style="text-align:left;padding:8px">가격</th><th style="text-align:left;padding:8px">출발일</th><th style="text-align:left;padding:8px">'+(one?'':'귀국일')+'</th><th style="text-align:left;padding:8px">경유</th><th style="text-align:left;padding:8px">소요</th></tr>';
       prices.forEach(p=>{
-        const q='flights from '+org+' to '+dest+' on '+(p.depart||'')+' returning '+(p.ret||'');
+        const q='flights from '+org+' to '+dest+' on '+(p.depart||'')+(one?' one way':' returning '+(p.ret||''));
         html+='<tr style="border-top:1px solid #f3f4f6"><td style="padding:8px;font-weight:800;color:'+(p===low?'#0f766e':'#111')+'">'+won(p.price)+(p===low?' 🏆':'')+'</td>'+
-        '<td style="padding:8px">'+esc(p.depart||'-')+'</td><td style="padding:8px">'+esc(p.ret||'-')+'</td>'+
+        '<td style="padding:8px">'+esc(p.depart||'-')+'</td>'+(one?'':'<td style="padding:8px">'+esc(p.ret||'-')+'</td>')+
         '<td style="padding:8px">'+(p.changes===0?'직항':p.changes+'회 경유')+'</td><td style="padding:8px">'+p.hours+'시간'+(p.agency?' · '+esc(p.agency):'')+'</td></tr>';
       });
       html+='</table></div>';
@@ -190,9 +204,9 @@ function gFlights(){
       const best=cal[0];
       html+='<div style="margin-top:16px"><div style="font-size:14px;font-weight:800;margin-bottom:8px">📅 이 구간 월별 최저가</div>'+
       '<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:12px">'+
-      '<tr style="background:#f9fafb"><th style="padding:7px;text-align:left">날짜</th><th style="padding:7px;text-align:left">최저가</th><th style="padding:7px;text-align:left">항공사</th><th style="padding:7px;text-align:left">귀국</th><th style="padding:7px;text-align:left">경유</th></tr>';
+      '<tr style="background:#f9fafb"><th style="padding:7px;text-align:left">날짜</th><th style="padding:7px;text-align:left">최저가</th><th style="padding:7px;text-align:left">항공사</th>'+(one?'':'<th style="padding:7px;text-align:left">귀국</th>')+'<th style="padding:7px;text-align:left">경유</th></tr>';
       cal.slice(0,15).forEach(c=>{
-        html+='<tr style="border-top:1px solid #f3f4f6'+(c===best?';background:#f0fdfa':'')+'"><td style="padding:7px">'+esc(c.date||'')+'</td><td style="padding:7px;font-weight:800;color:'+(c===best?'#0f766e':'#111')+'">'+won(c.price)+'</td><td style="padding:7px">'+esc(c.airline||'')+'</td><td style="padding:7px">'+esc((c.ret||'').slice(0,10))+'</td><td style="padding:7px">'+(c.transfers===0?'직항':(c.transfers||0)+'회 경유')+'</td></tr>';
+        html+='<tr style="border-top:1px solid #f3f4f6'+(c===best?';background:#f0fdfa':'')+'"><td style="padding:7px">'+esc(c.date||'')+'</td><td style="padding:7px;font-weight:800;color:'+(c===best?'#0f766e':'#111')+'">'+won(c.price)+'</td><td style="padding:7px">'+esc(c.airline||'')+'</td>'+(one?'':'<td style="padding:7px">'+esc((c.ret||'').slice(0,10))+'</td>')+'<td style="padding:7px">'+(c.transfers===0?'직항':(c.transfers||0)+'회 경유')+'</td></tr>';
       });
       html+='</table></div>';
       html+='<div style="font-size:12px;color:#6b7280;margin-top:6px">💰 월별 최저: '+esc(best.date||'')+' · '+won(best.price)+' — 이 날짜로 "날짜 지정 검색"을 하면 해당 구간 실제 가격을 확인할 수 있습니다.</div></div>';
