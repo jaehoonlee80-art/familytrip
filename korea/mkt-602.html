@@ -33,9 +33,10 @@
     <a href="/familytrip/cities.html">세계 도시 100</a>
     <a href="/familytrip/places.html">가볼만한 곳</a>
     <a href="/familytrip/korea.html">한국 여행</a>
+    <a href="/familytrip/en/home.html" lang="en">EN</a>
   </nav>
 </header>
-<main><div class="meta">한국 여행 · 2026-11-24</div><h1>태백시장 — 대구 수성2가 전통시장 정보</h1><figure style="margin:0 0 16px"></figure>
+<main><div class="meta">한국 여행 · 2026-11-24</div><h1>태백시장 — 대구 수성2가 전통시장 정보</h1><figure style="margin:0 0 16px"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/%ED%83%9C%EB%B0%B1%EC%8B%9C%EC%9E%A5_%EC%9D%B4%EC%83%81%ED%98%B8_IMG_0926.jpg/1280px-%ED%83%9C%EB%B0%B1%EC%8B%9C%EC%9E%A5_%EC%9D%B4%EC%83%81%ED%98%B8_IMG_0926.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" alt="태백시장 전경" loading="lazy" style="width:100%;max-height:380px;object-fit:cover;border-radius:12px" onerror="this.parentElement.style.display='none'"></figure>
 
 <p>태백시장의 상세 정보입니다. 대구 수성2가 지역의 상설시장입니다.</p>
 <h2>ℹ️ 기본 정보</h2>
@@ -95,8 +96,8 @@ function init(){if(!LL)return;var m=L.map('mmap').setView(LL,16);L.tileLayer('ht
 var LL=null;fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&accept-language=ko&q='+encodeURIComponent("대구광역시 수성2가 39-4")).then(function(x){return x.json()}).then(function(d){if(d&&d[0])LL=[+d[0].lat,+d[0].lon];go();}).catch(function(){document.getElementById('mmap').innerHTML='<p style=&quot;padding:16px;color:#888&quot;>지도를 불러오지 못했습니다. 주소로 검색해 주세요.</p>';});
 </script>
 
-<p><link rel="stylesheet" href="/familytrip/lib/leaflet.css"></p>
-<script src="/familytrip/lib/leaflet.js"></script>
+<p><link rel="stylesheet" href="/familytrip/lib/leaflet.css" ></p>
+<script src="/familytrip/lib/leaflet.js" ></script>
 
 <ul>
 <li>시장 내 주차장 있음 · 시장 내 화장실 있음</li>

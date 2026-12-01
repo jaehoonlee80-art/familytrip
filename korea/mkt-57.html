@@ -33,9 +33,10 @@
     <a href="/familytrip/cities.html">세계 도시 100</a>
     <a href="/familytrip/places.html">가볼만한 곳</a>
     <a href="/familytrip/korea.html">한국 여행</a>
+    <a href="/familytrip/en/home.html" lang="en">EN</a>
   </nav>
 </header>
-<main><div class="meta">한국 여행 · 2026-11-24</div><h1>횡성시장 — 강원 횡성군 전통시장 정보</h1><figure style="margin:0 0 16px"></figure>
+<main><div class="meta">한국 여행 · 2026-11-24</div><h1>횡성시장 — 강원 횡성군 전통시장 정보</h1><figure style="margin:0 0 16px"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/202003%ED%9A%A1%EC%84%B1%EC%8B%9C%EC%9E%A5IMG_1341.jpg/1280px-202003%ED%9A%A1%EC%84%B1%EC%8B%9C%EC%9E%A5IMG_1341.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" alt="횡성시장 전경" loading="lazy" style="width:100%;max-height:380px;object-fit:cover;border-radius:12px" onerror="this.parentElement.style.display='none'"></figure>
 
 <p>횡성시장의 상세 정보입니다. 강원 횡성군 지역의 상설+정기시장입니다.</p>
 <h2>ℹ️ 기본 정보</h2>
@@ -95,8 +96,8 @@ function init(){if(!LL)return;var m=L.map('mmap').setView(LL,16);L.tileLayer('ht
 var LL=null;fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&accept-language=ko&q='+encodeURIComponent("강원도 횡성군 읍상서로 5번길 26")).then(function(x){return x.json()}).then(function(d){if(d&&d[0])LL=[+d[0].lat,+d[0].lon];go();}).catch(function(){document.getElementById('mmap').innerHTML='<p style=&quot;padding:16px;color:#888&quot;>지도를 불러오지 못했습니다. 주소로 검색해 주세요.</p>';});
 </script>
 
-<p><link rel="stylesheet" href="/familytrip/lib/leaflet.css"></p>
-<script src="/familytrip/lib/leaflet.js"></script>
+<p><link rel="stylesheet" href="/familytrip/lib/leaflet.css" ></p>
+<script src="/familytrip/lib/leaflet.js" ></script>
 
 <ul>
 <li>시장 내 주차장 있음 · 시장 내 화장실 있음</li>
