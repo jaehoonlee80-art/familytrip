@@ -200,7 +200,8 @@ function gFlights(){
     }
     // 월별 캘린더
     if((d.calendar||[]).length){
-      const cal=[...d.calendar].sort((a,b)=>a.price-b.price);
+      const directOnly2=document.getElementById('f-direct').checked;
+      const cal=[...d.calendar].filter(c=>!directOnly2||(c.transfers===0||c.transfers==null)).sort((a,b)=>a.price-b.price);
       const best=cal[0];
       html+='<div style="margin-top:16px"><div style="font-size:14px;font-weight:800;margin-bottom:8px">📅 이 구간 월별 최저가</div>'+
       '<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:12px">'+
