@@ -140,8 +140,8 @@ document.getElementById('pa-list-btn').onclick=async()=>{
   const r=await fetch(W+'/alert/list?email='+encodeURIComponent(e));
   const j=await r.json();
   if(!j.alerts||!j.alerts.length){out.innerHTML='<p style="color:#595959;font-size:13px">등록된 알림이 없습니다.</p>';return}
-  out.innerHTML='<table><tr><th>여행지</th><th>출발 월</th><th>목표가</th><th>상태</th><th></th></tr>'+
-   j.alerts.map(a=>'<tr><td>'+esc(a.destName)+'</td><td>'+a.depMonth+'</td><td>₩'+Number(a.maxPrice).toLocaleString('ko-KR')+'</td><td>'+(a.status==='sent'?'✅ 발송됨':'🔔 감시 중')+'</td><td><a class="del" href="'+a.del+'" onclick="return confirm(\'이 알림을 해지할까요?\')">해지</a></td></tr>').join('')+'</table>';
+  out.innerHTML='<table><tr><th>여행지</th><th>기간</th><th>목표가</th><th>상태</th><th></th></tr>'+
+   j.alerts.map(a=>'<tr><td>'+(a.type==='hotel'?'🏨 ':'✈️ ')+esc(a.destName)+'</td><td>'+(a.type==='hotel'?(esc(a.checkin)+' ~ '+esc(a.checkout)):(a.depMonth||'-'))+'</td><td>₩'+Number(a.maxPrice).toLocaleString('ko-KR')+'</td><td>'+(a.status==='sent'?'✅ 발송됨':'🔔 감시 중')+'</td><td><a class="del" href="'+a.del+'" onclick="return confirm(\'이 알림을 해지할까요?\')">해지</a></td></tr>').join('')+'</table>';
  }catch(e){out.innerHTML='<p style="color:#dc2626;font-size:13px">조회 실패</p>'}
 };
 </script>
