@@ -93,8 +93,8 @@ function init(){if(!LL)return;var m=L.map('mmap').setView(LL,16);L.tileLayer('ht
 var LL=null;fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&accept-language=ko&q='+encodeURIComponent("서울특별시 강동구 구면천로 32길 47")).then(function(x){return x.json()}).then(function(d){if(d&&d[0])LL=[+d[0].lat,+d[0].lon];go();}).catch(function(){document.getElementById('mmap').innerHTML='<p style=&quot;padding:16px;color:#888&quot;>지도를 불러오지 못했습니다. 주소로 검색해 주세요.</p>';});
 </script>
 
-<p><link rel="stylesheet" href="/familytrip/lib/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous"></p>
-<script src="/familytrip/lib/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
+<p><link rel="stylesheet" href="/familytrip/lib/leaflet.css"></p>
+<script src="/familytrip/lib/leaflet.js"></script>
 
 <h2>📍 근처 다른 시장</h2>
 <ul><li><a href="mkt-828.html">고덕전통시장</a> — 상설</li><li><a href="mkt-832.html">길동복조리시장</a> — 상설</li><li><a href="mkt-836.html">동서울시장</a> — 상설</li><li><a href="mkt-835.html">둔촌역전통시장</a> — 상설</li><li><a href="mkt-834.html">명일전통시장</a> — 상설</li><li><a href="mkt-837.html">성내전통시장</a> — 상설</li></ul>

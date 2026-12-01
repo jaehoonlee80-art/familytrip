@@ -93,8 +93,8 @@ function init(){if(!LL)return;var m=L.map('mmap').setView(LL,16);L.tileLayer('ht
 var LL=null;fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&accept-language=ko&q='+encodeURIComponent("서울특별시 서대문구 수색로 2길 47")).then(function(x){return x.json()}).then(function(d){if(d&&d[0])LL=[+d[0].lat,+d[0].lon];go();}).catch(function(){document.getElementById('mmap').innerHTML='<p style=&quot;padding:16px;color:#888&quot;>지도를 불러오지 못했습니다. 주소로 검색해 주세요.</p>';});
 </script>
 
-<p><link rel="stylesheet" href="/familytrip/lib/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous"></p>
-<script src="/familytrip/lib/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
+<p><link rel="stylesheet" href="/familytrip/lib/leaflet.css"></p>
+<script src="/familytrip/lib/leaflet.js"></script>
 
 <h2>📍 근처 다른 시장</h2>
 <ul><li><a href="mkt-935.html">모래내시장</a> — 상설</li><li><a href="mkt-934.html">백련시장</a> — 상설</li><li><a href="mkt-937.html">연희사러가</a> — 상설</li><li><a href="mkt-938.html">영천시장</a> — 상설</li><li><a href="mkt-939.html">유진상가</a> — 상설</li><li><a href="mkt-941.html">인왕시장</a> — 상설</li></ul>

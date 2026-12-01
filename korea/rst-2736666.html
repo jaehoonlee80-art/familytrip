@@ -67,6 +67,8 @@
 function init(){if(!LL)return;var m=L.map('rmap').setView(LL,17);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(m);L.marker(LL).addTo(m).bindPopup("최피디해물칼국수 본점").openPopup();}var tries=0;function go(){if(window.L){init();}else if(tries++<75){setTimeout(go,200);}}
 var LL=[36.5864039252,127.4658237867];go();
 </script>
+<p><link rel="stylesheet" href="/familytrip/lib/leaflet.css"></p>
+<script src="/familytrip/lib/leaflet.js"></script>
 
 <ul>
 <li>충북 지역 이동은 <a href="transport.html">한국 교통 허브</a> 참고</li>
