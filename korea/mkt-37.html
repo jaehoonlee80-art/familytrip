@@ -36,7 +36,8 @@
     <a href="/familytrip/en/home.html" lang="en">EN</a>
   </nav>
 </header>
-<main><div class="meta">한국 여행 · 2026-11-24</div><h1>동송전통시장 — 강원 철원군 전통시장 정보</h1><figure style="margin:0 0 16px"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Dongsong_Traditional_Market.JPG/1280px-Dongsong_Traditional_Market.JPG?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" alt="동송전통시장 전경" loading="lazy" style="width:100%;max-height:380px;object-fit:cover;border-radius:12px" onerror="this.parentElement.style.display='none'"></figure>
+<main><div class="meta">한국 여행 · 2026-11-24</div><h1>동송전통시장 — 강원 철원군 전통시장 정보</h1><p><span data-lat="38.208135" data-lon="127.218602" style="display:none"></span></p>
+<figure style="margin:0 0 16px"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Dongsong_Traditional_Market.JPG/1280px-Dongsong_Traditional_Market.JPG?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" alt="동송전통시장 전경" loading="lazy" style="width:100%;max-height:380px;object-fit:cover;border-radius:12px" onerror="this.parentElement.style.display='none'"></figure>
 
 <p>동송전통시장의 상세 정보입니다. 강원 철원군 지역의 상설+정기시장입니다.</p>
 <h2>ℹ️ 기본 정보</h2>
@@ -93,19 +94,22 @@
 <div id="mmap" style="height:340px;border-radius:12px;margin:12px 0"></div>
 <script>
 function init(){if(!LL)return;var m=L.map('mmap').setView(LL,16);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(m);L.marker(LL).addTo(m).bindPopup("동송전통시장 — 강원도 철원군 동송읍 이평 680-1").openPopup();}var tries=0;function go(){if(window.L){init();}else if(tries++<75){setTimeout(go,200);}else{document.getElementById('mmap').innerHTML='<p style=&quot;padding:16px;color:#888&quot;>지도를 불러오지 못했습니다.</p>';}}
-var LL=null;fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&accept-language=ko&q='+encodeURIComponent("강원도 철원군 동송읍 이평 680-1")).then(function(x){return x.json()}).then(function(d){if(d&&d[0])LL=[+d[0].lat,+d[0].lon];go();}).catch(function(){document.getElementById('mmap').innerHTML='<p style=&quot;padding:16px;color:#888&quot;>지도를 불러오지 못했습니다. 주소로 검색해 주세요.</p>';});
+var LL=[38.20813452448887,127.21860234481571];go();
 </script>
 
 <p><link rel="stylesheet" href="/familytrip/lib/leaflet.css" ></p>
 <script src="/familytrip/lib/leaflet.js" ></script>
 
 <ul>
-<li>🚇 <strong>가장 가까운 지하철역</strong>: 연천역 1호선 (약 17.5km)</li>
-<li>🚌 <strong>가장 가까운 버스정류장</strong>: 동송지구대 (약 106m · 도보 약 1분)</li>
-<li>🅿️ <strong>가장 가까운 주차장</strong>: 동송택시부주차장 (약 170m · 도보 약 2분)</li>
-<li>🚻 <strong>가장 가까운 화장실</strong>: 동송시외버스공용터미널 공중화장실 (약 134m · 도보 약 2분)</li>
+<li>🚇 <strong>가장 가까운 지하철역</strong>: 연천역 1호선 (약 17.4km)</li>
+<li>🚌 <strong>가장 가까운 버스정류장</strong>: 동송지구대 (약 97m · 도보 약 1분)</li>
+<li>🅿️ <strong>가장 가까운 주차장</strong>: 동송택시부주차장 (약 88m · 도보 약 1분)</li>
+<li>🚻 <strong>가장 가까운 화장실</strong>: 동송시외버스공용터미널 공중화장실 (약 64m · 도보 약 1분)</li>
 <li>시장 내 주차장 있음 · 시장 내 화장실 있음</li>
 </ul>
+<h2>📍 근처 다른 시장</h2>
+<ul><li><a href="mkt-38.html">동송시장</a> — 상설+정기</li><li><a href="mkt-36.html">신철원시장</a> — 상설+정기</li><li><a href="mkt-39.html">외수시장</a> — 상설+정기</li></ul>
+
 <h2>함께 보기</h2>
 <ul>
 <li><a href="markets.html">전국 전통시장 지도·검색</a> · <a href="restaurants.html">한국 맛집</a></li>
