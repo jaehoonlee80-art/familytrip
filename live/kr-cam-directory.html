@@ -108,6 +108,8 @@ const PROXY='https://jeju-cctv-proxy.jaehoonlee80.workers.dev';
 const KF='https://coast.mof.go.kr/serviceGateway.jsp?'+encodeURIComponent('http://10.176.62.134:9001/tilemapApi.do?url=');
 const KF_IMG=u=>KF+encodeURIComponent('http://220.95.232.18:8080/img/'+u+'_0.jpg');
 const SNAP='cams/';
+const TYPE_LABEL={hls:'실시간 영상',hlsnap:'실시간 영상(연결 실패 시 스냅샷)',hlsraw:'실시간 영상(로컬 연결 필요 시 스냅샷)',proxy:'실시간 영상',webrtc:'실시간 영상',snap:'주기적 스냅샷',snapjob:'주기적 스냅샷',kbs:'스냅샷'};
+const typeLabel=c=>TYPE_LABEL[c.embed]||'외부 공식 페이지';
 const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const TABS=[
  {id:'all',label:'전체',test:()=>true},
@@ -150,10 +152,10 @@ function render(tid){
 function showCam(id){
  const c=CAMS.find(x=>x.id===id);if(!c)return;
  document.getElementById('lm-name').textContent=c.short;
- document.getElementById('lm-meta').textContent=c.region+(c.approx?' · 위치 추정':'');
+ document.getElementById('lm-meta').textContent=c.region+(c.approx?' · 위치 추정':'')+' · '+typeLabel(c)+' · '+(c.source||'');
  document.getElementById('lm-official').href=c.official;
- document.getElementById('lm-src').textContent=c.source||'';
- document.getElementById('lm-note').textContent='';
+ document.getElementById('lm-src').textContent='출처: '+(c.source||'공공기관')+' · 확인일 2026-11-29';
+ document.getElementById('lm-note').textContent=c.desc||'';
  const bd=document.getElementById('lm-bd');
  bd.innerHTML='<div class="ph">불러오는 중…</div>';
  document.getElementById('lmodal').classList.add('open');
@@ -312,6 +314,8 @@ fetch('kr-cams.json').then(r=>r.json()).then(cams=>{
 <footer>
   온 가족 여행 연구소 — 가족과 함께하는 여행 정보<br>
   이 페이지는 제휴 링크를 포함할 수 있으며, 예약 시 수수료가 발생할 수 있습니다.<br>
+  <a href="/familytrip/about.html" style="color:#9ca3af">서비스 소개</a> ·
+  <a href="/familytrip/credits.html" style="color:#9ca3af">출처 안내</a> ·
   <a href="/familytrip/privacy.html" style="color:#9ca3af">개인정보처리방침</a> ·
   <a href="/familytrip/terms.html" style="color:#9ca3af">이용약관</a> ·
   문의: (준비 중)
