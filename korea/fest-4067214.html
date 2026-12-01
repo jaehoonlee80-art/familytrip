@@ -54,7 +54,13 @@
 </ul>
 
 <h2>가는 법</h2>
-<p><link rel="stylesheet" href="/familytrip/lib/leaflet.css" ></p>
+<ul>
+<li>🚇 <strong>가장 가까운 지하철역</strong>: 여수엑스포 (약 2.1km)</li>
+<li>🚌 <strong>가장 가까운 버스정류장</strong>: 여수여고 (약 567m · 도보 약 7분)</li>
+<li>🅿️ <strong>가장 가까운 주차장</strong>: 이순신광장 공영주차장 (약 19m · 도보 약 1분)</li>
+<li>🚻 <strong>가장 가까운 화장실</strong>: 돌산공원 화장실1 (약 1.0km · 도보 약 13분)
+<link rel="stylesheet" href="/familytrip/lib/leaflet.css" ></li>
+</ul>
 <script src="/familytrip/lib/leaflet.js" ></script>
 <div id="fmap" style="height:340px;border-radius:12px;margin:10px 0"></div>
 <script>var LL=[34.7395781561546,127.736371787128];function init(){var m=L.map("fmap").setView(LL,15);L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(m);L.marker(LL).addTo(m).bindPopup("2026 섬 방문의 해").openPopup();}var tries=0;function go(){if(window.L){init();}else if(tries++<75){setTimeout(go,200);}}go();</script>

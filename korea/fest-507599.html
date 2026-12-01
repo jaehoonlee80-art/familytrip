@@ -58,7 +58,13 @@
 </ul>
 
 <h2>가는 법</h2>
-<p><link rel="stylesheet" href="/familytrip/lib/leaflet.css" ></p>
+<ul>
+<li>🚇 <strong>가장 가까운 지하철역</strong>: 춘천 (약 25.4km)</li>
+<li>🚌 <strong>가장 가까운 버스정류장</strong>: 지촌2리 (약 9.1km)</li>
+<li>🅿️ <strong>가장 가까운 주차장</strong>: 무료공영주차장 (약 49m · 도보 약 1분)</li>
+<li>🚻 <strong>가장 가까운 화장실</strong>: 파로호국민관광지 화장실 (약 6.0km)
+<link rel="stylesheet" href="/familytrip/lib/leaflet.css" ></li>
+</ul>
 <script src="/familytrip/lib/leaflet.js" ></script>
 <div id="fmap" style="height:340px;border-radius:12px;margin:10px 0"></div>
 <script>var LL=[38.1126243028,127.7098811689];function init(){var m=L.map("fmap").setView(LL,15);L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(m);L.marker(LL).addTo(m).bindPopup("얼음나라화천 산천어축제").openPopup();}var tries=0;function go(){if(window.L){init();}else if(tries++<75){setTimeout(go,200);}}go();</script>

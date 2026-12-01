@@ -54,7 +54,13 @@
 </ul>
 
 <h2>가는 법</h2>
-<p><link rel="stylesheet" href="/familytrip/lib/leaflet.css" ></p>
+<ul>
+<li>🚇 <strong>가장 가까운 지하철역</strong>: 광화문역 5호선 (약 24m · 도보 약 1분)</li>
+<li>🚌 <strong>가장 가까운 버스정류장</strong>: 세종문화회관 (약 38m · 도보 약 1분)</li>
+<li>🅿️ <strong>가장 가까운 주차장</strong>: 현대해상빌딩 주차장 (약 94m · 도보 약 1분)</li>
+<li>🚻 <strong>가장 가까운 화장실</strong>: 광화문역 개방화장실 (약 3m · 도보 약 1분)
+<link rel="stylesheet" href="/familytrip/lib/leaflet.css" ></li>
+</ul>
 <script src="/familytrip/lib/leaflet.js" ></script>
 <div id="fmap" style="height:340px;border-radius:12px;margin:10px 0"></div>
 <script>var LL=[37.5716249337,126.9767679222];function init(){var m=L.map("fmap").setView(LL,15);L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(m);L.marker(LL).addTo(m).bindPopup("광화문 마켓").openPopup();}var tries=0;function go(){if(window.L){init();}else if(tries++<75){setTimeout(go,200);}}go();</script>

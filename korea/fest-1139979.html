@@ -60,7 +60,13 @@
 </ul>
 
 <h2>가는 법</h2>
-<p><link rel="stylesheet" href="/familytrip/lib/leaflet.css" ></p>
+<ul>
+<li>🚇 <strong>가장 가까운 지하철역</strong>: 연산 (약 10.1km)</li>
+<li>🚌 <strong>가장 가까운 버스정류장</strong>: 대둔산수락계곡/수락리 (약 5.5km)</li>
+<li>🅿️ <strong>가장 가까운 주차장</strong>: 천변주차장 (약 1.4km · 도보 약 18분)</li>
+<li>🚻 <strong>가장 가까운 화장실</strong>: 대둔산도립공원 공중화장실 (약 5.3km)
+<link rel="stylesheet" href="/familytrip/lib/leaflet.css" ></li>
+</ul>
 <script src="/familytrip/lib/leaflet.js" ></script>
 <div id="fmap" style="height:340px;border-radius:12px;margin:10px 0"></div>
 <script>var LL=[36.1292554317,127.2473630035];function init(){var m=L.map("fmap").setView(LL,15);L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(m);L.marker(LL).addTo(m).bindPopup("논산양촌곶감축제").openPopup();}var tries=0;function go(){if(window.L){init();}else if(tries++<75){setTimeout(go,200);}}go();</script>

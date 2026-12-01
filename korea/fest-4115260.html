@@ -56,7 +56,13 @@
 </ul>
 
 <h2>가는 법</h2>
-<p><link rel="stylesheet" href="/familytrip/lib/leaflet.css" ></p>
+<ul>
+<li>🚇 <strong>가장 가까운 지하철역</strong>: 혜화역 4호선 (약 241m · 도보 약 3분)</li>
+<li>🚌 <strong>가장 가까운 버스정류장</strong>: 혜화역.서울연극센터(장면총리가옥) (약 203m · 도보 약 3분)</li>
+<li>🅿️ <strong>가장 가까운 주차장</strong>: 동숭아트센터 주차장 (약 0m · 도보 약 1분)</li>
+<li>🚻 <strong>가장 가까운 화장실</strong>: 동덕대학교공연예술센터 지상1층, 지하1층 개방화장실 (약 34m · 도보 약 1분)
+<link rel="stylesheet" href="/familytrip/lib/leaflet.css" ></li>
+</ul>
 <script src="/familytrip/lib/leaflet.js" ></script>
 <div id="fmap" style="height:340px;border-radius:12px;margin:10px 0"></div>
 <script>var LL=[37.5836990003,127.0037166586];function init(){var m=L.map("fmap").setView(LL,15);L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(m);L.marker(LL).addTo(m).bindPopup("쿼드, 연극의 질문들：〈서안화차〉").openPopup();}var tries=0;function go(){if(window.L){init();}else if(tries++<75){setTimeout(go,200);}}go();</script>

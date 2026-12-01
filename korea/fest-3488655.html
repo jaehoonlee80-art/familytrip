@@ -54,7 +54,13 @@
 </ul>
 
 <h2>가는 법</h2>
-<p><link rel="stylesheet" href="/familytrip/lib/leaflet.css" ></p>
+<ul>
+<li>🚇 <strong>가장 가까운 지하철역</strong>: 농성역 광주1호선 (약 3.1km)</li>
+<li>🚌 <strong>가장 가까운 버스정류장</strong>: 체육고/폴리텍5대학 (약 328m · 도보 약 4분)</li>
+<li>🅿️ <strong>가장 가까운 주차장</strong>: 전남광주통합특별시 광주미술관 주차장 (약 237m · 도보 약 3분)</li>
+<li>🚻 <strong>가장 가까운 화장실</strong>: 중외공원 화장실 (약 208m · 도보 약 3분)
+<link rel="stylesheet" href="/familytrip/lib/leaflet.css" ></li>
+</ul>
 <script src="/familytrip/lib/leaflet.js" ></script>
 <div id="fmap" style="height:340px;border-radius:12px;margin:10px 0"></div>
 <script>var LL=[35.1814560887758,126.884278856104];function init(){var m=L.map("fmap").setView(LL,15);L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(m);L.marker(LL).addTo(m).bindPopup("2026 문화가 있는 날 청춘마이크").openPopup();}var tries=0;function go(){if(window.L){init();}else if(tries++<75){setTimeout(go,200);}}go();</script>
