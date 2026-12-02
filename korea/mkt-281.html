@@ -34,7 +34,7 @@
     <a href="/familytrip/cities.html">세계 도시 100</a>
     <a href="/familytrip/places.html">가볼만한 곳</a>
     <a href="/familytrip/korea.html">한국 여행</a>
-    <a href="/familytrip/en/home.html" lang="en">EN</a>
+    <a href="/familytrip/en/home.html" lang="en" onclick="document.cookie='lang=en;path=/;max-age=31536000;domain=jaehoonlee80-art.github.io'">EN</a>
   </nav>
   
 </header>
@@ -130,6 +130,15 @@ var LL=[35.23335,128.54736];go();
 </footer>
 <script src="/familytrip/live/lightbox.js"></script>
 <script src="/familytrip/live/weather.js"></script>
+<script>
+(function(){
+function sc(n,v){try{document.cookie=n+'='+v+';path=/;max-age=31536000;domain=jaehoonlee80-art.github.io';}catch(e){}}
+var IS_EN=false;
+var m=document.cookie.match(/(?:^|;\s*)lang=(en|ko)/),lg=m?m[1]:null;
+if(!lg&&IS_EN){lg='en';sc('lang','en');}
+if(lg==='en'){sc('googtrans','/ko/en');}else{sc('googtrans','/ko/ko');}
+})();
+</script>
 
 <div id="google_translate_element" style="position:fixed;right:12px;bottom:12px;z-index:9999;font-size:12px"></div>
 <script>
