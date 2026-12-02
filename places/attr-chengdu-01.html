@@ -34,7 +34,7 @@
     <a href="/familytrip/cities.html">세계 도시 100</a>
     <a href="/familytrip/places.html">가볼만한 곳</a>
     <a href="/familytrip/korea.html">한국 여행</a>
-    <a href="/familytrip/en/home.html" lang="en" onclick="document.cookie='lang=en;path=/;max-age=31536000;domain=jaehoonlee80-art.github.io'">EN</a>
+    <a href="/familytrip/en/home.html" lang="en" onclick="document.cookie='lang=en;path=/;domain=jaehoonlee80-art.github.io'">EN</a>
   </nav>
   
 </header>
@@ -44,7 +44,7 @@
 </blockquote>
 <h2>자이언트 판다 기지 소개</h2>
 <p>청두 자이언트 판다 사육 연구 기지(또는 간단히 청두 판다 기지)는 중국 쓰촨성 청두에 위치한 자이언트 판다, 너구리 판다 및 기타 희귀 동물을 위한 정부 지원 비영리 번식 및 연구 기관입니다. 청두 판다 기지는 청두 시 인민 정부에 의해 1987년에 설립되었습니다. 그것은 야생에서 구출된 여섯 마리의 자이언트 판다로부터 시작되었습니다. 2008년까지 연구 기반에서는 124마리의 팬더가 태어났고, 포획된 팬더 개체수는 83마리로 늘어났습니다. "세계적 수준의 연구 시설, 보존 교육 센터, 국제 교육 관광 목적지"를 목표로 삼았습니다.</p>
-<p><em>위키백과 요약 기준(한국어 번역) · 원문 보기</em></p>
+<p><em>위키백과 요약 기준(한국어 번역)</em></p>
 <h2>자이언트 판다 기지 주요 정보</h2>
 <ul>
 <li>청두 판다 기지는 청두 시 인민 정부에 의해 1987년에 설립되었습니다.</li>
@@ -87,9 +87,10 @@
 <script src="/familytrip/live/weather.js"></script>
 <script>
 (function(){
-function sc(n,v){try{document.cookie=n+'='+v+';path=/;max-age=31536000;domain=jaehoonlee80-art.github.io';}catch(e){}}
+function sc(n,v){try{document.cookie=n+'='+v+';path=/;domain=jaehoonlee80-art.github.io';}catch(e){}}
 var IS_EN=false;
 var m=document.cookie.match(/(?:^|;\s*)lang=(en|ko)/),lg=m?m[1]:null;
+if(lg)sc('lang',lg);
 if(!lg&&IS_EN){lg='en';sc('lang','en');}
 if(lg==='en'){sc('googtrans','/ko/en');}else{sc('googtrans','/ko/ko');}
 })();

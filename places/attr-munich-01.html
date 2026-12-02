@@ -34,7 +34,7 @@
     <a href="/familytrip/cities.html">세계 도시 100</a>
     <a href="/familytrip/places.html">가볼만한 곳</a>
     <a href="/familytrip/korea.html">한국 여행</a>
-    <a href="/familytrip/en/home.html" lang="en" onclick="document.cookie='lang=en;path=/;max-age=31536000;domain=jaehoonlee80-art.github.io'">EN</a>
+    <a href="/familytrip/en/home.html" lang="en" onclick="document.cookie='lang=en;path=/;domain=jaehoonlee80-art.github.io'">EN</a>
   </nav>
   
 </header>
@@ -42,16 +42,11 @@
 <blockquote>
 <p>뮌헨 중심 광장. 신시청+게비르크스슈트라세(세계적 쇼핑 거리). 크리스마스 마켓(11~12월) 절정.</p>
 </blockquote>
-<h2>📹 munich 실시간 화면</h2>
-<div style="position:relative;background:#000;border-radius:12px;overflow:hidden;margin:14px 0"><div style="position:relative;padding-top:56.25%"><span style="position:absolute;left:8px;top:8px;background:rgba(220,38,38,.9);color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px">● LIVE</span><img id="wc-cam" src="https://imgproxy.windy.com/_/full/plain/current/1688283857/original.jpg?v=2&t=1795831223" alt="munich 실시간 CCTV" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><span style="position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.7);color:#fff;font-size:12px;padding:3px 8px;border-radius:6px">Munich</span></div></div>
-<p style="font-size:12px;color:#888;margin-top:-8px">이 지역 웹캠의 최신 장면입니다 (Windy Webcams · 수 분마다 자동 갱신).</p>
-<script>setInterval(function(){var i=document.getElementById('wc-cam');if(i)i.src='https://imgproxy.windy.com/_/full/plain/current/1688283857/original.jpg?v=2&t='+Date.now();},120000);</script>
-
 <h2>마리엔 광장 소개</h2>
 <p>마리엔 광장(Marienplatz)은 독일 뮌헨에 위치한 광장이다. 1158년부터 뮌헨의 중앙광장 역할을 했다.가운데 금동상이 마리아다.</p>
 <p>뮌헨 마리엔 광장은 독일 바이에른 주의 수도인 뮌헨에 위치한 중심 광장으로 유명하다. 이 광장은 독일어로 "Marienplatz"라 불리며, 이름은 광장에 위치한 성 모리츠 성당에서 유래되었다.</p>
 <p>뮌헨 마리엔 광장은 뮌헨의 상징적인 장소 중 하나로, 많은 관광객과 시민들이 모이는 곳이다. 광장에는 아름다운 건물들과 다양한 상점, 카페, 레스토랑이 즐비해 있다. 특히 광장 중앙에는 마리아의 석상이 자리하고 있어 이 광장의 이름에 큰 의미를 부여하고 있다.</p>
-<p><em>위키백과 요약 기준(한국어 번역)원문 보기</em></p>
+<p><em>위키백과 요약 기준(한국어 번역)</em></p>
 <h2>마리엔 광장 주요 정보</h2>
 <ul>
 <li>1158년부터 뮌헨의 중앙광장 역할을 했다.가운데 금동상이 마리아다.</li>
@@ -93,9 +88,10 @@
 <script src="/familytrip/live/weather.js"></script>
 <script>
 (function(){
-function sc(n,v){try{document.cookie=n+'='+v+';path=/;max-age=31536000;domain=jaehoonlee80-art.github.io';}catch(e){}}
+function sc(n,v){try{document.cookie=n+'='+v+';path=/;domain=jaehoonlee80-art.github.io';}catch(e){}}
 var IS_EN=false;
 var m=document.cookie.match(/(?:^|;\s*)lang=(en|ko)/),lg=m?m[1]:null;
+if(lg)sc('lang',lg);
 if(!lg&&IS_EN){lg='en';sc('lang','en');}
 if(lg==='en'){sc('googtrans','/ko/en');}else{sc('googtrans','/ko/ko');}
 })();

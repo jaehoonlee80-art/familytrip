@@ -34,7 +34,7 @@
     <a href="/familytrip/cities.html">세계 도시 100</a>
     <a href="/familytrip/places.html">가볼만한 곳</a>
     <a href="/familytrip/korea.html">한국 여행</a>
-    <a href="/familytrip/en/home.html" lang="en" onclick="document.cookie='lang=en;path=/;max-age=31536000;domain=jaehoonlee80-art.github.io'">EN</a>
+    <a href="/familytrip/en/home.html" lang="en" onclick="document.cookie='lang=en;path=/;domain=jaehoonlee80-art.github.io'">EN</a>
   </nav>
   
 </header>
@@ -44,7 +44,7 @@
 </blockquote>
 <h2>골드 수크(Gold Souk) 소개</h2>
 <p>두바이 금시장(아랍어: سوق الجهب)은 아랍에미리트 두바이에 있는 전통 시장(또는 수크)입니다. 이 시장은 두바이 알 라스(Al Ras) 지역 데이라(Deira)의 상업 비즈니스 지구에 위치해 있습니다. 시장은 380개가 넘는 소매점으로 구성되어 있으며, 대부분이 보석 상인입니다. 2020년 현재 매장 중 일부는 40년이 된 오래된 매장이고 다른 일부 매장은 새롭습니다. 시장에서는 주로 금, 백금, 은 주얼리와 금괴를 판매합니다. 느슨한 다이아몬드와 컬러 스톤도 판매됩니다. 두바이 금시장은 두바이 수산 야채 시장과 Deira 버스 정류장에서 가까운 Sikkat al-Khali Street의 Baniyas Square 근처 Deira Corniche와 북쪽 경계를 이루고 있습니다. 두바이 크릭 반대편에는 두바이 텍스타일 수크(Dubai Textile Souk)가 있습니다. 2024년 9월 현재 Souk는 곧 개조될 예정입니다. 두바이 자치단체는 최신 두바이 골드 디스트릭트(Dubai Gold District) 확장을 포함해 두바이 골드 수크(Dubai Gold Souk)를 활기 넘치는 관광지로 만들 계획입니다.</p>
-<p><em>위키백과 요약 기준(한국어 번역) · 원문 보기</em></p>
+<p><em>위키백과 요약 기준(한국어 번역)</em></p>
 <h2>골드 수크(Gold Souk) 주요 정보</h2>
 <ul>
 <li>시장은 380개가 넘는 소매점으로 구성되어 있으며, 대부분이 보석 상인입니다.</li>
@@ -87,9 +87,10 @@
 <script src="/familytrip/live/weather.js"></script>
 <script>
 (function(){
-function sc(n,v){try{document.cookie=n+'='+v+';path=/;max-age=31536000;domain=jaehoonlee80-art.github.io';}catch(e){}}
+function sc(n,v){try{document.cookie=n+'='+v+';path=/;domain=jaehoonlee80-art.github.io';}catch(e){}}
 var IS_EN=false;
 var m=document.cookie.match(/(?:^|;\s*)lang=(en|ko)/),lg=m?m[1]:null;
+if(lg)sc('lang',lg);
 if(!lg&&IS_EN){lg='en';sc('lang','en');}
 if(lg==='en'){sc('googtrans','/ko/en');}else{sc('googtrans','/ko/ko');}
 })();

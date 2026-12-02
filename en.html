@@ -35,7 +35,7 @@
     <a href="/familytrip/places.html">Places</a>
     <a href="/familytrip/korea.html">Korea Travel</a>
     <a href="/familytrip/en/home.html">EN Home</a>
-    <a href="/familytrip/" lang="ko" onclick="(function(){var d='expires=Thu, 01 Jan 1970 00:00:00 GMT';['',';domain=jaehoonlee80-art.github.io',';domain=.github.io'].forEach(function(x){document.cookie='googtrans='+d+';path=/'+x;});document.cookie='lang=ko;path=/;max-age=31536000;domain=jaehoonlee80-art.github.io';})()">한국어</a>
+    <a href="/familytrip/" lang="ko" onclick="(function(){var d='expires=Thu, 01 Jan 1970 00:00:00 GMT';['',';domain=jaehoonlee80-art.github.io',';domain=.github.io'].forEach(function(x){document.cookie='googtrans='+d+';path=/'+x;});document.cookie='lang=ko;path=/;domain=jaehoonlee80-art.github.io';})()">한국어</a>
   </nav>
   
 </header>
@@ -85,9 +85,10 @@ q.addEventListener('input',function(){{var t=q.value.trim().toLowerCase();
 <script src="/familytrip/live/weather.js"></script>
 <script>
 (function(){
-function sc(n,v){try{document.cookie=n+'='+v+';path=/;max-age=31536000;domain=jaehoonlee80-art.github.io';}catch(e){}}
+function sc(n,v){try{document.cookie=n+'='+v+';path=/;domain=jaehoonlee80-art.github.io';}catch(e){}}
 var IS_EN=true;
 var m=document.cookie.match(/(?:^|;\s*)lang=(en|ko)/),lg=m?m[1]:null;
+if(lg)sc('lang',lg);
 if(!lg&&IS_EN){lg='en';sc('lang','en');}
 if(lg==='en'){sc('googtrans','/ko/en');}else{sc('googtrans','/ko/ko');}
 })();

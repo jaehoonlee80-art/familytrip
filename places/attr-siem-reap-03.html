@@ -34,7 +34,7 @@
     <a href="/familytrip/cities.html">세계 도시 100</a>
     <a href="/familytrip/places.html">가볼만한 곳</a>
     <a href="/familytrip/korea.html">한국 여행</a>
-    <a href="/familytrip/en/home.html" lang="en" onclick="document.cookie='lang=en;path=/;max-age=31536000;domain=jaehoonlee80-art.github.io'">EN</a>
+    <a href="/familytrip/en/home.html" lang="en" onclick="document.cookie='lang=en;path=/;domain=jaehoonlee80-art.github.io'">EN</a>
   </nav>
   
 </header>
@@ -44,7 +44,7 @@
 </blockquote>
 <h2>타 프롬 소개</h2>
 <p>타 프롬(Ta Prohm)은 캄보디아에 있는 앙코르 유적군으로 불리는 많은 사원이나 궁전 등의 유적군 중의 하나로, 12세기 말에 불교 사원으로 건립되어 후에 힌두교 사원에 개수되었다고 생각되고 있는 유적이다. 타 프롬을 창건한 것은 크메르인의 왕조, 앙코르 왕조의 자야바르만 7세이다.</p>
-<p><em>위키백과 요약 기준(한국어 번역)원문 보기</em></p>
+<p><em>위키백과 요약 기준(한국어 번역)</em></p>
 <h2>타 프롬 주요 정보</h2>
 <ul>
 <li>타 프롬(Ta Prohm)은 캄보디아에 있는 앙코르 유적군으로 불리는 많은 사원이나 궁전 등의 유적군 중의 하나로, 12세기 말에 불교 사원으로 건립되어 후에 힌두교 사원에 개수되었다고 생각되고 있는 유적이다.</li>
@@ -85,9 +85,10 @@
 <script src="/familytrip/live/weather.js"></script>
 <script>
 (function(){
-function sc(n,v){try{document.cookie=n+'='+v+';path=/;max-age=31536000;domain=jaehoonlee80-art.github.io';}catch(e){}}
+function sc(n,v){try{document.cookie=n+'='+v+';path=/;domain=jaehoonlee80-art.github.io';}catch(e){}}
 var IS_EN=false;
 var m=document.cookie.match(/(?:^|;\s*)lang=(en|ko)/),lg=m?m[1]:null;
+if(lg)sc('lang',lg);
 if(!lg&&IS_EN){lg='en';sc('lang','en');}
 if(lg==='en'){sc('googtrans','/ko/en');}else{sc('googtrans','/ko/ko');}
 })();

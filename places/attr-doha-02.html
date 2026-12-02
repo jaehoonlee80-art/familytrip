@@ -34,7 +34,7 @@
     <a href="/familytrip/cities.html">세계 도시 100</a>
     <a href="/familytrip/places.html">가볼만한 곳</a>
     <a href="/familytrip/korea.html">한국 여행</a>
-    <a href="/familytrip/en/home.html" lang="en" onclick="document.cookie='lang=en;path=/;max-age=31536000;domain=jaehoonlee80-art.github.io'">EN</a>
+    <a href="/familytrip/en/home.html" lang="en" onclick="document.cookie='lang=en;path=/;domain=jaehoonlee80-art.github.io'">EN</a>
   </nav>
   
 </header>
@@ -46,7 +46,7 @@
 <p>이슬람 미술관은 다음과 같은 미술관이 있다.</p>
 <p>이슬람 미술관 (베를린)</p>
 <p>이슬람 미술관 (도하)</p>
-<p><em>위키백과 요약 기준(한국어 번역)원문 보기</em></p>
+<p><em>위키백과 요약 기준(한국어 번역)</em></p>
 <h2>이슬람 미술관 주요 정보</h2>
 <ul>
 <li>이슬람 미술관 (베를린) 이슬람 미술관 (도하) 이슬람 미술관 (카이로).</li>
@@ -85,9 +85,10 @@
 <script src="/familytrip/live/weather.js"></script>
 <script>
 (function(){
-function sc(n,v){try{document.cookie=n+'='+v+';path=/;max-age=31536000;domain=jaehoonlee80-art.github.io';}catch(e){}}
+function sc(n,v){try{document.cookie=n+'='+v+';path=/;domain=jaehoonlee80-art.github.io';}catch(e){}}
 var IS_EN=false;
 var m=document.cookie.match(/(?:^|;\s*)lang=(en|ko)/),lg=m?m[1]:null;
+if(lg)sc('lang',lg);
 if(!lg&&IS_EN){lg='en';sc('lang','en');}
 if(lg==='en'){sc('googtrans','/ko/en');}else{sc('googtrans','/ko/ko');}
 })();

@@ -34,7 +34,7 @@
     <a href="/familytrip/cities.html">세계 도시 100</a>
     <a href="/familytrip/places.html">가볼만한 곳</a>
     <a href="/familytrip/korea.html">한국 여행</a>
-    <a href="/familytrip/en/home.html" lang="en" onclick="document.cookie='lang=en;path=/;max-age=31536000;domain=jaehoonlee80-art.github.io'">EN</a>
+    <a href="/familytrip/en/home.html" lang="en" onclick="document.cookie='lang=en;path=/;domain=jaehoonlee80-art.github.io'">EN</a>
   </nav>
   
 </header>
@@ -44,7 +44,7 @@
 </blockquote>
 <h2>무후사(武侯祠) 소개</h2>
 <p>Wuhou Temple 또는 Wuhouci(중국어: 武侯祠)라고도 알려진 Wuhou Temple은 청두에 있는 신사입니다. 이 유적지에는 촉한의 시조 황제 유비(161~223)를 기리는 한자오리사(중국어 간체자: 汉昭烈庙, 정체자: han昭烈廟)와 국무총리인 제갈량(181~234)을 모시는 무후사가 있습니다. 무후(武侯)라는 이름은 제갈량(Zhuge Liang)의 고귀한 칭호인 우샹후(Wuxiang hou, 武乡侯; 武鄉侯)와 그의 사후 이름인 중무(忠武)에서 유래되었습니다. 유비의 묘인 회릉(惠陵)도 사찰 단지 내에 있습니다.</p>
-<p><em>위키백과 요약 기준(한국어 번역) · 원문 보기</em></p>
+<p><em>위키백과 요약 기준(한국어 번역)</em></p>
 <h2>무후사(武侯祠) 주요 정보</h2>
 <ul>
 <li>이 유적지에는 촉한의 시조 황제 유비(161~223)를 기리는 한자오리사(중국어 간체자: 汉昭烈庙, 정체자: han昭烈廟)와 국무총리인 제갈량(181~234)을 모시는 무후사가 있습니다.</li>
@@ -86,9 +86,10 @@
 <script src="/familytrip/live/weather.js"></script>
 <script>
 (function(){
-function sc(n,v){try{document.cookie=n+'='+v+';path=/;max-age=31536000;domain=jaehoonlee80-art.github.io';}catch(e){}}
+function sc(n,v){try{document.cookie=n+'='+v+';path=/;domain=jaehoonlee80-art.github.io';}catch(e){}}
 var IS_EN=false;
 var m=document.cookie.match(/(?:^|;\s*)lang=(en|ko)/),lg=m?m[1]:null;
+if(lg)sc('lang',lg);
 if(!lg&&IS_EN){lg='en';sc('lang','en');}
 if(lg==='en'){sc('googtrans','/ko/en');}else{sc('googtrans','/ko/ko');}
 })();

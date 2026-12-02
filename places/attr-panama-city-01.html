@@ -34,7 +34,7 @@
     <a href="/familytrip/cities.html">세계 도시 100</a>
     <a href="/familytrip/places.html">가볼만한 곳</a>
     <a href="/familytrip/korea.html">한국 여행</a>
-    <a href="/familytrip/en/home.html" lang="en" onclick="document.cookie='lang=en;path=/;max-age=31536000;domain=jaehoonlee80-art.github.io'">EN</a>
+    <a href="/familytrip/en/home.html" lang="en" onclick="document.cookie='lang=en;path=/;domain=jaehoonlee80-art.github.io'">EN</a>
   </nav>
   
 </header>
@@ -44,7 +44,7 @@
 </blockquote>
 <h2>파나마 운하 소개</h2>
 <p>파나마 운하(스페인어: Canal de Panamá)는 대서양의 카리브해와 태평양을 연결하는 파나마의 인공 수로입니다. 파나마 지협의 가장 좁은 지점을 가로지르며 대서양과 태평양을 잇는 해양 무역의 통로입니다. 각 끝의 갑문은 운하에 필요한 굴착 작업량을 줄이기 위해 Chagres 강과 Alajuela 호수를 댐으로 막아 만든 해발 26m(85ft) 인공 담수 호수인 Gatun 호수까지 운반됩니다. 자물쇠는 반대편 끝의 배를 내립니다. 원래 자물쇠의 폭은 33.5미터(110피트)이며 파나막스 선박이 통과할 수 있습니다. 2007년 9월부터 2016년 5월 사이에 더 넓은 세 번째 수문 차선이 건설되었습니다. 확장된 수로는 2016년 6월 26일 상업 운영을 시작했습니다. 새로운 잠금 장치를 통해 더 큰 Neopanamax 선박의 운송이 가능해졌습니다. 선박이 한 번 지나갈 때 평균 2억 리터(5,200만 미국 갤런)의 담수가 사용됩니다. 운하는 가뭄 동안 낮은 수위로 인해 위협을 받습니다. 파나마 운하 지름길은 선박이 대서양과 태평양 사이를 이동하는 시간을 크게 단축하여...</p>
-<p><em>위키백과 요약 기준(한국어 번역) · 원문 보기</em></p>
+<p><em>위키백과 요약 기준(한국어 번역)</em></p>
 <h2>파나마 운하 주요 정보</h2>
 <ul>
 <li>각 끝의 갑문은 운하에 필요한 굴착 작업량을 줄이기 위해 Chagres 강과 Alajuela 호수를 댐으로 막아 만든 해발 26m(85ft) 인공 담수 호수인 Gatun 호수까지 운반됩니다.</li>
@@ -88,9 +88,10 @@
 <script src="/familytrip/live/weather.js"></script>
 <script>
 (function(){
-function sc(n,v){try{document.cookie=n+'='+v+';path=/;max-age=31536000;domain=jaehoonlee80-art.github.io';}catch(e){}}
+function sc(n,v){try{document.cookie=n+'='+v+';path=/;domain=jaehoonlee80-art.github.io';}catch(e){}}
 var IS_EN=false;
 var m=document.cookie.match(/(?:^|;\s*)lang=(en|ko)/),lg=m?m[1]:null;
+if(lg)sc('lang',lg);
 if(!lg&&IS_EN){lg='en';sc('lang','en');}
 if(lg==='en'){sc('googtrans','/ko/en');}else{sc('googtrans','/ko/ko');}
 })();

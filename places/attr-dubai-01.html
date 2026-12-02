@@ -34,7 +34,7 @@
     <a href="/familytrip/cities.html">세계 도시 100</a>
     <a href="/familytrip/places.html">가볼만한 곳</a>
     <a href="/familytrip/korea.html">한국 여행</a>
-    <a href="/familytrip/en/home.html" lang="en" onclick="document.cookie='lang=en;path=/;max-age=31536000;domain=jaehoonlee80-art.github.io'">EN</a>
+    <a href="/familytrip/en/home.html" lang="en" onclick="document.cookie='lang=en;path=/;domain=jaehoonlee80-art.github.io'">EN</a>
   </nav>
   
 </header>
@@ -46,7 +46,7 @@
 <p>부르즈 할리파(아랍어: برج خليفة, 영어: Burj Khalifa, '할리파의 탑')는 아랍에미리트 두바이에 위치한 초고층 마천루이다. 총 높이는 829.8m(2,722피트, 약 0.5마일 이상)이고, 첨탑을 포함한 지붕 높이는 828m(2,717피트)로 세계에서 가장 높은 구조물이다. 이 건물은 2009년에 상부 구조가 완성된 이후로 세계에서 가장 높은 건물이라는 기록을 유지하고 있으며, 이는 2004년부터 해당 지위를 유지하고 있던 타이베이 101을 넘어선 것이다.</p>
 <p>완공 이전 이름은 부르즈 두바이(Burj Dubai)로, 아랍에미리트의 대통령인 할리파 빈 자이드 알나하얀의 이름을 본따 부르즈 두바이에서 부르즈 할리파로 개칭되었다.</p>
 <p>2009년 10월 1일에 완공되었으며, 2010년 1월 4일 개장하였다.</p>
-<p><em>위키백과 요약 기준(한국어 번역)원문 보기</em></p>
+<p><em>위키백과 요약 기준(한국어 번역)</em></p>
 <h2>부르즈 할리파 주요 정보</h2>
 <ul>
 <li>총 높이는 829.8m(2,722피트, 약 0.5마일 이상)이고, 첨탑을 포함한 지붕 높이는 828m(2,717피트)로 세계에서 가장 높은 구조물이다.</li>
@@ -90,9 +90,10 @@
 <script src="/familytrip/live/weather.js"></script>
 <script>
 (function(){
-function sc(n,v){try{document.cookie=n+'='+v+';path=/;max-age=31536000;domain=jaehoonlee80-art.github.io';}catch(e){}}
+function sc(n,v){try{document.cookie=n+'='+v+';path=/;domain=jaehoonlee80-art.github.io';}catch(e){}}
 var IS_EN=false;
 var m=document.cookie.match(/(?:^|;\s*)lang=(en|ko)/),lg=m?m[1]:null;
+if(lg)sc('lang',lg);
 if(!lg&&IS_EN){lg='en';sc('lang','en');}
 if(lg==='en'){sc('googtrans','/ko/en');}else{sc('googtrans','/ko/ko');}
 })();

@@ -34,7 +34,7 @@
     <a href="/familytrip/cities.html">세계 도시 100</a>
     <a href="/familytrip/places.html">가볼만한 곳</a>
     <a href="/familytrip/korea.html">한국 여행</a>
-    <a href="/familytrip/en/home.html" lang="en" onclick="document.cookie='lang=en;path=/;max-age=31536000;domain=jaehoonlee80-art.github.io'">EN</a>
+    <a href="/familytrip/en/home.html" lang="en" onclick="document.cookie='lang=en;path=/;domain=jaehoonlee80-art.github.io'">EN</a>
   </nav>
   
 </header>
@@ -168,7 +168,7 @@
 <li>위 날씨 위젯에서 기온·강수를 확인하세요 — 온천은 쌀쌀한 날·눈 오는 날 가장 즐겁습니다</li>
 </ul>
 <h2>📍 근처 다른 온천</h2>
-<ul><li><a href="onsen-2870800.html">303화덕 동래온천장점</a> — 부산광역시 동래구 차밭골로 37 (온천동)</li><li><a href="onsen-3307538.html">CU 장전온천천로점</a> — 부산광역시 금정구 장전온천천로 127 (장전동, 서주빌</li><li><a href="onsen-128706.html">동래온천 노천족욕탕</a> — 부산광역시 동래구 금강공원로26번길 21</li><li><a href="onsen-2822334.html">동래온천길(온천천 카페거리)</a> — 부산광역시 동래구 온천천로 451</li><li><a href="onsen-3083333.html">온천시장</a> — 부산광역시 동래구 온천장로125번길 41-8 (온천동)</li><li><a href="onsen-2789280.html">온천천시민공원</a> — 부산광역시 연제구 온천천남로 39 (연산동)</li></ul>
+<ul><li><a href="onsen-2870800.html">303화덕 동래온천장점</a> — 부산광역시 동래구 차밭골로 37 (온천동)</li><li><a href="onsen-128706.html">동래온천 노천족욕탕</a> — 부산광역시 동래구 금강공원로26번길 21</li><li><a href="onsen-127752.html">태종대온천찜질방</a> — 부산광역시 영도구 태종로 808</li><li><a href="onsen-126108.html">해운대온천센터</a> — 부산광역시 해운대구 중동2로 16 (중동)</li></ul>
 
 <h2>함께 보기</h2>
 <ul>
@@ -192,9 +192,10 @@
 <script src="/familytrip/live/weather.js"></script>
 <script>
 (function(){
-function sc(n,v){try{document.cookie=n+'='+v+';path=/;max-age=31536000;domain=jaehoonlee80-art.github.io';}catch(e){}}
+function sc(n,v){try{document.cookie=n+'='+v+';path=/;domain=jaehoonlee80-art.github.io';}catch(e){}}
 var IS_EN=false;
 var m=document.cookie.match(/(?:^|;\s*)lang=(en|ko)/),lg=m?m[1]:null;
+if(lg)sc('lang',lg);
 if(!lg&&IS_EN){lg='en';sc('lang','en');}
 if(lg==='en'){sc('googtrans','/ko/en');}else{sc('googtrans','/ko/ko');}
 })();

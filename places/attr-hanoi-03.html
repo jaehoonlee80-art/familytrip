@@ -34,7 +34,7 @@
     <a href="/familytrip/cities.html">세계 도시 100</a>
     <a href="/familytrip/places.html">가볼만한 곳</a>
     <a href="/familytrip/korea.html">한국 여행</a>
-    <a href="/familytrip/en/home.html" lang="en" onclick="document.cookie='lang=en;path=/;max-age=31536000;domain=jaehoonlee80-art.github.io'">EN</a>
+    <a href="/familytrip/en/home.html" lang="en" onclick="document.cookie='lang=en;path=/;domain=jaehoonlee80-art.github.io'">EN</a>
   </nav>
   
 </header>
@@ -44,7 +44,7 @@
 </blockquote>
 <h2>문학사당 소개</h2>
 <p>문학의 역사는 독자/청자/관중에게 유희나 깨우침, 혹은 가르침을 주고자 하는 산문이나 운문 저작의 역사적 발전 과정이자, 이러한 작품 속에서 쓰인 문학 기법의 발달 과정이기도 하다. 모든 글들이 문학으로 여겨지는 것은 아니다. 수표 기입장같은 데이터 모음 등의 몇몇 기록 내용들은 문학으로 여겨지지 않으며, 이 문서는 위에서 정의된 작품들의 변천 과정과 관련된 것만을 다루고 있다.  문학의 역사는 문화사, 예술사에 속한다고 볼 수 있다.</p>
-<p><em>위키백과 요약 기준(한국어 번역)원문 보기</em></p>
+<p><em>위키백과 요약 기준(한국어 번역)</em></p>
 <h2>문학사당 주요 정보</h2>
 <ul>
 <li>수표 기입장같은 데이터 모음 등의 몇몇 기록 내용들은 문학으로 여겨지지 않으며, 이 문서는 위에서 정의된 작품들의 변천 과정과 관련된 것만을 다루고 있다.</li>
@@ -85,9 +85,10 @@
 <script src="/familytrip/live/weather.js"></script>
 <script>
 (function(){
-function sc(n,v){try{document.cookie=n+'='+v+';path=/;max-age=31536000;domain=jaehoonlee80-art.github.io';}catch(e){}}
+function sc(n,v){try{document.cookie=n+'='+v+';path=/;domain=jaehoonlee80-art.github.io';}catch(e){}}
 var IS_EN=false;
 var m=document.cookie.match(/(?:^|;\s*)lang=(en|ko)/),lg=m?m[1]:null;
+if(lg)sc('lang',lg);
 if(!lg&&IS_EN){lg='en';sc('lang','en');}
 if(lg==='en'){sc('googtrans','/ko/en');}else{sc('googtrans','/ko/ko');}
 })();

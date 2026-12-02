@@ -34,7 +34,7 @@
     <a href="/familytrip/cities.html">세계 도시 100</a>
     <a href="/familytrip/places.html">가볼만한 곳</a>
     <a href="/familytrip/korea.html">한국 여행</a>
-    <a href="/familytrip/en/home.html" lang="en" onclick="document.cookie='lang=en;path=/;max-age=31536000;domain=jaehoonlee80-art.github.io'">EN</a>
+    <a href="/familytrip/en/home.html" lang="en" onclick="document.cookie='lang=en;path=/;domain=jaehoonlee80-art.github.io'">EN</a>
   </nav>
   
 </header>
@@ -44,7 +44,7 @@
 </blockquote>
 <h2>로마 극장 소개</h2>
 <p>로마 극장은 고대 로마 시대에 건설 된 반원형 극장으로, 그나이우스 폼페이우스 마그누스가 고대 그리스 극장의 특징의 대부분을 도입하고 폼페이우스 극장을 건설한 것이 시작이다. 로마는 그리스에서 건축의 영향을 많이 받았으며, 극장 디자인도 그런 측면에서 다른 건축물과 전혀 다르지 않다. 그러나 로마 극장은 별도의 토대 위에 구축되어 있는 것이 특징이며, 흙을 파거나 경사면을 이용하는 그리스의 극장과는 다르다. 로마 극장은 첫 번째 로마 극장인 폼페이우스 극장의 기본 설계를 계승하고 파생해갔다.</p>
-<p><em>위키백과 요약 기준(한국어 번역)원문 보기</em></p>
+<p><em>위키백과 요약 기준(한국어 번역)</em></p>
 <h2>로마 극장 주요 정보</h2>
 <ul>
 <li>로마 극장은 고대 로마 시대에 건설 된 반원형 극장으로, 그나이우스 폼페이우스 마그누스가 고대 그리스 극장의 특징의 대부분을 도입하고 폼페이우스 극장을 건설한 것이 시작이다.</li>
@@ -86,9 +86,10 @@
 <script src="/familytrip/live/weather.js"></script>
 <script>
 (function(){
-function sc(n,v){try{document.cookie=n+'='+v+';path=/;max-age=31536000;domain=jaehoonlee80-art.github.io';}catch(e){}}
+function sc(n,v){try{document.cookie=n+'='+v+';path=/;domain=jaehoonlee80-art.github.io';}catch(e){}}
 var IS_EN=false;
 var m=document.cookie.match(/(?:^|;\s*)lang=(en|ko)/),lg=m?m[1]:null;
+if(lg)sc('lang',lg);
 if(!lg&&IS_EN){lg='en';sc('lang','en');}
 if(lg==='en'){sc('googtrans','/ko/en');}else{sc('googtrans','/ko/ko');}
 })();

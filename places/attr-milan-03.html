@@ -34,7 +34,7 @@
     <a href="/familytrip/cities.html">세계 도시 100</a>
     <a href="/familytrip/places.html">가볼만한 곳</a>
     <a href="/familytrip/korea.html">한국 여행</a>
-    <a href="/familytrip/en/home.html" lang="en" onclick="document.cookie='lang=en;path=/;max-age=31536000;domain=jaehoonlee80-art.github.io'">EN</a>
+    <a href="/familytrip/en/home.html" lang="en" onclick="document.cookie='lang=en;path=/;domain=jaehoonlee80-art.github.io'">EN</a>
   </nav>
   
 </header>
@@ -42,16 +42,11 @@
 <blockquote>
 <p>15세기 공작의 성. 미술관·고고학 박물관 소장. 대규모 복원 후 무료 입장.</p>
 </blockquote>
-<h2>📹 milan 실시간 화면</h2>
-<div style="position:relative;background:#000;border-radius:12px;overflow:hidden;margin:14px 0"><div style="position:relative;padding-top:56.25%"><span style="position:absolute;left:8px;top:8px;background:rgba(220,38,38,.9);color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px">● LIVE</span><img id="wc-cam" src="https://imgproxy.windy.com/_/full/plain/current/1170927034/original.jpg?v=2&t=1795831223" alt="milan 실시간 CCTV" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><span style="position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.7);color:#fff;font-size:12px;padding:3px 8px;border-radius:6px">Milan › North-west: Duomo di Milano</span></div></div>
-<p style="font-size:12px;color:#888;margin-top:-8px">이 지역 웹캠의 최신 장면입니다 (Windy Webcams · 수 분마다 자동 갱신).</p>
-<script>setInterval(function(){var i=document.getElementById('wc-cam');if(i)i.src='https://imgproxy.windy.com/_/full/plain/current/1170927034/original.jpg?v=2&t='+Date.now();},120000);</script>
-
 <h2>스포르체스 성 소개</h2>
 <p>스포르체스코성(이탈리아어: Castello Sforzesco, 롬바르디아어: Castell Sforzesch)은 이탈리아의 밀라노에 있는 성채로, 지금은 도시 박물관과 예술품 전시장으로 쓰이고 있다.</p>
 <p>스포르체스코성은 밀라노의 역사적 도심부의 바로 외곽에 있는 요새이다. 고대 로마 시대에는 밀라노의 방어요새 4곳 중 하나인 카스트룸 포르타이 조비스 (Castrum Portae Jovis)가 있었으며, 14세기 중세 시대에는 비스콘티가가 건설한 포르타 조비아성 (Castello di Porta Giovia)이 있었다.</p>
 <p>15세기 밀라노 공작이었던 프란체스코 스포르차가 기존의 성을 허물고 새로 지은 것에서 역사가 시작되었다. 수세기 동안 크게 변형되고 수정된 스포르체스코성은 16세기~17세기 유럽의 대표적인 군사 요새 중 하나였다. 19세기 이탈리아의 통일 이후, 밀라노를 점령한 군대가 도시의 권리를 양도받고나서 성채의 복구 작업이 시작되었다. 복구 작업은 루카 벨트라미의 지휘 아래 이루어졌다. 정문 입구 위에 있는 중앙의 필라레테 탑은 움베르토 1세 국왕을 기념하기 위한 건조물로서 1900년에서 1905년 사이에 재건하였다.</p>
-<p><em>위키백과 요약 기준(한국어 번역)원문 보기</em></p>
+<p><em>위키백과 요약 기준(한국어 번역)</em></p>
 <h2>스포르체스 성 주요 정보</h2>
 <ul>
 <li>스포르체스코성은 제2차 세계 대전 도중인 1943년에 연합국 측의 폭격을 받아 심하게 파괴되었다.</li>
@@ -94,9 +89,10 @@
 <script src="/familytrip/live/weather.js"></script>
 <script>
 (function(){
-function sc(n,v){try{document.cookie=n+'='+v+';path=/;max-age=31536000;domain=jaehoonlee80-art.github.io';}catch(e){}}
+function sc(n,v){try{document.cookie=n+'='+v+';path=/;domain=jaehoonlee80-art.github.io';}catch(e){}}
 var IS_EN=false;
 var m=document.cookie.match(/(?:^|;\s*)lang=(en|ko)/),lg=m?m[1]:null;
+if(lg)sc('lang',lg);
 if(!lg&&IS_EN){lg='en';sc('lang','en');}
 if(lg==='en'){sc('googtrans','/ko/en');}else{sc('googtrans','/ko/ko');}
 })();

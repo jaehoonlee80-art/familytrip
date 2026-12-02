@@ -34,7 +34,7 @@
     <a href="/familytrip/cities.html">세계 도시 100</a>
     <a href="/familytrip/places.html">가볼만한 곳</a>
     <a href="/familytrip/korea.html">한국 여행</a>
-    <a href="/familytrip/en/home.html" lang="en" onclick="document.cookie='lang=en;path=/;max-age=31536000;domain=jaehoonlee80-art.github.io'">EN</a>
+    <a href="/familytrip/en/home.html" lang="en" onclick="document.cookie='lang=en;path=/;domain=jaehoonlee80-art.github.io'">EN</a>
   </nav>
   
 </header>
@@ -44,7 +44,7 @@
 </blockquote>
 <h2>시엠립 야시장 소개</h2>
 <p>씨엠립 국제공항(크메르어: អាកាសយានដ្ឋានអន្តរជាតិសៀមរាបអង្គរ, IATA: REP, ICAO: VDSR)은 씨엠립에 있는 캄보디아 제2 규모의 국제공항으로 앙코르 국제공항이라고도 한다. 시엠립 국제공항은 1932년 개항을 하였으며 2023년, 신공항인 시엠립 앙코르 국제공항의 개항에 따라 운영을 종료하였다.</p>
-<p><em>위키백과 요약 기준(한국어 번역)원문 보기</em></p>
+<p><em>위키백과 요약 기준(한국어 번역)</em></p>
 <h2>시엠립 야시장 주요 정보</h2>
 <ul>
 <li>시엠립 국제공항은 1932년 개항을 하였으며 2023년, 신공항인 시엠립 앙코르 국제공항의 개항에 따라 운영을 종료하였다.</li>
@@ -83,9 +83,10 @@
 <script src="/familytrip/live/weather.js"></script>
 <script>
 (function(){
-function sc(n,v){try{document.cookie=n+'='+v+';path=/;max-age=31536000;domain=jaehoonlee80-art.github.io';}catch(e){}}
+function sc(n,v){try{document.cookie=n+'='+v+';path=/;domain=jaehoonlee80-art.github.io';}catch(e){}}
 var IS_EN=false;
 var m=document.cookie.match(/(?:^|;\s*)lang=(en|ko)/),lg=m?m[1]:null;
+if(lg)sc('lang',lg);
 if(!lg&&IS_EN){lg='en';sc('lang','en');}
 if(lg==='en'){sc('googtrans','/ko/en');}else{sc('googtrans','/ko/ko');}
 })();

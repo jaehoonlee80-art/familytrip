@@ -34,7 +34,7 @@
     <a href="/familytrip/cities.html">세계 도시 100</a>
     <a href="/familytrip/places.html">가볼만한 곳</a>
     <a href="/familytrip/korea.html">한국 여행</a>
-    <a href="/familytrip/en/home.html" lang="en" onclick="document.cookie='lang=en;path=/;max-age=31536000;domain=jaehoonlee80-art.github.io'">EN</a>
+    <a href="/familytrip/en/home.html" lang="en" onclick="document.cookie='lang=en;path=/;domain=jaehoonlee80-art.github.io'">EN</a>
   </nav>
   
 </header>
@@ -42,16 +42,11 @@
 <blockquote>
 <p>840에이커 도시 중앙 공원. 보트+자전거+피크닉. 무료.</p>
 </blockquote>
-<h2>📹 new york 실시간 화면</h2>
-<div style="position:relative;background:#000;border-radius:12px;overflow:hidden;margin:14px 0"><div style="position:relative;padding-top:56.25%"><span style="position:absolute;left:8px;top:8px;background:rgba(220,38,38,.9);color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px">● LIVE</span><img id="wc-cam" src="https://imgproxy.windy.com/_/full/plain/current/1793902326/original.jpg?v=2&t=1795831223" alt="new-york 실시간 CCTV" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><span style="position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.7);color:#fff;font-size:12px;padding:3px 8px;border-radius:6px">New York › South-east: HeliNY</span></div></div>
-<p style="font-size:12px;color:#888;margin-top:-8px">이 지역 웹캠의 최신 장면입니다 (Windy Webcams · 수 분마다 자동 갱신).</p>
-<script>setInterval(function(){var i=document.getElementById('wc-cam');if(i)i.src='https://imgproxy.windy.com/_/full/plain/current/1793902326/original.jpg?v=2&t='+Date.now();},120000);</script>
-
 <h2>센트럴파크 소개</h2>
 <p>센트럴 파크(영어: Central Park)는 미국 뉴욕주 뉴욕 맨해튼에 있는 도시 중심부의 공원이다. 해마다 2,500만 명의 관광객이 이곳을 찾으며 미국 전역을 통틀어 가장 많은 사람이 찾는 공원으로 꼽힌다. 뿐만 아니라 영화나 TV 프로그램에 등장하는 공원의 모습은 전 세계적으로 센트럴 파크를 유명 장소가 되는 데 일조하였다. 공원 전체의 관할은 개인 비영리단체인 센트럴 파크 관리위(the Central Park Conservancy)에서 담당하며 뉴욕시와 함께 관리한다.</p>
 <p>공원은 북쪽으로 서부 110번 가(West 110th Street), 남쪽으로 서부 59번 가(West 59th Street), 서쪽으로 센트럴 파크 서부(Central Park West) 동쪽으로 5번 가(Fifth Avenue)에 접해 있다. 한편 공원 주변에 있는 건물들의 모습이 아름다운 것으로 유명하다.</p>
 <p>센트럴 파크는 브루클린의 프로스펙트 공원(Brooklyn's Prospect Park) 공사를 함께 했던 디자이너 프레더릭 로 옴스테드와 건축가 칼베르트 바우스(Calvert Vaux)가 디자인하였다. 대개 공원들이 자연 경관을 그대로 두고 있다. 센트럴 파크 또한 그러하다. 공원에는 인공 호수와 연못, 여러개의 산책로, 2개의 아이스링크, 동물원, 정원, 야생동물 보호구역, 넓은 자연림이 있다. 뿐만 아니라 외부 원형극장이 있어 여름마다 셰익스피어 축제가 열린다. 공원은 아이들의 놀이터가 될 뿐만 아니라 운동 경기를 위해서도 유용한 공간이다. 철새들이 쉬며 머물고 가는 곳이기도 하여 새 연구자들이 자주 이 공원을 찾는다고 한다. 공원 주위의 10km 내외는 산책을 즐기는 사람들, 자전거를 타거나 인라인 스케이트를 타는 이들로 붐빈다. 이로 인해 주말과 저녁 7시 이후로는 공원 주변의 차량 통행이 전면 금지된다.</p>
-<p><em>위키백과 요약 기준(한국어 번역)원문 보기</em></p>
+<p><em>위키백과 요약 기준(한국어 번역)</em></p>
 <h2>센트럴파크 주요 정보</h2>
 <ul>
 <li>해마다 2,500만 명의 관광객이 이곳을 찾으며 미국 전역을 통틀어 가장 많은 사람이 찾는 공원으로 꼽힌다.</li>
@@ -93,9 +88,10 @@
 <script src="/familytrip/live/weather.js"></script>
 <script>
 (function(){
-function sc(n,v){try{document.cookie=n+'='+v+';path=/;max-age=31536000;domain=jaehoonlee80-art.github.io';}catch(e){}}
+function sc(n,v){try{document.cookie=n+'='+v+';path=/;domain=jaehoonlee80-art.github.io';}catch(e){}}
 var IS_EN=false;
 var m=document.cookie.match(/(?:^|;\s*)lang=(en|ko)/),lg=m?m[1]:null;
+if(lg)sc('lang',lg);
 if(!lg&&IS_EN){lg='en';sc('lang','en');}
 if(lg==='en'){sc('googtrans','/ko/en');}else{sc('googtrans','/ko/ko');}
 })();

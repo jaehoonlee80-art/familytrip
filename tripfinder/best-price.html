@@ -34,7 +34,7 @@
     <a href="/familytrip/cities.html">세계 도시 100</a>
     <a href="/familytrip/places.html">가볼만한 곳</a>
     <a href="/familytrip/korea.html">한국 여행</a>
-    <a href="/familytrip/en/home.html" lang="en" onclick="document.cookie='lang=en;path=/;max-age=31536000;domain=jaehoonlee80-art.github.io'">EN</a>
+    <a href="/familytrip/en/home.html" lang="en" onclick="document.cookie='lang=en;path=/;domain=jaehoonlee80-art.github.io'">EN</a>
   </nav>
   
 </header>
@@ -181,23 +181,14 @@ function gFlights(){
     const directOnly=document.getElementById('f-direct').checked;
     const prices=(d.prices||[]).filter(x=>!directOnly||x.changes===0);
     if(prices.length){
-      const low=prices[0];
+      const low=prices[0],high=prices[prices.length-1];
       html+='<div style="background:#f0fdfa;border:1.5px solid #0f766e;border-radius:12px;padding:16px;margin-bottom:14px">'+
-        '<div style="font-size:12px;font-weight:800;color:#0f766e">🏆 이 조건 최저가</div>'+
+        '<div style="font-size:12px;font-weight:800;color:#0f766e">💰 이 조건 가격 범위</div>'+
         '<div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:6px">'+
-        '<span style="font-size:26px;font-weight:900;color:#0f766e">'+won(low.price)+'</span>'+
-        '<span style="font-size:13px;color:#6b7280">'+esc(low.depart||'')+(one?' · 편도':(low.ret?' → '+esc(low.ret):' · 편도/미정'))+'</span></div>'+
+        '<span style="font-size:26px;font-weight:900;color:#0f766e">'+won(low.price)+' ~ '+won(high.price)+'</span>'+
+        '<span style="font-size:13px;color:#6b7280">최저 ~ 최고 · '+prices.length+'개 운임 · '+esc(low.depart||'')+(one?' · 편도':(low.ret?' → '+esc(low.ret):' · 편도/미정'))+'</span></div>'+
         '<div style="font-size:12px;color:#6b7280;margin-top:6px">'+
         (low.changes===0?'직항':low.changes+'회 경유')+' · 비행 '+low.hours+'시간'+(low.agency?' · '+esc(low.agency):'')+'</div></div>';
-      html+='<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13px">'+
-        '<tr style="background:#f9fafb"><th style="text-align:left;padding:8px">가격</th><th style="text-align:left;padding:8px">출발일</th><th style="text-align:left;padding:8px">'+(one?'':'귀국일')+'</th><th style="text-align:left;padding:8px">경유</th><th style="text-align:left;padding:8px">소요</th></tr>';
-      prices.forEach(p=>{
-        const q='flights from '+org+' to '+dest+' on '+(p.depart||'')+(one?' one way':' returning '+(p.ret||''));
-        html+='<tr style="border-top:1px solid #f3f4f6"><td style="padding:8px;font-weight:800;color:'+(p===low?'#0f766e':'#111')+'">'+won(p.price)+(p===low?' 🏆':'')+'</td>'+
-        '<td style="padding:8px">'+esc(p.depart||'-')+'</td>'+(one?'':'<td style="padding:8px">'+esc(p.ret||'-')+'</td>')+
-        '<td style="padding:8px">'+(p.changes===0?'직항':p.changes+'회 경유')+'</td><td style="padding:8px">'+p.hours+'시간'+(p.agency?' · '+esc(p.agency):'')+'</td></tr>';
-      });
-      html+='</table></div>';
     }else{
       html+='<div style="font-size:13px;color:#92400e;background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:12px;margin-bottom:14px">지정 조건의 운임 데이터가 없습니다. 월별 모드로 조회하거나 날짜를 바꿔보세요.</div>';
     }
@@ -330,9 +321,10 @@ document.getElementById('h-q').addEventListener('keydown',e=>{if(e.key==='Enter'
 <script src="/familytrip/live/weather.js"></script>
 <script>
 (function(){
-function sc(n,v){try{document.cookie=n+'='+v+';path=/;max-age=31536000;domain=jaehoonlee80-art.github.io';}catch(e){}}
+function sc(n,v){try{document.cookie=n+'='+v+';path=/;domain=jaehoonlee80-art.github.io';}catch(e){}}
 var IS_EN=false;
 var m=document.cookie.match(/(?:^|;\s*)lang=(en|ko)/),lg=m?m[1]:null;
+if(lg)sc('lang',lg);
 if(!lg&&IS_EN){lg='en';sc('lang','en');}
 if(lg==='en'){sc('googtrans','/ko/en');}else{sc('googtrans','/ko/ko');}
 })();

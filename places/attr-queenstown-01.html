@@ -34,7 +34,7 @@
     <a href="/familytrip/cities.html">세계 도시 100</a>
     <a href="/familytrip/places.html">가볼만한 곳</a>
     <a href="/familytrip/korea.html">한국 여행</a>
-    <a href="/familytrip/en/home.html" lang="en" onclick="document.cookie='lang=en;path=/;max-age=31536000;domain=jaehoonlee80-art.github.io'">EN</a>
+    <a href="/familytrip/en/home.html" lang="en" onclick="document.cookie='lang=en;path=/;domain=jaehoonlee80-art.github.io'">EN</a>
   </nav>
   
 </header>
@@ -42,16 +42,11 @@
 <blockquote>
 <p>알프스 호수. 크루즈+카약+자전거. 무료.</p>
 </blockquote>
-<h2>📹 queenstown 실시간 화면</h2>
-<div style="position:relative;background:#000;border-radius:12px;overflow:hidden;margin:14px 0"><div style="position:relative;padding-top:56.25%"><span style="position:absolute;left:8px;top:8px;background:rgba(220,38,38,.9);color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px">● LIVE</span><img id="wc-cam" src="https://imgproxy.windy.com/_/full/plain/current/1475827900/original.jpg?v=2&t=1795831223" alt="queenstown 실시간 CCTV" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"><span style="position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.7);color:#fff;font-size:12px;padding:3px 8px;border-radius:6px">Jacks Point › East: SH6A Queenstown Sth</span></div></div>
-<p style="font-size:12px;color:#888;margin-top:-8px">이 지역 웹캠의 최신 장면입니다 (Windy Webcams · 수 분마다 자동 갱신).</p>
-<script>setInterval(function(){var i=document.getElementById('wc-cam');if(i)i.src='https://imgproxy.windy.com/_/full/plain/current/1475827900/original.jpg?v=2&t='+Date.now();},120000);</script>
-
 <h2>모카로아 호수 소개</h2>
 <p>모투로아 AFC(Moturoa Association Football Club)는 뉴질랜드에서 매우 오래된 축구단 중 하나이다. 뉴플리머스에 연고를 뒀으며, 워터사이드 AFC라는 이름으로 처음 창단되었다.</p>
 <p>모투로아 AFC는 구단이 여러 지역 및 대회에서의 성적으로 인해 매우 오래된 역사를 지닌 구단이다.</p>
 <p>모투로아는 1949년 부터 채텀 컵에 참가했으며, 1954년 웨스턴 파크에서 스톱 아웃을 상대로 북섬에서의 준결승에 진출했고, 1959년에는 미라마 레인저스를 상대로 다시 한 번 준결승에 진출했었다. 1960년에는 노스 이스랜드 결승에 진출했고, 1962년에는 다시 한 번 결승에 진출했었다. 1966년엔 다시 한 번 NI의 준결승에 진출하였다. 모투로아는 1969년, 1971년, 1972년 시즌에 채텀컵 5라운드에 진출했으며, 1972년 대회에서는 4라운드에서 웨스턴 서벱스의 우승팀들을 상대로 승리를 거둔 것으로 유명하다. 이후 클럽은 1974년, 1987년, 2000년, 2002년 에 4라운드에 진출했으며 2023년 에 마지막으로 대회에 참가했다</p>
-<p><em>위키백과 요약 기준(한국어 번역)원문 보기</em></p>
+<p><em>위키백과 요약 기준(한국어 번역)</em></p>
 <h2>모카로아 호수 주요 정보</h2>
 <ul>
 <li>모투로아는 1949년 부터 채텀 컵에 참가했으며, 1954년 웨스턴 파크에서 스톱 아웃을 상대로 북섬에서의 준결승에 진출했고, 1959년에는 미라마 레인저스를 상대로 다시 한 번 준결승에 진출했었다.</li>
@@ -93,9 +88,10 @@
 <script src="/familytrip/live/weather.js"></script>
 <script>
 (function(){
-function sc(n,v){try{document.cookie=n+'='+v+';path=/;max-age=31536000;domain=jaehoonlee80-art.github.io';}catch(e){}}
+function sc(n,v){try{document.cookie=n+'='+v+';path=/;domain=jaehoonlee80-art.github.io';}catch(e){}}
 var IS_EN=false;
 var m=document.cookie.match(/(?:^|;\s*)lang=(en|ko)/),lg=m?m[1]:null;
+if(lg)sc('lang',lg);
 if(!lg&&IS_EN){lg='en';sc('lang','en');}
 if(lg==='en'){sc('googtrans','/ko/en');}else{sc('googtrans','/ko/ko');}
 })();
