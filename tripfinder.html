@@ -43,20 +43,30 @@
  style="width:100%;max-width:420px;padding:11px 16px;border:1px solid #d1d5db;border-radius:10px;font-size:15px">
 <div id="gsr" style="margin-top:8px;font-size:14px"></div></div>
 <script src="/familytrip/search-index.js"></script>
+<script src="/familytrip/destinations.js"></script>
 <script>
 (function(){{var q=document.getElementById('gsq'),r=document.getElementById('gsr');if(!q||!window.SI)return;
 q.addEventListener('input',function(){{var t=q.value.trim().toLowerCase();
  if(t.length<1){{r.innerHTML='';return;}}
  var toks=t.split(/\s+/).filter(Boolean);
  var scored=[];
- for(var i=0;i<SI.length;i++){{var x=SI[i],ti=x.t.toLowerCase(),ci=(x.c||'').toLowerCase(),di=(x.d||'').toLowerCase(),ok=true,score=99;
+ for(var i=0;i<SI.length;i++){{var x=SI[i],ti=x.t.toLowerCase(),ci=(x.c||'').toLowerCase(),di=(x.d||'').toLowerCase()+' '+(x.g||'').toLowerCase(),ok=true,score=99;
   for(var j=0;j<toks.length;j++){{var k=toks[j];
    var f=9;if(ti.indexOf(k)>=0)f=ti.indexOf(k)===0?0:1;else if(ci.indexOf(k)>=0||di.indexOf(k)>=0)f=2;
    if(f===9){{ok=false;break;}}score=Math.min(score,f);}}
   if(ok)scored.push([score,i,x]);}}
  scored.sort(function(a,b){{return a[0]-b[0]||a[1]-b[1]}});
  var hits=scored.slice(0,12).map(function(s){{return s[2]}});
- r.innerHTML=hits.length?hits.map(function(x){{return '<div style="margin:3px 0"><a href="'+x.u+'">'+x.t+'</a> <span style="color:#767676;font-size:12px">'+x.c+'</span></div>'}}).join(''):'<span style="color:#767676">결과 없음</span>';}});}})();
+ var dst=(window.DESTS||[]).filter(function(d){{var hay=(d.ko+' '+d.en+' '+(d.aliases||[]).join(' ')).toLowerCase();return toks.every(function(k){{return hay.indexOf(k)>=0;}});}}).slice(0,3);
+ var dh='';
+ dst.forEach(function(d){{
+  var cl=(d.cities||[]).map(function(c){{return '<a href="'+c.u+'">'+c.t+'</a>'}}).join(' · ');
+  var tl='<a href="/familytrip/tools/travel-weather.html">날씨</a> · <a href="/familytrip/tripfinder/best-price.html">최저가 항공·호텔</a>';
+  var el=(d.links||[]).map(function(u){{return '<a href="'+u+'">관련 페이지</a>'}}).join(' · ');
+  if(d.section)el+='<a href="'+d.section+'">전체 가이드 →</a>';
+  dh+='<div style="border:1px solid #99f6e4;background:#f0fdfa;border-radius:10px;padding:10px 12px;margin:6px 0"><b>'+d.ko+' '+d.en+'</b> <span style="color:#0f766e;font-size:12px">'+(d.season||'')+(d.visa?' · '+d.visa:'')+'</span><p style="margin:4px 0;font-size:13px">'+d.sum+'</p><div style="font-size:12px">'+cl+(cl?' · ':'')+tl+(el?' · '+el:'')+'</div></div>';
+ }});
+ r.innerHTML=dh+(hits.length?hits.map(function(x){{return '<div style="margin:3px 0"><a href="'+x.u+'">'+x.t+'</a> <span style="color:#767676;font-size:12px">'+x.c+'</span></div>'}}).join(''):'')+(hits.length||dst.length?'':'<span style="color:#767676">결과 없음</span>');}});}})();
 </script><style>
 .gx-hero{background:linear-gradient(135deg,#0f766e,#14b8a6);color:#fff;border-radius:16px;padding:26px 24px;margin:6px 0 8px}
 .gx-hero h1{color:#fff;margin:0 0 6px;font-size:26px}

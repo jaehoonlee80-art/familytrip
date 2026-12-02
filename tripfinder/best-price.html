@@ -98,6 +98,8 @@
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:12px">
 <div><label style="font-size:12px;font-weight:700;color:#4b5563">도시</label>
 <input id="h-city" list="dest-list" placeholder="도시명 (예: 도쿄, 다낭)" style="width:100%;margin-top:5px;padding:10px;border:1px solid #d1d5db;border-radius:8px;font-size:14px;box-sizing:border-box"></div>
+<div><label style="font-size:12px;font-weight:700;color:#4b5563">호텔명 <span style="font-weight:400;color:#9ca3af">(선택)</span></label>
+<input id="h-hotel" placeholder="예: 롯데호텔, 신라스테이" style="width:100%;margin-top:5px;padding:10px;border:1px solid #d1d5db;border-radius:8px;font-size:14px;box-sizing:border-box"></div>
 <div><label style="font-size:12px;font-weight:700;color:#4b5563">체크인 → 체크아웃</label>
 <div style="display:flex;gap:6px;margin-top:5px">
 <input id="h-in" type="date" style="flex:1;min-width:0;padding:9px;border:1px solid #d1d5db;border-radius:8px;font-size:13px">
@@ -224,7 +226,8 @@ let _hotelCtx=null;
 function gHotels(){
   const city=document.getElementById('h-city').value.trim();
   if(!city){document.getElementById('h-status').textContent='도시를 입력하세요.';return;}
-  const p=new URLSearchParams({place:city,checkin:document.getElementById('h-in').value,checkout:document.getElementById('h-out').value,adults:document.getElementById('h-adults').value,rooms:document.getElementById('h-rooms').value});
+  const hname=document.getElementById('h-hotel').value.trim();
+  const p=new URLSearchParams({place:city,q:hname,checkin:document.getElementById('h-in').value,checkout:document.getElementById('h-out').value,adults:document.getElementById('h-adults').value,rooms:document.getElementById('h-rooms').value});
   document.getElementById('h-status').textContent='실시간 호텔 요금을 조회하는 중… (최대 30초)';
   document.getElementById('h-result').innerHTML='';
   document.getElementById('h-alert-box').style.display='none';
@@ -235,6 +238,19 @@ function gHotels(){
     st.textContent='';
     const hs=d.hotels||[];
     let html='<div style="font-size:13px;color:#6b7280;margin-bottom:8px">🏨 '+esc(d.city.name||city)+' · '+esc(d.checkin)+' ~ '+esc(d.checkout)+' · 성인 '+d.adults+'명'+(d.rooms>1?' · 객실 '+d.rooms+'개':'')+' · 환율 €1≈₩'+(d.fx?d.fx.eurKrw:'')+'</div>';
+    if(d.query){
+      const cand=hs.filter(h=>h.match);
+      if(cand.length){
+        html+='<div style="border:1.5px solid #0f766e;background:#f0fdfa;border-radius:12px;padding:14px;margin-bottom:14px">'+
+          '<div style="font-size:13px;font-weight:800;color:#0f766e;margin-bottom:8px">🔍 “'+esc(d.query)+'” — 이름이 일치하는 호텔 후보 ('+cand.length+'곳). 원하시는 호텔을 선택하세요:</div>'+
+          cand.map(h=>'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-top:1px solid #d1fae5;font-size:13px">'+
+            '<span>'+(h.photo?'<img src="'+esc(h.photo)+'" loading="lazy" style="width:40px;height:28px;object-fit:cover;border-radius:5px;vertical-align:middle;margin-right:6px" onerror="this.remove()">':'')+esc(h.name)+' <span style="color:#9ca3af;font-size:11px">'+esc(h.stars||'')+'</span></span>'+
+            '<b style="color:#0f766e;white-space:nowrap">'+won(h.price)+'</b></div>').join('')+
+          '<div style="font-size:11px;color:#6b7280;margin-top:8px">이 호텔이 아니면 아래 전체 목록에서 선택하세요.</div></div>';
+      }else{
+        html+='<div style="font-size:13px;color:#92400e;background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:12px;margin-bottom:14px">“'+esc(d.query)+'”와 이름이 일치하는 호텔이 없습니다. 아래는 '+esc(d.city.name||city)+' 전체 최저가 목록입니다 — 원하시는 호텔을 목록에서 선택하세요.</div>';
+      }
+    }
     if(hs.length){
       const low=hs[0];
       html+='<div style="background:#f0fdfa;border:1.5px solid #0f766e;border-radius:12px;padding:16px;margin-bottom:14px">'+
@@ -275,6 +291,7 @@ document.getElementById('ha-go').onclick=()=>{
 };
 document.getElementById('f-dest').addEventListener('keydown',e=>{if(e.key==='Enter')gFlights();});
 document.getElementById('h-city').addEventListener('keydown',e=>{if(e.key==='Enter')gHotels();});
+document.getElementById('h-hotel').addEventListener('keydown',e=>{if(e.key==='Enter')gHotels();});
 </script>
 <div class="page-foot" style="margin-top:40px;padding-top:16px;border-top:1px solid #eee;font-size:12.5px;color:#767676">최종 업데이트: 2026-11-29 · 정보 출처: 각 페이지에 명시된 공식 채널·공공기관·관광공사 공개 자료</div><div class="rel-box" style="margin-top:36px;padding-top:16px;border-top:1px solid #eee"><h2 style="font-size:17px">관련 콘텐츠</h2><ul><li style="margin:4px 0"><a href="/familytrip/tripfinder/europe-family-guide.html">유럽 가족여행 완벽 가이드 — 도시 선택, 경비, 아이 동반 팁</a></li><li style="margin:4px 0"><a href="/familytrip/tripfinder/find-my-trip.html">내 여행 찾아줌 — MBTI와 조건으로 여행지 3안 추천</a></li><li style="margin:4px 0"><a href="/familytrip/tripfinder/first-japan-family-guide.html">처음 가는 일본 가족여행 완벽 가이드 — 도시 선택부터 짐싸기까지</a></li></ul></div></main>
 <footer>
