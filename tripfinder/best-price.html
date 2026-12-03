@@ -83,7 +83,11 @@
 <input id="f-ret" type="date" style="flex:1;min-width:0;padding:9px;border:1px solid #d1d5db;border-radius:8px;font-size:13px">
 </div></div>
 <div id="f-month-wrap" style="display:none"><label style="font-size:12px;font-weight:700;color:#4b5563">조회 월</label>
-<input id="f-month" type="month" style="width:100%;margin-top:5px;padding:10px;border:1px solid #d1d5db;border-radius:8px;font-size:14px"></div>
+<div style="display:flex;gap:6px;margin-top:5px;align-items:center">
+<button type="button" id="f-mprev" style="border:1px solid #d1d5db;background:#f9fafb;border-radius:8px;padding:9px 12px;font-size:15px;cursor:pointer">◀</button>
+<input id="f-month" type="month" style="flex:1;min-width:0;padding:10px;border:1px solid #d1d5db;border-radius:8px;font-size:14px">
+<button type="button" id="f-mnext" style="border:1px solid #d1d5db;background:#f9fafb;border-radius:8px;padding:9px 12px;font-size:15px;cursor:pointer">▶</button>
+</div></div>
 </div>
 <label style="font-size:13px;color:#374151;display:flex;align-items:center;gap:8px;margin-bottom:12px;cursor:pointer">
 <input type="checkbox" id="f-direct" style="width:16px;height:16px"> 직항만 보기
@@ -160,6 +164,17 @@ const iso=d=>d.toISOString().slice(0,10);
 const d30=new Date(Date.now()+30*864e5),d33=new Date(Date.now()+33*864e5);
 document.getElementById('f-dep').value=iso(d30);document.getElementById('f-ret').value=iso(d33);
 document.getElementById('h-in').value=iso(d30);document.getElementById('h-out').value=iso(d33);
+// 월 이동 버튼 — type=month 입력은 연도 이동이 어려워 ±1개월 버튼 제공
+document.getElementById('f-mprev').onclick=()=>shiftMonth(-1);
+document.getElementById('f-mnext').onclick=()=>shiftMonth(1);
+function shiftMonth(delta){
+  const el=document.getElementById('f-month');
+  const base=el.value||iso(new Date()).slice(0,7);
+  const[y,m]=base.split('-').map(Number);
+  const d=new Date(y,m-1+delta,1);
+  el.value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+}
+document.getElementById('f-month').value=iso(d30).slice(0,7);
 // 과거 날짜 선택 방지 — min을 오늘로 설정
 const todayIso=iso(new Date());
 ['f-dep','f-ret','h-in','h-out'].forEach(id=>{const el=document.getElementById(id);if(el)el.min=todayIso;});
@@ -181,6 +196,7 @@ function gFlights(){
     st.textContent='';
     const pl=(d.place&&d.place.name)||dest;
     let html='<div style="font-size:13px;color:#6b7280;margin-bottom:8px">'+esc(pl)+' ('+(d.place&&d.place.code||'')+') · '+esc(d.note||'최근 실제 검색 운임 기준')+'</div>';
+    if(d.dateShift)html+='<div style="font-size:12.5px;color:#92400e;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:10px;margin-bottom:10px">⚠️ '+esc(d.dateShift)+'</div>';
     const directOnly=document.getElementById('f-direct').checked;
     const prices=(d.prices||[]).filter(x=>!directOnly||x.changes===0);
     if(prices.length){
@@ -189,7 +205,7 @@ function gFlights(){
         '<div style="font-size:12px;font-weight:800;color:#0f766e">💰 이 조건 가격 범위</div>'+
         '<div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:6px">'+
         '<span style="font-size:26px;font-weight:900;color:#0f766e">'+won(low.price)+' ~ '+won(high.price)+'</span>'+
-        '<span style="font-size:13px;color:#6b7280">최저 ~ 최고 · '+prices.length+'개 운임 · '+esc(low.depart||'')+(one?' · 편도':(low.ret?' → '+esc(low.ret):' · 편도/미정'))+'</span></div>'+
+        '<span style="font-size:13px;color:#6b7280">최저 ~ 최고 · '+prices.length+'개 운임 · 🛫 '+esc(low.depart||'날짜없음')+(one?' · 편도':(low.ret?' → 🛬 '+esc(low.ret):' · 귀국일 미확인'))+'</span></div>'+
         '<div style="font-size:12px;color:#6b7280;margin-top:6px">'+
         (low.changes===0?'직항':low.changes+'회 경유')+' · 비행 '+low.hours+'시간'+(low.agency?' · '+esc(low.agency):'')+'</div></div>';
     }else{
@@ -250,17 +266,18 @@ function gHotels(){
     }
     if(hs.length){
       const low=hs[0];
+      const nNites=Math.max(1,Math.round((new Date(_hotelCtx.checkout)-new Date(_hotelCtx.checkin))/864e5));
       html+='<div style="background:#f0fdfa;border:1.5px solid #0f766e;border-radius:12px;padding:16px;margin-bottom:14px">'+
         '<div style="font-size:12px;font-weight:800;color:#0f766e">🏆 이 조건 최저가</div>'+
         '<div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:6px">'+
         '<span style="font-size:26px;font-weight:900;color:#0f766e">'+won(low.price)+'</span>'+
-        '<span style="font-size:13px;color:#6b7280">총 숙박비 · '+esc(low.name)+'</span></div>'+
+        '<span style="font-size:13px;color:#6b7280">총 숙박비('+nNites+'박) · 1박 평균 '+won(Math.round(low.price/nNites))+' · '+esc(low.name)+'</span></div>'+
         '<div style="font-size:12px;color:#6b7280;margin-top:6px">'+esc(low.stars||'')+(low.zone?' · '+esc(low.zone):'')+(low.board?' · '+esc(low.board):'')+'</div></div>';
         '<div style="font-size:12px;color:#6b7280;margin-top:6px">👇 표의 호텔 행을 클릭하면 선택됩니다 — 선택한 호텔만 알림으로 추적할 수 있습니다.</div></div>';
       html+='<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13px">'+
         '<tr style="background:#f9fafb"><th style="text-align:left;padding:8px">가격</th><th style="text-align:left;padding:8px">호텔</th><th style="text-align:left;padding:8px">등급</th><th style="text-align:left;padding:8px">구역</th><th style="text-align:left;padding:8px">요금제</th></tr>';
       hs.forEach((h,i)=>{
-        html+='<tr class="hpick" data-i="'+i+'" style="border-top:1px solid #f3f4f6;cursor:pointer'+(i===0?';background:#f0fdfa':'')+'"><td style="padding:8px;font-weight:800;color:'+(i===0?'#0f766e':'#111')+'">'+won(h.price)+(i===0?' 🏆':'')+'</td>'+
+        html+='<tr class="hpick" data-i="'+i+'" style="border-top:1px solid #f3f4f6;cursor:pointer'+(i===0?';background:#f0fdfa':'')+'"><td style="padding:8px;font-weight:800;color:'+(i===0?'#0f766e':'#111')+'">'+won(h.price)+(i===0?' 🏆':'')+'<div style="font-size:11px;color:#6b7280;font-weight:400">1박평균 '+won(Math.round(h.price/nNites))+'</div></td>'+
         '<td style="padding:8px">'+(h.photo?'<img src="'+esc(h.photo)+'" loading="lazy" style="width:44px;height:32px;object-fit:cover;border-radius:6px;vertical-align:middle;margin-right:6px" onerror="this.remove()">':'')+esc(h.name)+(h.room?' <span style="color:#9ca3af;font-size:11px">'+esc(h.room.slice(0,30))+'</span>':'')+'</td>'+
         '<td style="padding:8px;font-size:12px">'+esc(h.stars||'-')+'</td><td style="padding:8px;font-size:12px">'+esc(h.zone||'-')+'</td>'+
         '<td style="padding:8px;font-size:12px">'+esc(h.board||'-')+'</td></tr>';
