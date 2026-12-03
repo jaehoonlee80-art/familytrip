@@ -54,7 +54,7 @@
 <select id="f-org" style="width:100%;margin-top:5px;padding:10px;border:1px solid #d1d5db;border-radius:8px;font-size:14px">
 <option value="ICN" selected>인천 (ICN)</option><option value="GMP">김포 (GMP)</option>
 <option value="PUS">부산 (PUS)</option><option value="CJJ">청주 (CJJ)</option>
-<option value="MWU">무안 (MWU)</option><option value="TAO">대구 (TAO)</option>
+<option value="MWU">무안 (MWU)</option><option value="TAE">대구 (TAE)</option>
 <option value="RSU">여수 (RSU)</option><option value="CJU">제주 (CJU)</option>
 </select></div>
 <div><label style="font-size:12px;font-weight:700;color:#4b5563">목적지</label>
@@ -137,6 +137,20 @@
 const WP='https://jeju-cctv-proxy.jaehoonlee80.workers.dev';
 const won=n=>'₩'+Number(n).toLocaleString('ko-KR');
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// Aviasales 실시간 예약 링크 — /search/<ORIGIN><depYYMMDD><DEST><retYYMMDD>
+const AVIA='https://www.aviasales.com/search/';
+function aviaUrl(org,code,dep,ret,one){
+ if(!code||String(code).length!==3)return'';
+ const f=s=>{s=String(s||'').replace(/\D/g,'');return s.length>=8?s.slice(-6):(s.length===6?s:'')};
+ const dd=f(dep);if(dd.length!==6)return'';
+ let u=AVIA+String(org).toUpperCase()+dd+String(code).toUpperCase();
+ if(!one){const rr=f(ret);if(rr.length!==6)return'';u+=rr;}
+ return u;
+}
+function aviaBtn(url,label,small){
+ if(!url)return'';
+ return '<a href="'+url+'" target="_blank" rel="noopener" style="display:inline-block;background:#0f766e;color:#fff;padding:'+(small?'6px 12px':'9px 18px')+';border-radius:9px;font-size:'+(small?'11px':'13px')+';font-weight:800;text-decoration:none;white-space:nowrap">'+(label||'예약·실시간 가격 확인')+' →</a>';
+}
 
 // 탭 전환
 document.querySelectorAll('.bp-tab').forEach(b=>b.onclick=()=>{
@@ -195,7 +209,10 @@ function gFlights(){
     if(d.error){st.textContent='❌ '+d.error;return;}
     st.textContent='';
     const pl=(d.place&&d.place.name)||dest;
-    let html='<div style="font-size:13px;color:#6b7280;margin-bottom:8px">'+esc(pl)+' ('+(d.place&&d.place.code||'')+') · '+esc(d.note||'최근 실제 검색 운임 기준')+'</div>';
+    const pcode=(d.place&&d.place.code)||'';
+    const depIn=document.getElementById('f-dep').value,retIn=document.getElementById('f-ret').value;
+    const aviaFor=(dep,ret)=>aviaUrl(org,pcode,dep||depIn,ret||retIn,one);
+    let html='<div style="font-size:13px;color:#6b7280;margin-bottom:8px">'+esc(pl)+' ('+esc(pcode)+') · '+esc(d.note||'최근 실제 검색 운임 기준')+'</div>';
     if(d.dateShift)html+='<div style="font-size:12.5px;color:#92400e;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:10px;margin-bottom:10px">⚠️ '+esc(d.dateShift)+'</div>';
     const directOnly=document.getElementById('f-direct').checked;
     const prices=(d.prices||[]).filter(x=>!directOnly||x.changes===0);
@@ -207,7 +224,11 @@ function gFlights(){
         '<span style="font-size:26px;font-weight:900;color:#0f766e">'+won(low.price)+' ~ '+won(high.price)+'</span>'+
         '<span style="font-size:13px;color:#6b7280">최저 ~ 최고 · '+prices.length+'개 운임 · 🛫 '+esc(low.depart||'날짜없음')+(one?' · 편도':(low.ret?' → 🛬 '+esc(low.ret):' · 귀국일 미확인'))+'</span></div>'+
         '<div style="font-size:12px;color:#6b7280;margin-top:6px">'+
-        (low.changes===0?'직항':low.changes+'회 경유')+' · 비행 '+low.hours+'시간'+(low.agency?' · '+esc(low.agency):'')+'</div></div>';
+        (low.changes===0?'직항':low.changes+'회 경유')+' · 비행 '+low.hours+'시간'+(low.agency?' · '+esc(low.agency):'')+'</div>'+
+        '<div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">'+
+        aviaBtn(aviaFor(low.depart,low.ret),'예약·실시간 가격 확인')+
+        (d.dateShift?'<span style="font-size:11.5px;color:#92400e">위 날짜는 요청일이 아닌 가장 가까운 운임 날짜입니다</span>':'')+
+        '</div></div>';
     }else{
       html+='<div style="font-size:13px;color:#92400e;background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:12px;margin-bottom:14px">지정 조건의 운임 데이터가 없습니다. 월별 모드로 조회하거나 날짜를 바꿔보세요.</div>';
     }
@@ -220,7 +241,7 @@ function gFlights(){
       '<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:12px">'+
       '<tr style="background:#f9fafb"><th style="padding:7px;text-align:left">날짜</th><th style="padding:7px;text-align:left">최저가</th><th style="padding:7px;text-align:left">항공사</th>'+(one?'':'<th style="padding:7px;text-align:left">귀국</th>')+'<th style="padding:7px;text-align:left">경유</th></tr>';
       cal.slice(0,15).forEach(c=>{
-        html+='<tr style="border-top:1px solid #f3f4f6'+(c===best?';background:#f0fdfa':'')+'"><td style="padding:7px">'+esc(c.date||'')+'</td><td style="padding:7px;font-weight:800;color:'+(c===best?'#0f766e':'#111')+'">'+won(c.price)+'</td><td style="padding:7px">'+esc(c.airline||'')+'</td>'+(one?'':'<td style="padding:7px">'+esc((c.ret||'').slice(0,10))+'</td>')+'<td style="padding:7px">'+(c.transfers===0?'직항':(c.transfers||0)+'회 경유')+'</td></tr>';
+        html+='<tr style="border-top:1px solid #f3f4f6'+(c===best?';background:#f0fdfa':'')+'"><td style="padding:7px;white-space:nowrap">'+esc(c.date||'')+(aviaUrl(org,pcode,c.date,c.ret,one)?'<br>'+aviaBtn(aviaUrl(org,pcode,c.date,c.ret,one),'예약',true):'')+'</td><td style="padding:7px;font-weight:800;color:'+(c===best?'#0f766e':'#111')+'">'+won(c.price)+'</td><td style="padding:7px">'+esc(c.airline||'')+'</td>'+(one?'':'<td style="padding:7px">'+esc((c.ret||'').slice(0,10))+'</td>')+'<td style="padding:7px">'+(c.transfers===0?'직항':(c.transfers||0)+'회 경유')+'</td></tr>';
       });
       html+='</table></div>';
       html+='<div style="font-size:12px;color:#6b7280;margin-top:6px">💰 월별 최저: '+esc(best.date||'')+' · '+won(best.price)+' — 이 날짜로 "날짜 지정 검색"을 하면 해당 구간 실제 가격을 확인할 수 있습니다.</div></div>';

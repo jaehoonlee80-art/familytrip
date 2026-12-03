@@ -116,8 +116,8 @@ async function startCard(card){
   if(cam.url)url=cam.url;
   else{const r=await fetch(PROXY+'/gits?hls='+cam.gits);const j=await r.json();if(!j.url)throw 0;url=j.url;}
   card._url=url;
-  if(v.canPlayType('application/vnd.apple.mpegurl'))v.src=url;
-  else if(window.Hls&&Hls.isSupported()){const h=new Hls({maxBufferLength:6});h.loadSource(url);h.attachMedia(v);h.on(Hls.Events.ERROR,(e,dd)=>{if(dd.fatal)card.querySelector('.ts-off').style.display='flex';});}
+  if(window.Hls&&Hls.isSupported()){const h=new Hls({maxBufferLength:6});h.loadSource(url);h.attachMedia(v);h.on(Hls.Events.ERROR,(e,dd)=>{if(dd.fatal)card.querySelector('.ts-off').style.display='flex';});}
+  else if(v.canPlayType('application/vnd.apple.mpegurl'))v.src=url;
  }catch(e){const o=card.querySelector('.ts-off');if(o)o.style.display='flex';}
 }
 function bind(){
@@ -149,8 +149,8 @@ async function openLB(card){
   try{
    let url=card._url;
    if(!url){if(cam.url)url=cam.url;else{const r=await fetch(PROXY+'/gits?hls='+cam.gits);const j=await r.json();if(!j.url)throw 0;url=j.url;}}
-   if(v.canPlayType('application/vnd.apple.mpegurl'))v.src=url;
-   else if(window.Hls&&Hls.isSupported()){const h=new Hls({maxBufferLength:10});h.loadSource(url);h.attachMedia(v);h.on(Hls.Events.ERROR,(e,dd)=>{if(dd.fatal)document.getElementById('lboff').style.display='flex';});}
+   if(window.Hls&&Hls.isSupported()){const h=new Hls({maxBufferLength:10});h.loadSource(url);h.attachMedia(v);h.on(Hls.Events.ERROR,(e,dd)=>{if(dd.fatal)document.getElementById('lboff').style.display='flex';});}
+   else if(v.canPlayType('application/vnd.apple.mpegurl'))v.src=url;
   }catch(e){document.getElementById('lboff').style.display='flex';}
  }else{
   body.innerHTML='<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#9ca3af;font-size:14px">이 명소의 실시간 카메라를 찾지 못했습니다</div>';

@@ -109,12 +109,13 @@ okinawa:'https://jaehoonlee80-art.github.io/familytrip/live/okinawa-live.html',
 fukuoka:'/familytrip/cities/fukuoka.html',tokyo:'/familytrip/cities/tokyo.html',
 osaka:'/familytrip/cities/osaka.html',sapporo:'/familytrip/cities/sapporo.html',
 others:'https://jaehoonlee80-art.github.io/familytrip/tools.html'};
+function jget(u,ms){const sig=(window.AbortSignal&&AbortSignal.timeout)?AbortSignal.timeout(ms||10000):undefined;return fetch(u,sig?{signal:sig}:{}).then(r=>r.json());}
 function icon(code){return code>=95?'⛈️':code>=80?'🌧️':code>=71?'🌨️':code>=61?'🌧️':code>=51?'🌦️':code<=1?'☀️':'⛅';}
 document.getElementById('wxGrid').innerHTML=CITIES.map(c=>
  '<div class="wx-card" data-lat="'+c.lat+'" data-lon="'+c.lon+'" style="background:#fff;border:1px solid #eee;border-radius:12px;padding:16px"><b>'+c.name+'</b><div style="font-size:13px;color:#999">불러오는 중…</div></div>').join('');
 CITIES.forEach(c=>{
- fetch('https://api.open-meteo.com/v1/forecast?latitude='+c.lat+'&longitude='+c.lon+'&current=temperature_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m&timezone=auto')
- .then(r=>r.json()).then(d=>{
+ jget('https://api.open-meteo.com/v1/forecast?latitude='+c.lat+'&longitude='+c.lon+'&current=temperature_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m&timezone=auto')
+ .then(d=>{
   const w=d.current;
   const card=document.querySelector('.wx-card[data-lat="'+c.lat+'"]');
   card.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center"><b>'+c.name+'</b><span style="font-size:26px">'+icon(w.weather_code)+'</span></div>'+
@@ -141,8 +142,8 @@ async function searchWx(){
  const q=$('wx-q').value.trim();if(!q)return;
  $('wx-cands').innerHTML=dim('검색 중…');$('wx-detail').innerHTML='';
  try{
-  const r=await fetch('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(q)+'&count=6&language=ko&format=json');
-  const j=await r.json(),rs=j.results||[];
+  const j=await jget('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(q)+'&count=6&language=ko&format=json');
+  const rs=j.results||[];
   if(!rs.length){$('wx-cands').innerHTML=dim('검색 결과가 없습니다 — 도시명을 다시 입력해보세요.');return;}
   window._wxRs=rs;
   $('wx-cands').innerHTML=rs.map((p,i)=>'<button class="wx-cand" data-i="'+i+'" style="margin:0 6px 6px 0;padding:8px 14px;border:1px solid #d1d5db;background:#fff;border-radius:18px;font-size:13px;cursor:pointer">'+p.name+(p.admin1?', '+p.admin1:'')+(p.country?', '+p.country:'')+'</button>').join('');
@@ -157,8 +158,8 @@ async function loadWx(p){
  $('wx-detail').innerHTML='<div style="background:#fff;border:1px solid #eee;border-radius:14px;padding:20px;margin-top:12px"><b>'+p.name+'</b> <span style="color:#999;font-size:13px">'+(p.country||'')+'</span><div style="font-size:13px;color:#999;margin-top:6px">날씨 불러오는 중…</div></div>';
  try{
   const [f,c]=await Promise.all([
-   fetch(geoBase+'forecast?latitude='+p.latitude+'&longitude='+p.longitude+'&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum&timezone=auto&forecast_days=7').then(r=>r.json()),
-   fetch(geoBase+'forecast?latitude='+p.latitude+'&longitude='+p.longitude+'&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m&timezone=auto').then(r=>r.json())
+   jget(geoBase+'forecast?latitude='+p.latitude+'&longitude='+p.longitude+'&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum&timezone=auto&forecast_days=7'),
+   jget(geoBase+'forecast?latitude='+p.latitude+'&longitude='+p.longitude+'&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m&timezone=auto')
   ]);
   renderWx(p,f,c&&c.current);
  }catch(e){
@@ -214,7 +215,7 @@ async function loadMonth(p,m){
    const y=(m<cm)?cy:cy-1;
    const last=new Date(y,m,0).getDate();
    const s=y+'-'+String(m).padStart(2,'0')+'-01',e=y+'-'+String(m).padStart(2,'0')+'-'+String(last).padStart(2,'0');
-   j=await fetch(arcBase+'?latitude='+p.latitude+'&longitude='+p.longitude+'&start_date='+s+'&end_date='+e+'&daily=temperature_2m_max,temperature_2m_min,precipitation_sum&timezone=auto').then(r=>r.json());
+   j=await jget(arcBase+'?latitude='+p.latitude+'&longitude='+p.longitude+'&start_date='+s+'&end_date='+e+'&daily=temperature_2m_max,temperature_2m_min,precipitation_sum&timezone=auto',20000);
    _monthCache[key]=j;
   }
   const dd=j.daily;if(!dd||!dd.time){if(box)box.innerHTML=dim('데이터 없음');return;}

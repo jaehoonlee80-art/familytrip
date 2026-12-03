@@ -82,7 +82,8 @@ function init(){
 }
 async function load(){
  try{
-  const r=await fetch('https://open.er-api.com/v6/latest/KRW');
+  const sig=(window.AbortSignal&&AbortSignal.timeout)?AbortSignal.timeout(8000):undefined;
+  const r=await fetch('https://open.er-api.com/v6/latest/KRW',sig?{signal:sig}:{});
   const j=await r.json();
   if(j&&j.rates){rates=j.rates;calc()}
  }catch(e){document.getElementById('fx-rate').innerHTML='<span class="fx-err">환율 로딩 실패 — 네트워크 확인 후 새로고침</span>'}

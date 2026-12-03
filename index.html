@@ -104,8 +104,10 @@ q.addEventListener('input',function(){{var t=q.value.trim().toLowerCase();
   s.onload=cb;s.onerror=()=>{btn&&(btn.style.display='none')};
   document.head.appendChild(s);}
  function attach(v,url){
-  if(v.canPlayType('application/vnd.apple.mpegurl')){v.src=url;return;}
-  if(window.Hls&&Hls.isSupported()){const h=new Hls({maxBufferLength:6});h.loadSource(url);h.attachMedia(v);v._hls=h;hlsInst.push(h);}
+  // MSE(hls.js) 우선 — canPlayType('maybe')만 반환하고 실제 재생은 안 되는
+  // 브라우저에서 네이티브 HLS가 실패하는 문제 방지 (Safari만 네이티브 사용)
+  if(window.Hls&&Hls.isSupported()){const h=new Hls({maxBufferLength:6});h.loadSource(url);h.attachMedia(v);v._hls=h;return;}
+  if(v.canPlayType('application/vnd.apple.mpegurl')){v.src=url;}
  }
  function show(i){
   vids.forEach((v,j)=>{v.style.opacity=(j===i)?'1':'0';

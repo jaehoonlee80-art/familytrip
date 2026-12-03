@@ -266,8 +266,8 @@ fetch('kbs-cams.json').then(r=>r.json()).then(cams=>{
    const url=(pl||'').trim();
    if(!url||!url.includes('.m3u8')){off.style.display='flex';off.textContent='일시 송출 중단';return;}
    const src=PROXY+encodeURIComponent(url);
-   if(v.canPlayType('application/vnd.apple.mpegurl')){v.src=src;}
-   else if(window.Hls&&Hls.isSupported()){const h=new Hls({maxBufferLength:8});h.loadSource(src);h.attachMedia(v);h.on(Hls.Events.ERROR,(e,d)=>{if(d.fatal)off.style.display='flex';});}
+   if(window.Hls&&Hls.isSupported()){const h=new Hls({maxBufferLength:8});h.loadSource(src);h.attachMedia(v);h.on(Hls.Events.ERROR,(e,d)=>{if(d.fatal)off.style.display='flex';});}
+   else if(v.canPlayType('application/vnd.apple.mpegurl')){v.src=src;}
    else{off.style.display='flex';off.textContent='미지원 브라우저';}
   }).catch(()=>{off.style.display='flex';off.textContent='로드 실패';});
  }

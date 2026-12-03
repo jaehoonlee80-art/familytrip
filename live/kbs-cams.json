@@ -170,7 +170,7 @@
  {
   "id": "9978",
   "name": "나주 나주대교(영산강)",
-  "region": "전남광주 나주 나주대교(영산강)",
+  "region": "전라남도 나주 나주대교(영산강)",
   "img": "https://kbsapi.loomex.net/v1/api/cctvImg/9978/jBPKl2jUqNMCDW4tD9PJ9c7jZCBt03iDvK5xSz49l3zfUc9cnBuEbxte21GQlEs8",
   "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9978/jBPKl2jUqNMCDW4tD9PJ9c7jZCBt03iDvK5xSz49l3zfUc9cnBuEbxte21GQlEs8!hls"
  },
@@ -205,14 +205,14 @@
  {
   "id": "9983",
   "name": "가거도",
-  "region": "전남광주 신안 가거도",
+  "region": "전라남도 신안 가거도",
   "img": "https://kbsapi.loomex.net/v1/api/cctvImg/9983/xoFY03KKLNegesV7un80oCEskeqUmSVv4R9Su/fBNw4GLSm16pLcPMahlnaWXHEJ",
   "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9983/xoFY03KKLNegesV7un80oCEskeqUmSVv4R9Su/fBNw4GLSm16pLcPMahlnaWXHEJ!hls"
  },
  {
   "id": "9984",
   "name": "완도 완도항",
-  "region": "전남광주 완도 완도항",
+  "region": "전라남도 완도 완도항",
   "img": "https://kbsapi.loomex.net/v1/api/cctvImg/9984/p9L7Vhs8cf5d9Q8r9WrjzrwOyzWCd8Gv5R5YiRJ6o3+GG1DnfjrZVyzoopYBEZGs",
   "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9984/p9L7Vhs8cf5d9Q8r9WrjzrwOyzWCd8Gv5R5YiRJ6o3+GG1DnfjrZVyzoopYBEZGs!hls"
  },
@@ -268,21 +268,21 @@
  {
   "id": "9992",
   "name": "목포 북항",
-  "region": "전남광주 목포 죽교동 북항",
+  "region": "전라남도 목포 죽교동 북항",
   "img": "https://kbsapi.loomex.net/v1/api/cctvImg/9992/VyvFsUMGQEQ0ivD18P3vmUmcn9sknYc18KOl12QJchC07ITz0EMwh92KT+rs7dLf",
   "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9992/VyvFsUMGQEQ0ivD18P3vmUmcn9sknYc18KOl12QJchC07ITz0EMwh92KT+rs7dLf!hls"
  },
  {
   "id": "9993",
   "name": "여수 거문도",
-  "region": "전남광주 여수 거문도",
+  "region": "전라남도 여수 거문도",
   "img": "https://kbsapi.loomex.net/v1/api/cctvImg/9993/ol4GRernNNknsM8NyDAl0N4SKy63F9q/3zzRLV0xWST0p3CSay1G1vlpSREr/Wmo",
   "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9993/ol4GRernNNknsM8NyDAl0N4SKy63F9q/3zzRLV0xWST0p3CSay1G1vlpSREr/Wmo!hls"
  },
  {
   "id": "9994",
   "name": "여수 오동도",
-  "region": "전남광주 여수 오동도 앞",
+  "region": "전라남도 여수 오동도 앞",
   "img": "https://kbsapi.loomex.net/v1/api/cctvImg/9994/Zr31Kn0KYxoqaiRZQEHXWfvEtADGDCRo4L2unzDSrdSH7U7BVU3qpK5ltAHgLRGj",
   "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9994/Zr31Kn0KYxoqaiRZQEHXWfvEtADGDCRo4L2unzDSrdSH7U7BVU3qpK5ltAHgLRGj!hls"
  },

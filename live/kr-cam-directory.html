@@ -141,12 +141,13 @@ function tabsHTML(){
 function inTab(c,tid){return TABS.find(t=>t.id===tid).test(c);}
 function render(tid){
  const list=CAMS.filter(c=>inTab(c,tid));
- document.getElementById('mapcount').textContent='표시 중 '+list.length+'개';
+ const tname=TABS.find(t=>t.id===tid);
+ document.getElementById('mapcount').textContent=(tname?tname.label:'')+' '+list.length+'개';
  Object.values(MARKERS).forEach(m=>MAP.removeLayer(m));MARKERS={};
  list.forEach(c=>{
   const m=L.circleMarker([c.lat,c.lon],{radius:8,color:'#fff',weight:1.5,fillColor:camColor(c),fillOpacity:.92}).addTo(MAP);
-  m.bindPopup('<div style="min-width:150px"><b>'+esc(c.short)+'</b><br><span style="color:#666;font-size:11px">'+esc(c.region)+(c.approx?' · 위치 추정':'')+'</span><br><a href="javascript:void(0)" onclick="showCam(\''+c.id+'\');return false;" style="color:#0284c7;font-weight:700">▶ 실시간 보기</a></div>',{closeButton:false});
-  m.on('click',()=>showCam(c.id));
+  const liveish=['hls','hlsnap','hlsraw','proxy','webrtc','kbs'].includes(c.embed);
+  m.bindPopup('<div style="min-width:150px"><b>'+esc(c.short)+'</b><br><span style="color:#666;font-size:11px">'+esc(c.region)+(c.approx?' · 위치 추정':'')+'</span><br><a href="javascript:void(0)" onclick="showCam(\''+c.id+'\');return false;" style="color:#0284c7;font-weight:700">'+(liveish?'▶ 실시간 보기':'🖼️ 최신 화면')+'</a></div>',{closeButton:false});
   MARKERS[c.id]=m;
  });
  if(list.length&&tid!=='all'){const g=L.latLngBounds(list.map(c=>[c.lat,c.lon]));MAP.fitBounds(g.pad(0.15));}
@@ -196,7 +197,7 @@ function mount(card){
    break;
   case 'proxy': bd.innerHTML='<video muted playsinline autoplay></video><div class="ph" style="position:absolute;inset:0;display:none">연결 중…</div>'; startProxy(c,bd.querySelector('video')); break;
   case 'webrtc': startWebrtc(c,bd); break;
-  case 'snap': bd.innerHTML='<img loading="lazy" src="'+KF_IMG(c.code)+'" alt="'+esc(c.short)+'">'; snapRefresh(bd.querySelector('img'),()=>KF_IMG(c.code),6000); break;
+  case 'snap': bd.innerHTML='<img loading="lazy" src="'+KF_IMG(c.code)+'" alt="'+esc(c.short)+'">'+pageLinkHTML(c); snapRefresh(bd.querySelector('img'),()=>KF_IMG(c.code),6000); break;
   case 'kbs': bd.innerHTML='<div class="ph">불러오는 중…</div>'; startKbs(c,bd); break;
   case 'hlsraw':
    if(window.LOCAL_PROXY){
@@ -226,8 +227,17 @@ function mount(card){
   default: bd.innerHTML='<div class="ph"><span style="font-size:12px;color:#666">공식 페이지에서 실시간 화면 보기 ('+(c.official||'').replace(/^https?:\/\//,'')+')</span></div>';
  }
 }
+// 연안포털(coast-mof) 카메라는 대응하는 내부 해변 상세 페이지가 있음
+function internalPage(c){
+ if(c.src==='coast-mof'&&c.code!=null)return '/familytrip/korea/cam-'+c.code+'-'+(c.code===62?1:0)+'.html';
+ return '';
+}
+function pageLinkHTML(c){
+ const p=internalPage(c);
+ return p?'<a href="'+p+'" style="position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.65);color:#fff;font-size:11px;padding:4px 9px;border-radius:8px;text-decoration:none;z-index:2">해변 상세 · 저장 →</a>':'';
+}
 function snapjobHTML(c){
- return '<img loading="lazy" src="'+SNAP+c.snap+'" alt="'+esc(c.short)+'"><div class="lm-snap">스냅샷</div>';
+ return '<img loading="lazy" src="'+SNAP+c.snap+'" alt="'+esc(c.short)+'"><div class="lm-snap">스냅샷</div>'+(internalPage(c)?'<div style="position:absolute;left:10px;bottom:10px"><a href="'+internalPage(c)+'" style="background:rgba(0,0,0,.65);color:#fff;font-size:11px;padding:4px 9px;border-radius:8px;text-decoration:none">해변 상세 →</a></div>':'');
 }
 function snapRefresh(img,urlFn,ms){
  if(!img)return;
@@ -235,8 +245,10 @@ function snapRefresh(img,urlFn,ms){
  setInterval(()=>{if(!img.isConnected)return;const u=urlFn();const t=new Image();t.onload=()=>{if(img.isConnected)img.src=u;};t.src=u;},ms);
 }
 function playHls(video,url){
- if(video.canPlayType('application/vnd.apple.mpegurl')){video.src=url;return;}
+ // MSE(hls.js) 우선 — canPlayType('maybe')만 반환하고 실제 HLS 재생이 안 되는
+ // 브라우저에서 네이티브 재생이 실패하는 문제 방지 (Safari만 네이티브 사용)
  if(window.Hls&&Hls.isSupported()){const h=new Hls({maxBufferLength:8});h.loadSource(url);h.attachMedia(video);video._hls=h;return;}
+ if(video.canPlayType('application/vnd.apple.mpegurl')){video.src=url;return;}
  video.parentElement.insertAdjacentHTML('beforeend','<div class="ph">이 브라우저는 HLS를 지원하지 않습니다</div>');
 }
 async function startProxy(c,video){

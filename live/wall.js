@@ -16,12 +16,15 @@ async function resolveStream(card){
  return j.url;
 }
 function playHls(video,url){
- if(video.canPlayType('application/vnd.apple.mpegurl')){video.src=url;return null;}
+ // MSE(hls.js) 우선 — canPlayType('maybe')를 반환하지만 실제 HLS 디코딩이
+ // 안 되는 브라우저에서 "미디어를 재생할 수 없습니다"가 뜨는 문제 방지.
+ // 네이티브 HLS는 MSE가 없는 Safari 등에서만 사용.
  if(window.Hls&&Hls.isSupported()){
   const h=new Hls({maxBufferLength:8});h.loadSource(url);h.attachMedia(video);
   h.on(Hls.Events.ERROR,(e,d)=>{if(d.fatal)video.parentElement.querySelector('.cam-off').style.display='flex';});
   return h;
  }
+ if(video.canPlayType('application/vnd.apple.mpegurl')){video.src=url;return null;}
  video.parentElement.querySelector('.cam-off').style.display='flex';
  return null;
 }

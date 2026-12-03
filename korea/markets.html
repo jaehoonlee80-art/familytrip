@@ -74,10 +74,11 @@ function match(m){
  return (!s||m.s===s)&&(!t||m.t===t)&&(!pk||m.park==='Y')&&(!wc||m.wc==='Y')&&
   (!q||(m.n+m.a+m.items+m.coupon).includes(q));
 }
+let mshown=400;
 function render(){
  const list=MK.filter(match);
  document.getElementById('mcount').textContent=list.length+'곳';
- document.getElementById('mgrid').innerHTML=list.slice(0,400).map(m=>{
+ document.getElementById('mgrid').innerHTML=list.slice(0,mshown).map(m=>{
   const inner='<div class="body">'
   +'<h3 style="font-size:15px">'+esc(m.n)+' <span class="badge">'+esc(m.s)+'</span></h3>'
   +'<p style="font-size:12px;color:#888;margin:2px 0">'+esc(m.t)+(m.year?' · 개설 '+esc(m.year):'')+(m.shops?' · 점포 '+esc(m.shops)+'개':'')+'</p>'
@@ -88,7 +89,9 @@ function render(){
   +(m.park==='Y'?'🅿️주차 ':'')+(m.wc==='Y'?'🚻화장실 ':'')
   +(m.coupon&&m.coupon!=='-'?'🎫'+esc(m.coupon):'')+'</p>'
   +'</div>';
-  return '<a class="card" href="mkt-'+m.id+'.html" style="display:block">'+inner+'</a>';}).join('')+(list.length>400?'<p style="grid-column:1/-1;color:#888;font-size:13px">검색 조건을 좁히면 더 많이 볼 수 있습니다 ('+list.length+'곳 중 400곳 표시).</p>':'');
+  return '<a class="card" href="mkt-'+m.id+'.html" style="display:block">'+inner+'</a>';}).join('')+(list.length>mshown?'<div style="grid-column:1/-1;text-align:center;padding:10px 0"><button id="mbtn" style="padding:11px 26px;border:1px solid #d1d5db;background:#fff;border-radius:8px;cursor:pointer;font-size:14px">더 보기 ('+mshown+' / '+list.length+'곳)</button></div>':'');
+ const mb=document.getElementById('mbtn');
+ if(mb)mb.onclick=function(){mshown+=400;render();};
  drawMap(list);
 }
 let map=null,marks=[];
@@ -104,7 +107,7 @@ function drawMap(list){
  else if(show.length>1){const b=L.latLngBounds(show.map(m=>[m.lat,m.lon]));if(b.isValid())map.fitBounds(b.pad(0.05));}
  el.querySelectorAll('.leaflet-marker-icon').forEach(()=>{});
 }
-['mq','msido','mtype','mpark','mwc'].forEach(id=>document.getElementById(id).addEventListener('input',render));
+['mq','msido','mtype','mpark','mwc'].forEach(id=>document.getElementById(id).addEventListener('input',function(){mshown=400;render();}));
 render();
 </script>
 
@@ -119,7 +122,7 @@ render();
 <ul>
 <li><a href="mkt-1004.html">광장시장(서울)</a> — 서울 대표 시장, 먹거리 천국</li>
 <li><a href="mkt-1009.html">서울남대문시장</a> — 남대문로 대표 종합시장</li>
-<li><a href="mkt-900.html">경동시장(부산)</a> — 부산 서면 대표 시장</li>
+<li><a href="mkt-900.html">경동시장(서울)</a> — 동대문구 대표 종합시장</li>
 <li><a href="mkt-772.html">자갈치시장(부산)</a> — 활어·수산물의 성지</li>
 </ul>
 <h2>함께 보기</h2>

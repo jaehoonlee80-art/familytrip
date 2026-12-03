@@ -5,47 +5,52 @@ const WMO={0:'맑음',1:'대체로 맑음',2:'구름 조금',3:'흐림',45:'안�
 const ICON={'맑음':'☀️','대체로 맑음':'🌤️','구름 조금':'⛅','흐림':'☁️','안개':'🌫️'};
 function icon(w){return ICON[w]||'🌦️';}
 function wd(iso){const d=new Date(iso+'T00:00:00');return (d.getMonth()+1)+'/'+d.getDate()+'('+['일','월','화','수','목','금','토'][d.getDay()]+')';}
+function jget(u,ms){const sig=(window.AbortSignal&&AbortSignal.timeout)?AbortSignal.timeout(ms||9000):undefined;return fetch(u,sig?{signal:sig}:{}).then(r=>r.json());}
+
+// 월별 평균 기후 테이블 — archive API는 응답이 커서 느릴 수 있어 별도 비동기 로드
+async function loadMonthly(el,lat,lon){
+ const holder=document.getElementById('wx-monthly-'+lat+'-'+lon);
+ if(!holder)return;
+ try{
+  const sig=(window.AbortSignal&&AbortSignal.timeout)?AbortSignal.timeout(20000):undefined;
+  const arc=await fetch(`https://archive-api.open-meteo.com/v1/archive?latitude=${lat}&longitude=${lon}&start_date=2021-01-01&end_date=2023-12-31&daily=temperature_2m_min,temperature_2m_max,precipitation_sum&timezone=auto`,sig?{signal:sig}:{}).then(r=>r.json()).catch(()=>null);
+  if(!arc||!arc.daily||!arc.daily.temperature_2m_max)return;
+  const ad=arc.daily,t=ad.time;
+  const buckets={};
+  for(let i=0;i<t.length;i++){
+   const m=+t[i].slice(5,7),y=+t[i].slice(0,4);
+   buckets[m]=buckets[m]||{mins:[],maxs:[],ym:{}};
+   if(ad.temperature_2m_min[i]!=null)buckets[m].mins.push(ad.temperature_2m_min[i]);
+   if(ad.temperature_2m_max[i]!=null)buckets[m].maxs.push(ad.temperature_2m_max[i]);
+   if(ad.precipitation_sum[i]!=null){const k=y+'-'+m;buckets[m].ym[k]=(buckets[m].ym[k]||0)+ad.precipitation_sum[i];}
+  }
+  const keys=Object.keys(buckets).sort((a,b)=>a-b);
+  if(keys.length<6)return;
+  let cells='';
+  keys.forEach(m=>{
+   const b=buckets[m];
+   const mn=b.mins.length?(b.mins.reduce((a,v)=>a+v,0)/b.mins.length).toFixed(1):'—';
+   const mx=b.maxs.length?(b.maxs.reduce((a,v)=>a+v,0)/b.maxs.length).toFixed(1):'—';
+   const ys=Object.keys(b.ym);
+   const pr=ys.length?(ys.reduce((a,k)=>a+b.ym[k],0)/ys.length).toFixed(0):'—';
+   cells+=`<div style="text-align:center;padding:8px 4px;border-left:1px solid #eee;min-width:64px"><div style="font-size:12px;color:#888;margin-bottom:3px">${m}월</div><div style="font-size:14px;font-weight:700;color:#dc2626;line-height:1.4">${mx}°</div><div style="font-size:14px;font-weight:700;color:#2563eb;line-height:1.4">${mn}°</div><div style="font-size:11px;color:#3b82f6;margin-top:3px">🌧 ${pr}mm</div></div>`;
+  });
+  holder.innerHTML=`<div style="margin-top:14px"><div style="font-size:13px;color:#2563eb;font-weight:700;margin-bottom:6px">📅 월별 평균 기후 (2021~2023 평균) — 기온 · 월 강수량</div><div style="display:flex;overflow-x:auto;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc">${cells}</div></div>`;
+ }catch(e){}
+}
+
 async function mount(el){
  if(el.dataset.wxDone)return;el.dataset.wxDone='1';
  const lat=el.dataset.lat,lon=el.dataset.lon,label=el.dataset.label||'';
+ const mid='wx-monthly-'+lat+'-'+lon;
  el.innerHTML='<div style="padding:14px;color:#999;font-size:13px">'+label+' 날씨 불러오는 중…</div>';
  try{
-  const mon=new Date();mon.setDate(1);
-  const prev=new Date(mon);prev.setMonth(prev.getMonth()-1);
-  const fmt=d=>d.toISOString().slice(0,10);
-  const [cur,fc,hfc,arc]=await Promise.all([
-   fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,apparent_temperature,weather_code,precipitation,wind_speed_10m&timezone=auto`).then(r=>r.json()),
-   fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=8`).then(r=>r.json()),
-   fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&hourly=temperature_2m,weather_code,precipitation_probability&timezone=auto&forecast_days=2`).then(r=>r.json()),
-   fetch(`https://archive-api.open-meteo.com/v1/archive?latitude=${lat}&longitude=${lon}&start_date=2021-01-01&end_date=2023-12-31&daily=temperature_2m_min,temperature_2m_max,precipitation_sum&timezone=auto`).then(r=>r.json()).catch(()=>null)
+  const [cur,fc,hfc]=await Promise.all([
+   jget(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,apparent_temperature,weather_code,precipitation,wind_speed_10m&timezone=auto`),
+   jget(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=8`),
+   jget(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&hourly=temperature_2m,weather_code,precipitation_probability&timezone=auto&forecast_days=2`)
   ]);
   const c=cur.current,d=fc.daily;
-  let monthly='';
-  let monthlyTable='';
-  if(arc&&arc.daily&&arc.daily.temperature_2m_max){
-   const ad=arc.daily,t=ad.time;
-   const buckets={};
-   for(let i=0;i<t.length;i++){
-    const m=+t[i].slice(5,7),y=+t[i].slice(0,4);
-    buckets[m]=buckets[m]||{mins:[],maxs:[],ym:{}};
-    if(ad.temperature_2m_min[i]!=null)buckets[m].mins.push(ad.temperature_2m_min[i]);
-    if(ad.temperature_2m_max[i]!=null)buckets[m].maxs.push(ad.temperature_2m_max[i]);
-    if(ad.precipitation_sum[i]!=null){const k=y+'-'+m;buckets[m].ym[k]=(buckets[m].ym[k]||0)+ad.precipitation_sum[i];}
-   }
-   const keys=Object.keys(buckets).sort((a,b)=>a-b);
-   if(keys.length>=6){
-    let cells='';
-    keys.forEach(m=>{
-     const b=buckets[m];
-     const mn=b.mins.length?(b.mins.reduce((a,v)=>a+v,0)/b.mins.length).toFixed(1):'—';
-     const mx=b.maxs.length?(b.maxs.reduce((a,v)=>a+v,0)/b.maxs.length).toFixed(1):'—';
-     const ys=Object.keys(b.ym);
-     const pr=ys.length?(ys.reduce((a,k)=>a+b.ym[k],0)/ys.length).toFixed(0):'—';
-     cells+=`<div style="text-align:center;padding:8px 4px;border-left:1px solid #eee;min-width:64px"><div style="font-size:12px;color:#888;margin-bottom:3px">${m}월</div><div style="font-size:14px;font-weight:700;color:#dc2626;line-height:1.4">${mx}°</div><div style="font-size:14px;font-weight:700;color:#2563eb;line-height:1.4">${mn}°</div><div style="font-size:11px;color:#3b82f6;margin-top:3px">🌧 ${pr}mm</div></div>`;
-    });
-    monthlyTable=`<div style="margin-top:14px"><div style="font-size:13px;color:#2563eb;font-weight:700;margin-bottom:6px">📅 월별 평균 기후 (2021~2023 평균) — 기온 · 월 강수량</div><div style="display:flex;overflow-x:auto;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc">${cells}</div></div>`;
-   }
-  }
   // 시간별 예보 (앞으로 24시간)
   let hourly='';
   if(hfc.hourly&&hfc.hourly.time){
@@ -67,14 +72,15 @@ async function mount(el){
    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
     <div style="font-size:34px">${icon(WMO[c.weather_code]||'')}</div>
     <div><div style="font-size:26px;font-weight:700">${Math.round(c.temperature_2m)}°C <span style="font-size:14px;font-weight:400;color:#888">체감 ${Math.round(c.apparent_temperature)}°C</span></div>
-    <div style="font-size:13px;color:#555">${label} ${WMO[c.weather_code]||''} · 강수 ${c.precipitation}mm · 풍속 ${Math.round(c.wind_speed_10m)}km/h ${monthly}</div></div>
+    <div style="font-size:13px;color:#555">${label} ${WMO[c.weather_code]||''} · 강수 ${c.precipitation}mm · 풍속 ${Math.round(c.wind_speed_10m)}km/h</div></div>
     <div style="margin-left:auto;font-size:12px;color:#999">Open-Meteo 실시간</div>
    </div>
    ${hourly?`<div style="font-size:12px;color:#888;margin-top:10px;font-weight:600">🕐 시간별 예보 (24시간)</div><div style="display:flex;overflow-x:auto;border-top:1px solid #f0f0f0;margin-top:4px;padding-top:4px">${hourly}</div>`:''}
    <div style="font-size:12px;color:#888;margin-top:10px;font-weight:600">📆 일별 예보 (7일)</div>
    <div style="display:flex;overflow-x:auto;border-top:1px solid #f0f0f0;margin-top:4px;padding-top:4px">${daily}</div>
-   ${monthlyTable}
+   <div id="${mid}"></div>
   </div>`;
+  loadMonthly(el,lat,lon); // 월별 기후 테이블은 뒤늦게 채워짐
  }catch(e){el.innerHTML='<div style="padding:10px;color:#999;font-size:12px">날씨를 불러오지 못했습니다.</div>';}
 }
 window.mountWx=mount;
