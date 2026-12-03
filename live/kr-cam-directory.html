@@ -78,7 +78,13 @@ h1{font-size:22px;margin-bottom:4px}
 @media(max-width:700px){#map{height:calc(100vh - 240px)}.lm-hd{flex-wrap:wrap;row-gap:4px}.lm-hd .nm{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.lm-hd a{font-size:11px}.tabs button{padding:5px 10px;font-size:11.5px}.bar{flex-wrap:wrap}}
 @media(max-width:400px){#lmodal{padding:0}.lm-card{width:100%;max-height:100vh;border-radius:0}.lm-bd video,.lm-bd img{max-height:100vh}}
 footer{background:#1f2937;color:#9ca3af;text-align:center;padding:20px;font-size:12.5px}
+/* ?embed=1 — live.html iframe용 지도 전용 모드: 헤더/푸터/제목/뒤로가기 링크 숨김 */
+html.pm-embed header,html.pm-embed footer,html.pm-embed nav,html.pm-embed .page-foot,html.pm-embed #google_translate_element{display:none!important}
+html.pm-embed main{max-width:none!important;padding:8px!important}
+html.pm-embed main>h1,html.pm-embed main>.meta,html.pm-embed main>p.sub{display:none!important}
+html.pm-embed #map{height:calc(100vh - 170px)}
 </style>
+<script>if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add('pm-embed');</script>
 <script src="/familytrip/lib/leaflet.js"></script>
 
 <main>
@@ -142,7 +148,8 @@ function tabsHTML(){
 function inTab(c,tid){return TABS.find(t=>t.id===tid).test(c);}
 function render(tid){
  const list=CAMS.filter(c=>inTab(c,tid));
- document.getElementById('mapcount').textContent=list.length+'개';
+ const _t=TABS.find(x=>x.id===tid);
+ document.getElementById('mapcount').textContent=(_t?_t.label+' ':'')+list.length+'개';
  Object.values(MARKERS).forEach(m=>MAP.removeLayer(m));MARKERS={};
  list.forEach(c=>{
   const m=L.circleMarker([c.lat,c.lon],{radius:8,color:'#fff',weight:1.5,fillColor:camColor(c),fillOpacity:.92}).addTo(MAP);
@@ -230,7 +237,7 @@ function mount(card){
 }
 // 연안포털(coast-mof) 카메라는 대응하는 내부 해변 상세 페이지가 있음
 function internalPage(c){
- if(c.src==='coast-mof'&&c.code!=null)return '/familytrip/korea/cam-'+c.code+'-'+(c.code===62?1:0)+'.html';
+ if(c.src==='coast-mof'&&c.code!=null)return '/familytrip/korea/cam-'+c.code+'-0.html';
  return '';
 }
 function pageLinkHTML(c){
@@ -320,8 +327,8 @@ fetch('kr-cams.json').then(r=>r.json()).then(cams=>{
  CAMS=cams;
  document.getElementById('total').textContent=cams.length;
  MAP=L.map('map',{scrollWheelZoom:true}).setView([36.4,127.9],7);
- L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{
-  attribution:'© OpenStreetMap contributors © CARTO',maxZoom:19}).addTo(MAP);
+ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
+  attribution:'© OpenStreetMap contributors',maxZoom:19}).addTo(MAP);
  tabsHTML();render('all');
  // iframe 임베드 등 컨테이너 크기가 늦게 잡히는 경우 회색 지도를 invalidateSize로 복구
  setTimeout(()=>MAP.invalidateSize(),300);setTimeout(()=>MAP.invalidateSize(),1500);setTimeout(()=>MAP.invalidateSize(),4000);

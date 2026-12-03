@@ -40,7 +40,7 @@
   
 </header>
 <main><div class="hero-live" style="position:relative;border-radius:14px;overflow:hidden;margin-bottom:18px;background:#000">
-<div style="position:relative;padding-top:56.25%;background:#000"><video id="heroVideo0" muted playsinline preload="none" poster="/familytrip/assets/hero-live.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .6s"></video><video id="heroVideo1" muted playsinline preload="none" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s"></video><div id="heroYt" style="position:absolute;inset:0;opacity:0;transition:opacity .6s;background:#000"></div>
+<div style="position:relative;padding-top:56.25%;background:#000"><div id="heroPhotos" style="position:absolute;inset:0;opacity:1;transition:opacity .6s"><img loading="lazy" decoding="async" id="heroPhotoImg" src="/familytrip/assets/hero-live.jpg" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></div><video id="heroVideo0" muted playsinline preload="none" poster="/familytrip/assets/hero-live.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .6s"></video><video id="heroVideo1" muted playsinline preload="none" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s"></video><div id="heroYt" style="position:absolute;inset:0;opacity:0;transition:opacity .6s;background:#000"></div>
 <button id="heroPlay" type="button" aria-label="실시간 영상 재생" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(225,29,72,.92);color:#fff;border:0;border-radius:50%;width:72px;height:72px;font-size:26px;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.45)">▶</button>
 <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 40%,rgba(0,0,0,.72));"></div>
 <div style="position:absolute;left:0;right:0;bottom:0;padding:22px 24px;color:#fff">
@@ -88,15 +88,20 @@ q.addEventListener('input',function(){{var t=q.value.trim().toLowerCase();
 <div class="card"><div class="body"><h3><a href="/familytrip/cities.html">🌍 세계 도시 100곳</a></h3><p>도시별 가이드·코스·실시간 날씨</p></div></div>
 <div class="card"><div class="body"><h3><a href="/familytrip/places.html">📍 가볼만한 곳</a></h3><p>세계 명소 지도와 상세 가이드</p></div></div>
 <div class="card"><div class="body"><h3><a href="/familytrip/tripfinder.html">🧭 내 여행 찾아줌</a></h3><p>조건에 맞는 여행지를 AI가 추천</p></div></div>
-</div><div class="card-grid"><div class="card"><img src="/familytrip/assets/cards/korea.webp" alt="한국 여행 대표 이미지" loading="lazy" decoding="async" width="640" height="360" style="width:100%;height:auto;display:block"><div class="body"><span class="badge">한국 여행</span><h3 style="margin-top:8px"><a href="/familytrip/korea/onsen-1162469.html">팔공산온천관광호텔 — 대구 온천 정보</a></h3><p></p></div></div><div class="card"><img src="/familytrip/assets/cards/korea.webp" alt="한국 여행 대표 이미지" loading="lazy" decoding="async" width="640" height="360" style="width:100%;height:auto;display:block"><div class="body"><span class="badge">한국 여행</span><h3 style="margin-top:8px"><a href="/familytrip/korea/onsen-125856.html">온양온천지구 — 충남 온천 정보</a></h3><p></p></div></div><div class="card"><img src="/familytrip/assets/cards/korea.webp" alt="한국 여행 대표 이미지" loading="lazy" decoding="async" width="640" height="360" style="width:100%;height:auto;display:block"><div class="body"><span class="badge">한국 여행</span><h3 style="margin-top:8px"><a href="/familytrip/korea/onsen-125858.html">유성온천지구 — 대전 온천 정보</a></h3><p></p></div></div><div class="card"><img src="/familytrip/assets/cards/korea.webp" alt="한국 여행 대표 이미지" loading="lazy" decoding="async" width="640" height="360" style="width:100%;height:auto;display:block"><div class="body"><span class="badge">한국 여행</span><h3 style="margin-top:8px"><a href="/familytrip/korea/onsen-125859.html">덕산온천지구 — 충남 온천 정보</a></h3><p></p></div></div><div class="card"><img src="/familytrip/assets/cards/korea.webp" alt="한국 여행 대표 이미지" loading="lazy" decoding="async" width="640" height="360" style="width:100%;height:auto;display:block"><div class="body"><span class="badge">한국 여행</span><h3 style="margin-top:8px"><a href="/familytrip/korea/onsen-126108.html">해운대온천센터 — 부산 온천 정보</a></h3><p></p></div></div><div class="card"><img src="/familytrip/assets/cards/korea.webp" alt="한국 여행 대표 이미지" loading="lazy" decoding="async" width="640" height="360" style="width:100%;height:auto;display:block"><div class="body"><span class="badge">한국 여행</span><h3 style="margin-top:8px"><a href="/familytrip/korea/onsen-126114.html">덕구온천 스파월드 — 경북 온천 정보</a></h3><p></p></div></div><div class="card"><img src="/familytrip/assets/cards/korea.webp" alt="한국 여행 대표 이미지" loading="lazy" decoding="async" width="640" height="360" style="width:100%;height:auto;display:block"><div class="body"><span class="badge">한국 여행</span><h3 style="margin-top:8px"><a href="/familytrip/korea/onsen-126541.html">청도 용암온천 — 경북 온천 정보</a></h3><p></p></div></div><div class="card"><img src="/familytrip/assets/cards/korea.webp" alt="한국 여행 대표 이미지" loading="lazy" decoding="async" width="640" height="360" style="width:100%;height:auto;display:block"><div class="body"><span class="badge">한국 여행</span><h3 style="margin-top:8px"><a href="/familytrip/korea/onsen-126573.html">제일유황온천 — 경기 온천 정보</a></h3><p></p></div></div><div class="card"><img src="/familytrip/assets/cards/korea.webp" alt="한국 여행 대표 이미지" loading="lazy" decoding="async" width="640" height="360" style="width:100%;height:auto;display:block"><div class="body"><span class="badge">한국 여행</span><h3 style="margin-top:8px"><a href="/familytrip/korea/onsen-126647.html">문경종합온천 — 경북 온천 정보</a></h3><p></p></div></div><div class="card"><img src="/familytrip/assets/cards/korea.webp" alt="한국 여행 대표 이미지" loading="lazy" decoding="async" width="640" height="360" style="width:100%;height:auto;display:block"><div class="body"><span class="badge">한국 여행</span><h3 style="margin-top:8px"><a href="/familytrip/korea/onsen-126648.html">영일만온천 — 경북 온천 정보</a></h3><p></p></div></div><div class="card"><img src="/familytrip/assets/cards/korea.webp" alt="한국 여행 대표 이미지" loading="lazy" decoding="async" width="640" height="360" style="width:100%;height:auto;display:block"><div class="body"><span class="badge">한국 여행</span><h3 style="margin-top:8px"><a href="/familytrip/korea/onsen-127012.html">등억온천단지 — 울산 온천 정보</a></h3><p></p></div></div><div class="card"><img src="/familytrip/assets/cards/korea.webp" alt="한국 여행 대표 이미지" loading="lazy" decoding="async" width="640" height="360" style="width:100%;height:auto;display:block"><div class="body"><span class="badge">한국 여행</span><h3 style="margin-top:8px"><a href="/familytrip/korea/onsen-127178.html">예천온천 — 경북 온천 정보</a></h3><p></p></div></div></div>
+</div><div class="card-grid"><div class="card"><img src="/familytrip/assets/cards/korea.webp" alt="팔공산온천관광호텔 — 대구 온천 정보" loading="lazy" decoding="async" width="640" height="360" style="width:100%;height:auto;display:block"><div class="body"><span class="badge">한국 여행</span><h3 style="margin-top:8px"><a href="/familytrip/korea/onsen-1162469.html">팔공산온천관광호텔 — 대구 온천 정보</a></h3><p></p></div></div><div class="card"><img src="/familytrip/assets/cards/korea.webp" alt="온양온천지구 — 충남 온천 정보" loading="lazy" decoding="async" width="640" height="360" style="width:100%;height:auto;display:block"><div class="body"><span class="badge">한국 여행</span><h3 style="margin-top:8px"><a href="/familytrip/korea/onsen-125856.html">온양온천지구 — 충남 온천 정보</a></h3><p></p></div></div><div class="card"><img src="/familytrip/assets/cards/korea.webp" alt="유성온천지구 — 대전 온천 정보" loading="lazy" decoding="async" width="640" height="360" style="width:100%;height:auto;display:block"><div class="body"><span class="badge">한국 여행</span><h3 style="margin-top:8px"><a href="/familytrip/korea/onsen-125858.html">유성온천지구 — 대전 온천 정보</a></h3><p></p></div></div><div class="card"><img src="/familytrip/assets/cards/korea.webp" alt="덕산온천지구 — 충남 온천 정보" loading="lazy" decoding="async" width="640" height="360" style="width:100%;height:auto;display:block"><div class="body"><span class="badge">한국 여행</span><h3 style="margin-top:8px"><a href="/familytrip/korea/onsen-125859.html">덕산온천지구 — 충남 온천 정보</a></h3><p></p></div></div><div class="card"><img src="/familytrip/assets/cards/korea.webp" alt="해운대온천센터 — 부산 온천 정보" loading="lazy" decoding="async" width="640" height="360" style="width:100%;height:auto;display:block"><div class="body"><span class="badge">한국 여행</span><h3 style="margin-top:8px"><a href="/familytrip/korea/onsen-126108.html">해운대온천센터 — 부산 온천 정보</a></h3><p></p></div></div><div class="card"><img src="/familytrip/assets/cards/korea.webp" alt="덕구온천 스파월드 — 경북 온천 정보" loading="lazy" decoding="async" width="640" height="360" style="width:100%;height:auto;display:block"><div class="body"><span class="badge">한국 여행</span><h3 style="margin-top:8px"><a href="/familytrip/korea/onsen-126114.html">덕구온천 스파월드 — 경북 온천 정보</a></h3><p></p></div></div><div class="card"><img src="/familytrip/assets/cards/korea.webp" alt="청도 용암온천 — 경북 온천 정보" loading="lazy" decoding="async" width="640" height="360" style="width:100%;height:auto;display:block"><div class="body"><span class="badge">한국 여행</span><h3 style="margin-top:8px"><a href="/familytrip/korea/onsen-126541.html">청도 용암온천 — 경북 온천 정보</a></h3><p></p></div></div><div class="card"><img src="/familytrip/assets/cards/korea.webp" alt="제일유황온천 — 경기 온천 정보" loading="lazy" decoding="async" width="640" height="360" style="width:100%;height:auto;display:block"><div class="body"><span class="badge">한국 여행</span><h3 style="margin-top:8px"><a href="/familytrip/korea/onsen-126573.html">제일유황온천 — 경기 온천 정보</a></h3><p></p></div></div><div class="card"><img src="/familytrip/assets/cards/korea.webp" alt="문경종합온천 — 경북 온천 정보" loading="lazy" decoding="async" width="640" height="360" style="width:100%;height:auto;display:block"><div class="body"><span class="badge">한국 여행</span><h3 style="margin-top:8px"><a href="/familytrip/korea/onsen-126647.html">문경종합온천 — 경북 온천 정보</a></h3><p></p></div></div><div class="card"><img src="/familytrip/assets/cards/korea.webp" alt="영일만온천 — 경북 온천 정보" loading="lazy" decoding="async" width="640" height="360" style="width:100%;height:auto;display:block"><div class="body"><span class="badge">한국 여행</span><h3 style="margin-top:8px"><a href="/familytrip/korea/onsen-126648.html">영일만온천 — 경북 온천 정보</a></h3><p></p></div></div><div class="card"><img src="/familytrip/assets/cards/korea.webp" alt="등억온천단지 — 울산 온천 정보" loading="lazy" decoding="async" width="640" height="360" style="width:100%;height:auto;display:block"><div class="body"><span class="badge">한국 여행</span><h3 style="margin-top:8px"><a href="/familytrip/korea/onsen-127012.html">등억온천단지 — 울산 온천 정보</a></h3><p></p></div></div><div class="card"><img src="/familytrip/assets/cards/korea.webp" alt="예천온천 — 경북 온천 정보" loading="lazy" decoding="async" width="640" height="360" style="width:100%;height:auto;display:block"><div class="body"><span class="badge">한국 여행</span><h3 style="margin-top:8px"><a href="/familytrip/korea/onsen-127178.html">예천온천 — 경북 온천 정보</a></h3><p></p></div></div></div>
 <script>
 (function(){
- const vids=[0,1].map(i=>document.getElementById('heroVideo'+i)),yt=document.getElementById('heroYt'),btn=document.getElementById('heroPlay');
- if(!vids[0]||!yt)return;
+try{
+ const vids=[0,1].map(i=>document.getElementById('heroVideo'+i)),yt=document.getElementById('heroYt'),btn=document.getElementById('heroPlay'),ph=document.getElementById('heroPhotos'),pimg=document.getElementById('heroPhotoImg');
+ if(!vids[0]||!yt||!ph)return;
  const SRC=['/familytrip/live/seoul-cams.json','/familytrip/live/ulsan-cams.json'];
+ // 영상이 한 번도 프레임을 못 띄우면 사진 슬라이드쇼가 항상 보임 — 검정 화면 방지
+ const PHOTOS=['/familytrip/assets/hero-live.jpg','/familytrip/assets/cards/live.webp','/familytrip/assets/cards/korea.webp','/familytrip/assets/cards/guides.webp','/familytrip/assets/cards/cities.webp'];
+ let pidx=0;
+ function nextPhoto(){if(!PHOTOS.length)return;pidx=(pidx+1)%PHOTOS.length;try{pimg.src=PHOTOS[pidx];}catch(_){}}
  const YT='https://www.youtube-nocookie.com/embed/5F5VClDw4jE?autoplay=1&mute=1&controls=0&rel=0&modestbranding=1&playsinline=1&iv_load_policy=3';
  const NLAYERS=3; // 0=서울,1=울산,2=제주(YouTube)
- let started=false,hlsLoading=false,cur=0;
+ let started=false,hlsLoading=false,cur=0,rotTimer=null;
  const SWITCH_MS=30000;
  const HLS_LIB='/familytrip/lib/hls.min.js';
  const lists=[[],[]],bad=[new Set(),new Set()],hlsI=[null,null],curl=[null,null];
@@ -104,7 +109,7 @@ q.addEventListener('input',function(){{var t=q.value.trim().toLowerCase();
   if(hlsLoading){const t=setInterval(()=>{if(window.Hls){clearInterval(t);cb();}else if(t._g++>50){clearInterval(t);cb();}});t._g=0;return}hlsLoading=true;
   const s=document.createElement('script');
   s.src=HLS_LIB;
-  // lib 로드 실패해도 cb를 호출 — attach가 네이티브 HLS/YouTube 폴백을 시도
+  // lib 로드 실패해도 cb를 호출 — attach가 네이티브 HLS/사진 폴백을 시도
   s.onload=cb;s.onerror=cb;
   document.head.appendChild(s);}
  function killHls(i){if(hlsI[i]){try{hlsI[i].destroy();}catch(_){}hlsI[i]=null;}}
@@ -117,50 +122,60 @@ q.addEventListener('input',function(){{var t=q.value.trim().toLowerCase();
  function attach(v,url,i){
   killHls(i);curl[i]=url;
   v.dataset.ready='';
-  v.addEventListener('loadeddata',()=>{v.dataset.ready='1';},{once:true});
+  v.addEventListener('loadeddata',()=>{v.dataset.ready='1';updPhotos();},{once:true});
   // MSE(hls.js) 우선 — canPlayType('maybe')만 반환하고 실제 재생은 안 되는
   // 브라우저에서 네이티브 HLS가 실패하는 문제 방지 (Safari만 네이티브 사용)
-  if(window.Hls&&Hls.isSupported()){
-   const h=new Hls({maxBufferLength:6});hlsI[i]=h;h.loadSource(url);h.attachMedia(v);
-   h.on(Hls.Events.ERROR,(e,d)=>{if(d&&d.fatal)fail(i);});
-   return;
-  }
-  if(v.canPlayType('application/vnd.apple.mpegurl')){
-   v.addEventListener('error',()=>fail(i),{once:true});v.src=url;v.play().catch(()=>{});return;
-  }
+  try{
+   if(window.Hls&&Hls.isSupported()){
+    const h=new Hls({maxBufferLength:6});hlsI[i]=h;h.loadSource(url);h.attachMedia(v);
+    h.on(Hls.Events.ERROR,(e,d)=>{if(d&&d.fatal)fail(i);});
+    return;
+   }
+   if(v.canPlayType('application/vnd.apple.mpegurl')){
+    v.addEventListener('error',()=>fail(i),{once:true});v.src=url;v.play().catch(()=>{});return;
+   }
+  }catch(_){/* 아래 fail로 */}
   fail(i);
  }
  function fail(i){
-  // 현재 URL을 bad 처리하고 같은 목록의 다음 카메라로, 없으면 다른 목록, 최종 YouTube
+  // 현재 URL을 bad 처리하고 같은 목록의 다음 카메라로, 없으면 다른 목록, 최종 사진+YouTube
   if(curl[i])bad[i].add(curl[i]);
   const u=nextUrl(i);
-  if(u){attach(vids[i],u,i);vids[i].play().catch(()=>{});return;}
+  if(u){try{attach(vids[i],u,i);}catch(_){fail(i);return;}vids[i].play().catch(()=>{});return;}
   const j=1-i;
-  if(lists[j]&&lists[j].length){bad[j].clear();const u2=nextUrl(j);if(u2){attach(vids[j],u2,j);vids[j].play().catch(()=>{});if(cur!==j)show(j);return;}}
+  if(lists[j]&&lists[j].length){bad[j].clear();const u2=nextUrl(j);if(u2){try{attach(vids[j],u2,j);}catch(_){fail(j);return;}vids[j].play().catch(()=>{});if(cur!==j)show(j);return;}}
   ytFallback();
  }
+ function updPhotos(){ph.style.opacity=(cur<2&&vids[cur]&&vids[cur].dataset.ready==='1')?'0':'1';}
  function show(i){
+  cur=i;
   vids.forEach((v,j)=>{v.style.opacity=(j===i)?'1':'0';
-   if(j===i){v.play().catch(()=>{});}
+   if(j===i){try{v.play().catch(()=>{});}catch(_){}}
    else{try{v.pause();}catch(_){}}});
   yt.style.opacity=(i===2)?'1':'0';
-  if(i===2){if(!yt.dataset.loaded){yt.innerHTML='<iframe src="'+YT+'" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="autoplay;encrypted-media" allowfullscreen></iframe>';yt.dataset.loaded='1';}}
+  if(i===2){if(!yt.dataset.loaded){yt.innerHTML='<iframe src="'+YT+'" onload="this.dataset.ok=1" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="autoplay;encrypted-media" allowfullscreen></iframe>';yt.dataset.loaded='1';
+   // iframe이 12초 내 로드 이벤트를 못 받으면(차단 등) 사진 슬라이드쇼로 복귀
+   setTimeout(()=>{const f=yt.querySelector('iframe');if(f&&!f.dataset.ok){yt.style.opacity='0';yt.innerHTML='';yt.dataset.loaded='';updPhotos();}},12000);}}
   else{yt.innerHTML='';yt.dataset.loaded='';}
-  cur=i;
+  updPhotos();
  }
+ function rot(){if(rotTimer)return;rotTimer=setInterval(()=>{for(let k=1;k<NLAYERS;k++){const nxt=(cur+k)%NLAYERS;
+   if(nxt===2||(vids[nxt]&&vids[nxt].dataset.ready==='1')){show(nxt);break;}}},SWITCH_MS);}
  function start(){if(started)return;started=true;if(btn)btn.style.display='none';
+  setInterval(nextPhoto,SWITCH_MS);
   loadHls(()=>{
    Promise.all(SRC.map(u=>fetch(u).then(r=>r.json()).catch(()=>[]))).then(l=>{
-    l.forEach((cams,i)=>{lists[i]=cams.filter(c=>c&&c.url);});
+    if(!Array.isArray(l))l=[];
+    l.forEach((cams,i)=>{lists[i]=(Array.isArray(cams)?cams:[]).filter(c=>c&&c.url);});
     let any=false;
-    for(let i=0;i<2;i++){const u=nextUrl(i);if(u){attach(vids[i],u,i);vids[i].play().catch(()=>{});any=true;}}
+    for(let i=0;i<2;i++){const u=nextUrl(i);if(u){try{attach(vids[i],u,i);}catch(_){continue;}vids[i].play().catch(()=>{});any=true;}}
     if(any){show(0);}else{ytFallback();}
-    setInterval(()=>{for(let k=1;k<NLAYERS;k++){const nxt=(cur+k)%NLAYERS;
-     if(nxt===2||vids[nxt].dataset.ready==='1'){show(nxt);break;}}},SWITCH_MS);
-   });
+    rot();
+   }).catch(()=>{ytFallback();rot();});
   });}
  if(btn)btn.addEventListener('click',start);
  if('IntersectionObserver' in window){const io=new IntersectionObserver(en=>{if(en[0].isIntersecting){setTimeout(start,1000);io.disconnect();}},{threshold:.3});io.observe(vids[0]);}else{setTimeout(start,2500);}
+}catch(_){}
 })();
 </script>
 </main>

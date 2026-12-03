@@ -130,7 +130,7 @@
 <p><link rel="stylesheet" href="/familytrip/lib/leaflet.css" ></p>
 <script src="/familytrip/lib/leaflet.js" ></script>
 <div id="omap" style="height:340px;border-radius:12px;margin:10px 0"></div>
-<script>var LL=[36.0009150251,128.5966105361];function init(){var m=L.map("omap").setView(LL,14);L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",{maxZoom:18,attribution:"© OpenStreetMap contributors © CARTO"}).addTo(m);L.marker(LL).addTo(m).bindPopup("휴온천").openPopup();}var tries=0;function go(){if(window.L){init();}else if(tries++<75){setTimeout(go,200);}}go();</script>
+<script>var LL=[36.0009150251,128.5966105361];function init(){var m=L.map("omap").setView(LL,14);L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:"© OpenStreetMap contributors"}).addTo(m);L.marker(LL).addTo(m).bindPopup("휴온천").openPopup();}var tries=0;function go(){if(window.L){init();}else if(tries++<75){setTimeout(go,200);}}go();</script>
 
 <div class="wx" data-lat="36.00092" data-lon="128.59661" data-label="휴온천"></div>
 

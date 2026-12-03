@@ -75,7 +75,7 @@
 </ul>
 <script src="/familytrip/lib/leaflet.js" ></script>
 <div id="fmap" style="height:340px;border-radius:12px;margin:10px 0"></div>
-<script>var LL=[35.1709631305,129.1270422473];function init(){var m=L.map("fmap").setView(LL,15);L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",{maxZoom:19,attribution:"© OpenStreetMap contributors © CARTO"}).addTo(m);L.marker(LL).addTo(m).bindPopup("크리스마스 빌리지 부산 2026").openPopup();}var tries=0;function go(){if(window.L){init();}else if(tries++<75){setTimeout(go,200);}}go();</script>
+<script>var LL=[35.1709631305,129.1270422473];function init(){var m=L.map("fmap").setView(LL,15);L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap contributors"}).addTo(m);L.marker(LL).addTo(m).bindPopup("크리스마스 빌리지 부산 2026").openPopup();}var tries=0;function go(){if(window.L){init();}else if(tries++<75){setTimeout(go,200);}}go();</script>
 
 <p><a href="fest-region-busan.html">← 부산 축제 목록</a> · <a href="festivals.html">전국 축제 허브</a></p>
 <blockquote>

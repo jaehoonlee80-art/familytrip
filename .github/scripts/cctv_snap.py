@@ -71,7 +71,7 @@ def snap_ffmpeg(cam, jw_sess=None):
         r = subprocess.run(
             ['ffmpeg', '-y', '-loglevel', 'error',
              '-i', url, '-frames:v', '1', '-q:v', '4', '-update', '1',
-             '-rw_timeout', '20000000', out],
+             '-rw_timeout', '30000000', out],
             capture_output=True, timeout=90, creationflags=NOWIN)
         return cid, 'ok' if r.returncode == 0 and os.path.exists(out) else 'ffmpeg-fail'
     except Exception as e:

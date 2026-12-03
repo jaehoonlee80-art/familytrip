@@ -55,30 +55,34 @@ const grid=document.getElementById('camGrid');
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
 
 grid.innerHTML=CAMS.map(c=>
- '<div class="cam-card" id="cam-'+esc(c.slug)+'" style="display:block;background:#000;border-radius:12px;overflow:hidden;scroll-margin-top:90px">'+
- '<div style="position:relative;padding-top:56.25%;background:#111">'+
- '<img class="cam-img" data-slug="'+esc(c.slug)+'" loading="lazy" decoding="async" alt="'+esc(c.name)+' 실시간 CCTV 캡처" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" onerror="if(!this.dataset.e)this.dataset.e=0;this.dataset.e=+this.dataset.e+1;if(this.dataset.e<=3)setTimeout(()=>{this.src=\'https://funjeju.com/sky/cams/\'+this.dataset.slug+\'.jpg?t=\'+Date.now()},5000);else this.style.opacity=\'.25\'">'+
+ '<div class="cam-card" id="cam-'+esc(c.slug)+'" style="display:block;background:#fff;border-radius:12px;overflow:hidden;scroll-margin-top:90px">'+
+ '<div style="position:relative;padding-top:56.25%;background:#e5e7eb">'+
+ '<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#9ca3af;font-size:12px;pointer-events:none">사진 불러오는 중…</div>'+
+ '<img class="cam-img" data-slug="'+esc(c.slug)+'" loading="lazy" decoding="async" alt="'+esc(c.name)+' 실시간 CCTV 캡처" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#e5e7eb" onerror="if(!this.dataset.e)this.dataset.e=0;this.dataset.e=+this.dataset.e+1;if(this.dataset.e<=3)setTimeout(()=>{this.src=\'https://funjeju.com/sky/cams/\'+this.dataset.slug+\'.jpg?t=\'+Date.now()},5000);else this.style.opacity=\'.25\'">'+
  '<div style="position:absolute;top:8px;left:8px;background:#0f766e;color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:10px">캡처</div>'+
  '</div>'+
  '<div style="padding:10px 12px;background:#fff"><b style="font-size:14px;color:#2b2b2b">'+esc(c.name)+'</b>'+
  '<div style="font-size:12px;color:#595959">'+esc(c.region)+' · 60초 자동갱신</div></div></div>').join('');
-// 60초마다 최신 캡처로 갱신 (스크롤된 카드만)
+// 화면에 가까워진 카드만 스냅샷 로드 — 40장 동시 요청 방지 (lazy 대체)
 const seen=new Set();
+function camSrc(slug){return 'https://funjeju.com/sky/cams/'+slug+'.jpg?t='+Date.now();}
 const io=new IntersectionObserver(es=>{
  es.forEach(e=>{
-  if(e.isIntersecting){seen.add(e.target.dataset.slug);io.unobserve(e.target);}
+  if(e.isIntersecting){
+   const slug=e.target.dataset.slug;
+   const img=e.target.querySelector('.cam-img');
+   if(img&&!img.dataset.loaded){img.dataset.loaded='1';img.src=camSrc(slug);}
+   seen.add(slug);io.unobserve(e.target);
+  }
  });
-},{rootMargin:'100px'});
+},{rootMargin:'200px'});
 document.querySelectorAll('.cam-card').forEach(c=>io.observe(c));
 function refresh(){
  seen.forEach(slug=>{
   const img=document.querySelector('.cam-img[data-slug="'+slug+'"]');
-  if(img)img.src='https://funjeju.com/sky/cams/'+slug+'.jpg?t='+Date.now();
+  if(img&&img.dataset.loaded)img.src=camSrc(slug);
  });
 }
-document.querySelectorAll('.cam-img').forEach(img=>{
- img.src='https://funjeju.com/sky/cams/'+img.dataset.slug+'.jpg?t='+Date.now();
-});
 setInterval(refresh,60000);
 </script>
 

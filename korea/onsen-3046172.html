@@ -122,7 +122,7 @@
 <p><link rel="stylesheet" href="/familytrip/lib/leaflet.css" ></p>
 <script src="/familytrip/lib/leaflet.js" ></script>
 <div id="omap" style="height:340px;border-radius:12px;margin:10px 0"></div>
-<script>var LL=[36.78104627216301,127.01577021875751];function init(){var m=L.map("omap").setView(LL,14);L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",{maxZoom:18,attribution:"© OpenStreetMap contributors © CARTO"}).addTo(m);L.marker(LL).addTo(m).bindPopup("온양 온천 랜드").openPopup();}var tries=0;function go(){if(window.L){init();}else if(tries++<75){setTimeout(go,200);}}go();</script>
+<script>var LL=[36.78104627216301,127.01577021875751];function init(){var m=L.map("omap").setView(LL,14);L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:"© OpenStreetMap contributors"}).addTo(m);L.marker(LL).addTo(m).bindPopup("온양 온천 랜드").openPopup();}var tries=0;function go(){if(window.L){init();}else if(tries++<75){setTimeout(go,200);}}go();</script>
 
 <div class="wx" data-lat="36.78105" data-lon="127.01577" data-label="온양 온천 랜드"></div>
 

@@ -93,7 +93,7 @@
 <h2>🗺️ 위치·가는 법</h2>
 <div id="mmap" style="height:340px;border-radius:12px;margin:12px 0"></div>
 <script>
-function init(){if(!LL)return;var m=L.map('mmap').setView(LL,16);L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors © CARTO'}).addTo(m);L.marker(LL).addTo(m).bindPopup("소보시장 — 경상북도 군위군 소보면 송원32길 34").openPopup();}var tries=0;function go(){if(window.L){init();}else if(tries++<75){setTimeout(go,200);}else{document.getElementById('mmap').innerHTML='<p style=&quot;padding:16px;color:#888&quot;>지도를 불러오지 못했습니다.</p>';}}
+function init(){if(!LL)return;var m=L.map('mmap').setView(LL,16);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(m);L.marker(LL).addTo(m).bindPopup("소보시장 — 경상북도 군위군 소보면 송원32길 34").openPopup();}var tries=0;function go(){if(window.L){init();}else if(tries++<75){setTimeout(go,200);}else{document.getElementById('mmap').innerHTML='<p style=&quot;padding:16px;color:#888&quot;>지도를 불러오지 못했습니다.</p>';}}
 var LL=[36.25572720776921,128.4766478727733];go();
 </script>
 

@@ -69,7 +69,7 @@
 <p><link rel="stylesheet" href="/familytrip/lib/leaflet.css" ></p>
 <script src="/familytrip/lib/leaflet.js" ></script>
 <div id="smap" style="height:340px;border-radius:12px;margin:10px 0"></div>
-<script>var LL=[37.5101858123,127.440033431];function init(){var m=L.map("smap").setView(LL,14);L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",{maxZoom:18,attribution:"© OpenStreetMap contributors © CARTO"}).addTo(m);L.marker(LL).addTo(m).bindPopup("남한강수상스키장").openPopup();}var tries=0;function go(){if(window.L){init();}else if(tries++<75){setTimeout(go,200);}}go();</script>
+<script>var LL=[37.5101858123,127.440033431];function init(){var m=L.map("smap").setView(LL,14);L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:"© OpenStreetMap contributors"}).addTo(m);L.marker(LL).addTo(m).bindPopup("남한강수상스키장").openPopup();}var tries=0;function go(){if(window.L){init();}else if(tries++<75){setTimeout(go,200);}}go();</script>
 
 <p><a href="ski.html">← 전국 스키장 개장 현황</a> · <a href="regions.html">전국 지역별 여행지</a></p>
 <blockquote>

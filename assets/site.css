@@ -13,7 +13,7 @@ h2{font-size:22px;margin:36px 0 12px;color:#0f766e}
 h3{font-size:17px;margin:24px 0 8px}
 p{margin-bottom:14px}
 ul,ol{margin:0 0 14px 22px}
-img{max-width:100%;border-radius:10px}
+img{max-width:100%;border-radius:10px;background:#eef2f7}
 .meta{color:#595959;font-size:13px;margin-bottom:24px}
 .cta{background:linear-gradient(135deg,#0f766e,#14b8a6);color:#fff;border-radius:12px;padding:20px;margin:28px 0}
 .cta h3{color:#fff;margin-top:0}

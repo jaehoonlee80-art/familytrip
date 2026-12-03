@@ -69,7 +69,7 @@
 <h2>🗺️ 위치·가는 법</h2>
 <div id="rmap" style="height:320px;border-radius:12px;margin:12px 0"></div>
 <script>
-function init(){if(!LL)return;var m=L.map('rmap').setView(LL,17);L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors © CARTO'}).addTo(m);L.marker(LL).addTo(m).bindPopup("하말").openPopup();}var tries=0;function go(){if(window.L){init();}else if(tries++<75){setTimeout(go,200);}}
+function init(){if(!LL)return;var m=L.map('rmap').setView(LL,17);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(m);L.marker(LL).addTo(m).bindPopup("하말").openPopup();}var tries=0;function go(){if(window.L){init();}else if(tries++<75){setTimeout(go,200);}}
 var LL=[35.9666459674,128.7892651168];go();
 </script>
 <p><link rel="stylesheet" href="/familytrip/lib/leaflet.css" ></p>

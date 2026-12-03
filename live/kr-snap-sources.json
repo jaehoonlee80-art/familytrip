@@ -441,5 +441,796 @@
   "name": "이호해수욕장",
   "kind": "jejusi-wave",
   "cam": "10019"
+ },
+ {
+  "id": "kr-sel-166",
+  "name": "광화문",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/sd2/ch22.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-728",
+  "name": "광화문광장",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/sd1/ch96.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-704",
+  "name": "명동역(퇴계로)",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/sd1/ch98.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-228",
+  "name": "명동입구",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/sd1/ch123.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-713",
+  "name": "강남교보빌딩 R",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/sd1/ch107.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-83",
+  "name": "강남면허시험장",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/edge6/ch83.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-217",
+  "name": "강남성모병원",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/sd2/ch30.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-350",
+  "name": "강남역",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/sd2/ch98.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-231",
+  "name": "강남터미널",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/sd2/ch34.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-894",
+  "name": "여의도공원",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/edge12/ch107.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-700",
+  "name": "여의도국민은행",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/sd1/ch15.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-896",
+  "name": "동대문구청",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/edge12/ch109.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-216",
+  "name": "동대문운동장",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/sd1/ch62.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-391",
+  "name": "서울역",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/sd1/ch10.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-183",
+  "name": "용산가족공원",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/sd1/ch91.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-392",
+  "name": "용산구청",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/sd1/ch8.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-1005",
+  "name": "용산역",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/edge13/ch8.stream/playlist.m3u8 ",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-1011",
+  "name": "운동장-잠실대교3",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/edge13/ch12.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-34",
+  "name": "잠실 올림픽경기장",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/edge6/ch34.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-336",
+  "name": "잠실대교 북단(경)",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/sd2/ch95.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-128",
+  "name": "잠실대교 북단(도)",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/edge6/ch128.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-56",
+  "name": "잠실대교~잠실철교1",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/edge6/ch56.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-137",
+  "name": "잠실대교~잠실철교_2",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/edge6/ch137.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-909",
+  "name": "잠실새내역",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/edge12/ch122.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-298",
+  "name": "잠실역",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/sd1/ch76.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-1",
+  "name": "잠실철교~올림픽대교",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/edge6/ch1.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-116",
+  "name": "잠실철교북단",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/edge6/ch116.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-199",
+  "name": "월드컵경기장",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/sd2/ch134.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-1007",
+  "name": "월드컵대교 남단",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/edge13/ch3.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-1031",
+  "name": "월드컵대교 남단2",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/edge13/ch32.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-1006",
+  "name": "월드컵대교 북단",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/edge13/ch2.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-348",
+  "name": "월드컵정문",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/sd2/ch97.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-113",
+  "name": "(남산)경리단길",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/edge6/ch113.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-89",
+  "name": "(남산)도서관",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/edge6/ch89.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-77",
+  "name": "(남산)백범광장",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/edge6/ch77.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-138",
+  "name": "(남산)버티고개",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/edge6/ch138.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-101",
+  "name": "(남산)용암초교",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/edge6/ch101.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-126",
+  "name": "(남산)하얏트",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/edge6/ch126.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-139",
+  "name": "(남산)한남로",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/edge6/ch139.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-114",
+  "name": "(남산)한옥마을",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/edge6/ch114.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-140",
+  "name": "(남산)회현소방서",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/edge6/ch140.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-734",
+  "name": "남산2,3호 터널남단",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/sd1/ch143.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-3",
+  "name": "한강대교~동작대교",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/edge6/ch3.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-356",
+  "name": "한강대교남단(경)",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/sd2/ch100.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-36",
+  "name": "한강대교남단(도)",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/edge6/ch36.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-353",
+  "name": "한강대교북단(경)",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/sd1/ch7.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-42",
+  "name": "한강대교북단(도)",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/edge6/ch42.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-215",
+  "name": "한강중교",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/sd1/ch23.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-707",
+  "name": "압구정",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/sd1/ch101.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-278",
+  "name": "을지로1가",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/sd1/ch58.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-387",
+  "name": "을지로2가",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/sd1/ch59.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-705",
+  "name": "을지로3가",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/sd1/ch99.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-163",
+  "name": "을지로4가",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/sd1/ch60.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-200",
+  "name": "종로1가",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/sd2/ch27.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-254",
+  "name": "종로2가",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/sd2/ch38.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-173",
+  "name": "종로3가",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/sd1/ch49.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-121",
+  "name": "성수대교 북단",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/edge6/ch121.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-2",
+  "name": "성수대교~영동대교",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/edge6/ch2.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-263",
+  "name": "성수대교남단",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/sd2/ch73.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-1013",
+  "name": "성수대교남단",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/edge13/ch14.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-288",
+  "name": "성수대교남단교차로",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/sd1/ch68.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-14",
+  "name": "마포~원효중간",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/edge6/ch14.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-192",
+  "name": "마포대교남단",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/sd1/ch116.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-39",
+  "name": "마포대교북단",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/edge6/ch39.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-149",
+  "name": "상암교",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/sd2/ch121.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-154",
+  "name": "상암사거리",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/sd2/ch124.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-918",
+  "name": "상암초교",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/edge12/ch131.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-1021",
+  "name": "신사역사거리",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/edge13/ch22.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-155",
+  "name": "신사오거리",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/sd2/ch52.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-185",
+  "name": "미아사거리",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/sd1/ch46.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-24",
+  "name": "노량진 수산시장 앞",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/edge6/ch24.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-318",
+  "name": "노량진삼거리",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/sd2/ch15.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-701",
+  "name": "영등포구청",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/sd1/ch32.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-393",
+  "name": "영등포시장",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/sd1/ch31.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-344",
+  "name": "영등포역",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/sd1/ch115.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-714",
+  "name": "영등포전화국",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/sd1/ch108.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-271",
+  "name": "신림사거리",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/sd2/ch10.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-829",
+  "name": "관악IC",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/sd2/ch3.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-12",
+  "name": "동작대교 남단",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/edge6/ch12.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-63",
+  "name": "동작대교 북단",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/edge6/ch63.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-906",
+  "name": "서초3동 4거리",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/edge12/ch119.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-290",
+  "name": "서초IC(경)",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/sd2/ch40.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-106",
+  "name": "서초IC(도)",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/edge6/ch106.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-218",
+  "name": "서초역사거리",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/sd2/ch31.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-120",
+  "name": "수서초등학교",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/edge6/ch120.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-21",
+  "name": "광진교 남단",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/edge6/ch21.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-76",
+  "name": "광진교~암사지하차도1",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/edge6/ch76.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-87",
+  "name": "광진교~암사지하차도2",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/edge6/ch87.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-264",
+  "name": "중랑교",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/sd1/ch39.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-122",
+  "name": "중랑교 동측",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/edge6/ch122.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-109",
+  "name": "중랑교 서측",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/edge6/ch109.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-912",
+  "name": "노원 롯데",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/edge12/ch125.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-124",
+  "name": "상계교~노원교",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/edge6/ch124.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-184",
+  "name": "도봉검문소",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/sd2/ch130.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-1042",
+  "name": "도봉지하차도 출구",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/edge6/ch148.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-96",
+  "name": "성동JC",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/edge6/ch96.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-84",
+  "name": "성동JC~군자교",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/edge6/ch84.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-20",
+  "name": "성동교",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/edge6/ch20.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-324",
+  "name": "성동교남단",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/sd2/ch89.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-386",
+  "name": "가락시장",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/sd2/ch58.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-307",
+  "name": "경동시장",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/sd1/ch121.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-368",
+  "name": "김포공항입구",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/sd1/ch30.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-90",
+  "name": "두무개다리 상단진출부",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/edge6/ch90.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-102",
+  "name": "두무개다리 하단진입부",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/edge6/ch102.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-115",
+  "name": "두무개다리 하단진출부",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/edge6/ch115.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-250",
+  "name": "구룡터널",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/sd2/ch70.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-1017",
+  "name": "남산2호터널남단",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/edge13/ch18.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-1016",
+  "name": "남산2호터널북단",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/edge13/ch17.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-275",
+  "name": "매봉터널",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/sd2/ch76.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-390",
+  "name": "일원터널",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/sd1/ch86.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-62",
+  "name": "정릉터널과 정릉램프 사이",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/edge6/ch62.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-61",
+  "name": "홍지문-정릉터널 중간",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/edge6/ch61.stream/playlist.m3u8",
+  "cam": null
+ },
+ {
+  "id": "kr-sel-65",
+  "name": "홍지문터널과 홍은램프사이",
+  "kind": "hls",
+  "url": "https://topiscctv1.eseoul.go.kr/edge6/ch65.stream/playlist.m3u8",
+  "cam": null
  }
 ]
