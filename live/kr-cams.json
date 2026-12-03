@@ -264,7 +264,7 @@
   "id": "knps-12",
   "name": "다도해해상국립공원(지리청송해변) CCTV",
   "short": "다도해해상국립공원(지리청송해변)",
-  "region": "전남광주통합특별시",
+  "region": "전라남도",
   "region_id": "jeonnam-gwangju",
   "lat": 34.1966356649951,
   "lon": 126.865893324587,
@@ -307,7 +307,7 @@
   "id": "knps-15",
   "name": "무등산국립공원(장불재) CCTV",
   "short": "무등산국립공원(장불재)",
-  "region": "전남광주통합특별시",
+  "region": "전라남도",
   "region_id": "jeonnam-gwangju",
   "lat": 35.11612517037003,
   "lon": 126.99866167923244,
@@ -1181,7 +1181,7 @@
   "id": "coast-mof-71",
   "name": "대광 해변 관측",
   "short": "대광",
-  "region": "전남광주통합특별시",
+  "region": "전라남도",
   "region_id": "jeonnam-gwangju",
   "lat": 35.103071,
   "lon": 126.069566,
@@ -1412,7 +1412,7 @@
   "id": "coast-mof-85",
   "name": "대반동 해변 관측",
   "short": "대반동",
-  "region": "전남광주통합특별시",
+  "region": "전라남도",
   "region_id": "jeonnam-gwangju",
   "lat": 34.7888,
   "lon": 126.366,
@@ -1433,7 +1433,7 @@
   "id": "coast-mof-86",
   "name": "온동 해변 관측",
   "short": "온동",
-  "region": "전남광주통합특별시",
+  "region": "전라남도",
   "region_id": "jeonnam-gwangju",
   "lat": 34.8924,
   "lon": 127.7269,
@@ -2786,7 +2786,7 @@
   "desc": "파도가 탑동서부두 쪽으로 넘나드는지 살피는 제주시 재난안전대책본부 월파감시 화면이에요. 부두 근처에 가기 전에 그날 바다가 어떤지 먼저 보세요.",
   "embed": "hlsnap",
   "snap": "kr-jw-10001.jpg",
-  "hls": "https://stream-bangjae1.jejusi.go.kr/live/10001/playlist.m3u8?uid=0160e722ad174c01849386146430ec22"
+  "hls": "https://stream-bangjae1.jejusi.go.kr/live/10001/playlist.m3u8?uid=430a326ed0bb4383b7d576e50fe805a6"
  },
  {
   "id": "jejusi-wave-10002",
@@ -2808,7 +2808,7 @@
   "desc": "성안올레가 지나는 동한두기 해안의 파도와 물결을 살피는 제주시 월파감시 화면이에요. 올레길을 걷기 전에 그날 바다가 어떤지 먼저 보세요.",
   "embed": "hlsnap",
   "snap": "kr-jw-10002.jpg",
-  "hls": "https://stream-bangjae1.jejusi.go.kr/live/10002/playlist.m3u8?uid=622e87685fe440068ccd133a651b1f98"
+  "hls": "https://stream-bangjae1.jejusi.go.kr/live/10002/playlist.m3u8?uid=fa373b6d34964d6f99308b968e4dbb97"
  },
  {
   "id": "jejusi-wave-10003",
@@ -2830,7 +2830,7 @@
   "desc": "도두봉 북쪽 해안도로변 바다 상태를 살피는 제주시 월파감시 화면이에요. 도두 일대를 드라이브하거나 걷기 전에 바닷가가 어떤지 먼저 보세요.",
   "embed": "hlsnap",
   "snap": "kr-jw-10003.jpg",
-  "hls": "https://stream-bangjae1.jejusi.go.kr/live/10003/playlist.m3u8?uid=133bf86249e44863b15fd3c6f45ad6f3"
+  "hls": "https://stream-bangjae1.jejusi.go.kr/live/10003/playlist.m3u8?uid=8fdbd1f8bd864005b709a7be8c5e9c3c"
  },
  {
   "id": "jejusi-wave-10004",
@@ -2852,7 +2852,7 @@
   "desc": "하귀가문동 포구 입구 주변 바다 상태를 살피는 제주시 월파감시 화면이에요. 하귀 일대를 지나거나 포구를 드나들기 전에 화면을 열어 보세요.",
   "embed": "hlsnap",
   "snap": "kr-jw-10004.jpg",
-  "hls": "https://stream-bangjae1.jejusi.go.kr/live/10004/playlist.m3u8?uid=1e50e48115ec4458ace0811fceb1b311"
+  "hls": "https://stream-bangjae1.jejusi.go.kr/live/10004/playlist.m3u8?uid=3570024e744c450bb8c4a97a52655449"
  },
  {
   "id": "jejusi-wave-10005",
@@ -2874,7 +2874,7 @@
   "desc": "완만한 백사장으로 안내되는 곽지해수욕장 앞바다를 담은 제주시 월파감시 화면이에요. 물에 들어갈지는 개장 안내와 안전요원·깃발·특보를 보고 정하세요.",
   "embed": "hlsnap",
   "snap": "kr-jw-10005.jpg",
-  "hls": "https://stream-bangjae1.jejusi.go.kr/live/10005/playlist.m3u8?uid=9291d49abcbc4befb4209a04cf14ac33"
+  "hls": "https://stream-bangjae1.jejusi.go.kr/live/10005/playlist.m3u8?uid=99bb4ede343043aaa5fe18650fdcd148"
  },
  {
   "id": "jejusi-wave-10006",
@@ -2896,7 +2896,7 @@
   "desc": "비양도를 마주 보는 협재해수욕장 앞바다를 담은 제주시 월파감시 화면이에요. 바다가 거칠어 보이면 물에 들어가지 말고 백사장에서 쉬어 가세요.",
   "embed": "hlsnap",
   "snap": "kr-jw-10006.jpg",
-  "hls": "https://stream-bangjae1.jejusi.go.kr/live/10006/playlist.m3u8?uid=640efd4d15cc4b439f8d7e08d2c9e3f2"
+  "hls": "https://stream-bangjae1.jejusi.go.kr/live/10006/playlist.m3u8?uid=6c9b399d10dc4e42950bb6ee26fb8b7c"
  },
  {
   "id": "jejusi-wave-10007",
@@ -2918,7 +2918,7 @@
   "desc": "스노클링 명소로 안내되는 판포포구 안팎 물결을 담은 제주시 월파감시 화면이에요. 바깥 바다가 거칠어 보이면 포구 가장자리에도 다가가지 마세요.",
   "embed": "hlsnap",
   "snap": "kr-jw-10007.jpg",
-  "hls": "https://stream-bangjae1.jejusi.go.kr/live/10007/playlist.m3u8?uid=677926ec7d3b48289f71068ee95c9d2b"
+  "hls": "https://stream-bangjae1.jejusi.go.kr/live/10007/playlist.m3u8?uid=08e60711920e48e7b039791eba046904"
  },
  {
   "id": "jejusi-wave-10008",
@@ -2940,7 +2940,7 @@
   "desc": "삼양검은모래해변 동쪽 끝 앞바다 상태를 살피는 제주시 월파감시 화면이에요. 해변 산책 전에 동쪽 바다가 어떤지 보세요.",
   "embed": "hlsnap",
   "snap": "kr-jw-10008.jpg",
-  "hls": "https://stream-bangjae1.jejusi.go.kr/live/10008/playlist.m3u8?uid=b28b94d634f74f4bb83d5faab11a3f0b"
+  "hls": "https://stream-bangjae1.jejusi.go.kr/live/10008/playlist.m3u8?uid=f785ab3b2cf9431d912a16b99c78d666"
  },
  {
   "id": "jejusi-wave-10009",
@@ -2962,7 +2962,7 @@
   "desc": "에메랄드빛 바다로 안내되는 함덕해수욕장 앞바다를 담은 제주시 월파감시 화면이에요. 물놀이나 산책 전에 그날 바다 분위기를 먼저 살펴보세요.",
   "embed": "hlsnap",
   "snap": "kr-jw-10009.jpg",
-  "hls": "https://stream-bangjae1.jejusi.go.kr/live/10009/playlist.m3u8?uid=b0e764430e854f8ab837639323c5ce60"
+  "hls": "https://stream-bangjae1.jejusi.go.kr/live/10009/playlist.m3u8?uid=074b1a07018840778e4f5d200a600a46"
  },
  {
   "id": "jejusi-wave-10010",
@@ -2984,7 +2984,7 @@
   "desc": "김녕리 포구 앞과 도로변 바다 상태를 살피는 제주시 월파감시 화면이에요. 도로가 젖어 보이면 속도를 줄이고 현장 안내를 따르세요.",
   "embed": "hlsnap",
   "snap": "kr-jw-10010.jpg",
-  "hls": "https://stream-bangjae1.jejusi.go.kr/live/10010/playlist.m3u8?uid=a30399a26103434e9bd78b881e45fd97"
+  "hls": "https://stream-bangjae1.jejusi.go.kr/live/10010/playlist.m3u8?uid=102666f629bd4c9892ac2ce3a6b71aa3"
  },
  {
   "id": "jejusi-wave-10011",
@@ -3006,7 +3006,7 @@
   "desc": "월정리 포구와 해안도로 일대 바다 상태를 살피는 제주시 월파감시 화면이에요. 바닷가를 걷거나 사진을 찍기 전에 물결을 먼저 보세요.",
   "embed": "hlsnap",
   "snap": "kr-jw-10011.jpg",
-  "hls": "https://stream-bangjae1.jejusi.go.kr/live/10011/playlist.m3u8?uid=e358493604dc4187a4107d00f45fda1b"
+  "hls": "https://stream-bangjae1.jejusi.go.kr/live/10011/playlist.m3u8?uid=346875623c9b447aadc37e3cd7e69faa"
  },
  {
   "id": "jejusi-wave-10012",
@@ -3028,7 +3028,7 @@
   "desc": "평대공동작업장 앞바다 상태를 살피는 제주시 월파감시 화면이에요. 일하는 공간 앞이라 작업·조업 일정 전 당일 바다만 참고하는 용도예요.",
   "embed": "hlsnap",
   "snap": "kr-jw-10012.jpg",
-  "hls": "https://stream-bangjae1.jejusi.go.kr/live/10012/playlist.m3u8?uid=277965d53e5642799377690a29da16b6"
+  "hls": "https://stream-bangjae1.jejusi.go.kr/live/10012/playlist.m3u8?uid=2c60d2971bad4828ba5b3991ef5a05ea"
  },
  {
   "id": "jejusi-wave-10013",
@@ -3050,7 +3050,7 @@
   "desc": "추자면사무소 옥상 높은 자리에서 추자 섬 주변 바다 흐름을 넓게 보는 제주시 월파감시 화면이에요. 섬을 찾기 전이나 머무는 동안 바다 흐름을 가늠하는 데 써 보세요.",
   "embed": "hlsnap",
   "snap": "kr-jw-10013.jpg",
-  "hls": "https://stream-bangjae1.jejusi.go.kr/live/10013/playlist.m3u8?uid=4d278a2742a444abbac93d204d58a363"
+  "hls": "https://stream-bangjae1.jejusi.go.kr/live/10013/playlist.m3u8?uid=5a8e06db6b5341f5a1303e5afca83927"
  },
  {
   "id": "jejusi-wave-10014",
@@ -3072,7 +3072,7 @@
   "desc": "추자 묵리항 안팎 바다 상태를 살피는 제주시 월파감시 화면이에요. 섬에 머무는 동안 항구가 어떤지만 보고, 흔들림이 커 보이면 가장자리로 가지 마세요.",
   "embed": "hlsnap",
   "snap": "kr-jw-10014.jpg",
-  "hls": "https://stream-bangjae1.jejusi.go.kr/live/10014/playlist.m3u8?uid=cbe8cd7793fd4d4db9956ff67541c7d2"
+  "hls": "https://stream-bangjae1.jejusi.go.kr/live/10014/playlist.m3u8?uid=6b8351d36b044511a53324c61949b243"
  },
  {
   "id": "jejusi-wave-10015",
@@ -3094,7 +3094,7 @@
   "desc": "추자 신양항 안팎 바다 상태를 살피는 제주시 월파감시 화면이에요. 일정 전에 항구가 어떤지만 보고, 바깥이 거칠어 보이면 출항이나 항구에 다가가는 일정을 미루세요.",
   "embed": "hlsnap",
   "snap": "kr-jw-10015.jpg",
-  "hls": "https://stream-bangjae1.jejusi.go.kr/live/10015/playlist.m3u8?uid=0423214788664a61968256ee7a53ad72"
+  "hls": "https://stream-bangjae1.jejusi.go.kr/live/10015/playlist.m3u8?uid=986b249027df43ceabf04e46841699e9"
  },
  {
   "id": "jejusi-wave-10016",
@@ -3116,7 +3116,7 @@
   "desc": "추자 예초항 주변 바다 상태를 살피는 제주시 월파감시 화면이에요. 추자에 머무는 동안 항구 주변이 어떤지 살펴보세요.",
   "embed": "hlsnap",
   "snap": "kr-jw-10016.jpg",
-  "hls": "https://stream-bangjae1.jejusi.go.kr/live/10016/playlist.m3u8?uid=1f78b6c85ee44d53a46a4a6f8c942d43"
+  "hls": "https://stream-bangjae1.jejusi.go.kr/live/10016/playlist.m3u8?uid=ad1c1d932e964aabb96def30494915b9"
  },
  {
   "id": "jejusi-wave-10017",
@@ -3138,7 +3138,7 @@
   "desc": "우도 도항선 선착장 중 하나인 하우목동항 안팎 바다 상태를 살피는 제주시 월파감시 화면이에요. 배를 타러 가기 전에 항구 앞바다가 어떤지 살펴보세요.",
   "embed": "hlsnap",
   "snap": "kr-jw-10017.jpg",
-  "hls": "https://stream-bangjae1.jejusi.go.kr/live/10017/playlist.m3u8?uid=ca5c11df3de54344ab63d9b2dced13e2"
+  "hls": "https://stream-bangjae1.jejusi.go.kr/live/10017/playlist.m3u8?uid=895bf0e7766740ab9d3a703e7776bfcb"
  },
  {
   "id": "jejusi-wave-10018",
@@ -3160,7 +3160,7 @@
   "desc": "우도의 관문항 천진항 안팎 바다 상태를 담은 제주시 월파감시 화면이에요. 우도로 건너가기 전에 항구 앞바다를 먼저 살펴보세요.",
   "embed": "hlsnap",
   "snap": "kr-jw-10018.jpg",
-  "hls": "https://stream-bangjae1.jejusi.go.kr/live/10018/playlist.m3u8?uid=80208b35003b4e72a58fc7858a727184"
+  "hls": "https://stream-bangjae1.jejusi.go.kr/live/10018/playlist.m3u8?uid=f575f846588740549218fcf2b33931ce"
  },
  {
   "id": "jejusi-wave-10019",
@@ -3182,7 +3182,7 @@
   "desc": "제주시 도심에서 가장 가까운 해수욕장 이호해수욕장 앞바다를 담은 제주시 월파감시 화면이에요. 조랑말 등대와 함께 가벼운 해변 산책 전에 바다를 살펴보세요.",
   "embed": "hlsnap",
   "snap": "kr-jw-10019.jpg",
-  "hls": "https://stream-bangjae1.jejusi.go.kr/live/10019/playlist.m3u8?uid=9830e3ebbdf84560a5274ce4d88099aa"
+  "hls": "https://stream-bangjae1.jejusi.go.kr/live/10019/playlist.m3u8?uid=b85aba920cf842bab458f8c21500772f"
  },
  {
   "id": "kbs-9972",
@@ -3807,8 +3807,8 @@
  {
   "id": "kbs-9978",
   "name": "나주 나주대교(영산강) CCTV",
-  "short": "전남광주 나주 나주대교(영산강)",
-  "region": "전남광주통합특별시",
+  "short": "전라남도 나주 나주대교(영산강)",
+  "region": "전라남도",
   "region_id": "jeonnam-gwangju",
   "lat": 35.03719,
   "lon": 126.73217,
@@ -3827,8 +3827,8 @@
  {
   "id": "kbs-9992",
   "name": "목포 북항 CCTV",
-  "short": "전남광주 목포 죽교동 북항",
-  "region": "전남광주통합특별시",
+  "short": "전라남도 목포 죽교동 북항",
+  "region": "전라남도",
   "region_id": "jeonnam-gwangju",
   "lat": 34.8042,
   "lon": 126.3652,
@@ -3847,12 +3847,12 @@
  {
   "id": "kbs-9983",
   "name": "가거도 CCTV",
-  "short": "전남광주 신안 가거도",
-  "region": "전남광주통합특별시",
+  "short": "전라남도 신안 가거도",
+  "region": "전라남도",
   "region_id": "jeonnam-gwangju",
-  "lat": 34.05293,
-  "lon": 125.12927,
-  "approx": false,
+  "lat": 34.047,
+  "lon": 126.716,
+  "approx": true,
   "cats": [
    "coast",
    "disaster"
@@ -3867,8 +3867,8 @@
  {
   "id": "kbs-9993",
   "name": "여수 거문도 CCTV",
-  "short": "전남광주 여수 거문도",
-  "region": "전남광주통합특별시",
+  "short": "전라남도 여수 거문도",
+  "region": "전라남도",
   "region_id": "jeonnam-gwangju",
   "lat": 34.02316,
   "lon": 127.30738,
@@ -3887,8 +3887,8 @@
  {
   "id": "kbs-9994",
   "name": "여수 오동도 CCTV",
-  "short": "전남광주 여수 오동도 앞",
-  "region": "전남광주통합특별시",
+  "short": "전라남도 여수 오동도 앞",
+  "region": "전라남도",
   "region_id": "jeonnam-gwangju",
   "lat": 34.74098,
   "lon": 127.7557,
@@ -3907,8 +3907,8 @@
  {
   "id": "kbs-9984",
   "name": "완도 완도항 CCTV",
-  "short": "전남광주 완도 완도항",
-  "region": "전남광주통합특별시",
+  "short": "전라남도 완도 완도항",
+  "region": "전라남도",
   "region_id": "jeonnam-gwangju",
   "lat": 34.32091,
   "lon": 126.748856,
