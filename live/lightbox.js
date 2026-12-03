@@ -9,13 +9,19 @@ function ensure(){
  overlay.id='cctv-lb';
  overlay.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:99999;display:none;align-items:center;justify-content:center;cursor:zoom-out';
  if(window.__lbCss)return;window.__lbCss=true;
- var st=document.createElement('style');st.textContent='.live-grid video,.live-grid img,.live-grid iframe,.knps-ph{cursor:zoom-in}';document.head.appendChild(st);
+ var st=document.createElement('style');st.textContent='.live-grid video,.live-grid img,.live-grid iframe,.knps-ph,.cam-hero{cursor:zoom-in}#cctv-lb:fullscreen{background:#000}#cctv-lb:fullscreen #clb-body{height:100%;max-height:100vh}#cctv-lb:fullscreen video,#cctv-lb:fullscreen iframe{max-height:100vh!important}#cctv-lb:fullscreen img{max-height:100vh!important}';document.head.appendChild(st);
  overlay.innerHTML='<div style="position:relative;max-width:96vw;max-height:92vh;width:100%;display:flex;flex-direction:column;align-items:center">'
-  +'<div id="clb-bar" style="color:#fff;font-size:14px;margin-bottom:8px;display:flex;gap:10px;align-items:center"><span id="clb-t"></span><button id="clb-mute" style="display:none;background:#fff;border:0;border-radius:8px;padding:4px 10px;font-size:12px;cursor:pointer">🔇 소리 켜기</button><button id="clb-x" style="background:#fff;border:0;border-radius:8px;padding:4px 12px;font-size:14px;cursor:pointer">✕ 닫기</button></div>'
+  +'<div id="clb-bar" style="color:#fff;font-size:14px;margin-bottom:8px;display:flex;gap:10px;align-items:center"><span id="clb-t"></span><button id="clb-fs" style="background:#fff;border:0;border-radius:8px;padding:4px 10px;font-size:12px;cursor:pointer">⛶ 전체화면</button><button id="clb-mute" style="display:none;background:#fff;border:0;border-radius:8px;padding:4px 10px;font-size:12px;cursor:pointer">🔇 소리 켜기</button><button id="clb-x" style="background:#fff;border:0;border-radius:8px;padding:4px 12px;font-size:14px;cursor:pointer">✕ 닫기</button></div>'
   +'<div id="clb-body" style="width:100%;display:flex;align-items:center;justify-content:center"></div></div>';
  document.body.appendChild(overlay);
  overlay.addEventListener('click',function(e){if(e.target===overlay||e.target.id==='clb-body'||e.target.id==='clb-x')close();});
  document.getElementById('clb-x').addEventListener('click',close);
+ document.getElementById('clb-fs').addEventListener('click',function(){
+  if(document.fullscreenElement){document.exitFullscreen&&document.exitFullscreen();return;}
+  var el=overlay;
+  if(el.requestFullscreen)el.requestFullscreen();
+  else if(el.webkitRequestFullscreen)el.webkitRequestFullscreen();
+ });
  document.getElementById('clb-mute').addEventListener('click',function(){
   var v=document.querySelector('#clb-body video');if(!v)return;
   v.muted=!v.muted;this.textContent=v.muted?'🔇 소리 켜기':'🔊 소리 끄기';
@@ -76,7 +82,7 @@ document.addEventListener('click',function(e){
   openImg(t,nm);return;
  }
  // 스냅샷 이미지 (cam 카드 그리드 내부 이미지는 클래스 무관하게 처리)
- if(t.tagName==='IMG'&&(t.classList.contains('cam-img')||t.classList.contains('sn-img')||t.classList.contains('yj-img')||t.classList.contains('port-img')||t.closest('.live-grid'))){
+ if(t.tagName==='IMG'&&(t.classList.contains('cam-img')||t.classList.contains('sn-img')||t.classList.contains('yj-img')||t.classList.contains('port-img')||t.classList.contains('cam-hero')||t.closest('.live-grid'))){
   var card2=t.closest('.card')||t.closest('div[style*="padding-top"]')||t.parentElement;
   var nm2=(card2&&card2.querySelector('span'))?card2.querySelector('span').textContent:(t.alt||'실시간 캡처');
   openImg(t,nm2);return;

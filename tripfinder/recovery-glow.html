@@ -255,8 +255,8 @@ function courseCard(c,badge,idx){
   +'<b>🍚 저자극 식사</b> — '+c.food
   +'</div>'
   +'<div style="display:flex;gap:10px;margin-top:12px">'
-  +'<a href="'+c.careUrl+'" target="_blank" rel="noopener" class="rg-aff" data-type="care" data-id="'+c.id+'" data-provider="klook" style="flex:1;text-align:center;background:#7c3aed;color:#fff;text-decoration:none;padding:11px;border-radius:10px;font-size:13px;font-weight:700">관리 예약 보기</a>'
-  +(st?'<a href="'+st.url+'" target="_blank" rel="noopener" class="rg-aff" data-type="stay" data-id="'+st.id+'" data-provider="'+st.provider+'" style="flex:1;text-align:center;background:#0f766e;color:#fff;text-decoration:none;padding:11px;border-radius:10px;font-size:13px;font-weight:700">숙소 예약 보기</a>':'')
+  +'<span style="flex:1;text-align:center;background:#7c3aed;color:#fff;padding:11px;border-radius:10px;font-size:13px;font-weight:700">관리 예약: 클룩에서 "'+esc(c.place.split('(')[0].trim())+'" 검색</span>'
+  +(st?'<span style="flex:1;text-align:center;background:#0f766e;color:#fff;padding:11px;border-radius:10px;font-size:13px;font-weight:700">숙소 예약: '+(st.provider==='agoda'?'아고다':'클룩')+'에서 "'+esc(st.name)+'" 검색</span>':'')
   +'</div></div>';
 }
 function quiz(){
@@ -322,7 +322,7 @@ function render(){
    +'<div style="font-size:12.5px;color:#b45309;font-weight:700;margin-bottom:10px">💰 1박 약 '+s.price+'만원대</div>'
    +'<div style="font-size:12px;color:#595959;background:#f8fafc;border-radius:10px;padding:10px 12px;margin-bottom:12px"><b>⚠️ 주의점</b><br>'
    +s.cons.map(x=>'· '+x).join('<br>')+'</div>'
-   +'<a href="'+s.url+'" target="_blank" rel="noopener" class="rg-aff" data-type="stay" data-id="'+s.id+'" data-provider="'+s.provider+'" style="display:block;text-align:center;background:#0f766e;color:#fff;text-decoration:none;padding:11px;border-radius:10px;font-size:13.5px;font-weight:700">예약·자세히 보기</a>'
+   +'<span style="display:block;text-align:center;background:#0f766e;color:#fff;padding:11px;border-radius:10px;font-size:13.5px;font-weight:700">예약: '+(s.provider==='agoda'?'아고다':'클룩')+'에서 "'+esc(s.name)+'" 검색</span>'
    +'</div>';
  });
  sh+='</div>';

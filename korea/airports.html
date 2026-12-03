@@ -348,7 +348,7 @@ function paint(){
   +'<span style="font-size:11px;background:#eef2ff;color:#3730a3;padding:2px 8px;border-radius:8px">'+x.kind+' · '+x.dist+'km</span>'
   +'<h3 style="margin:8px 0 4px;font-size:15px">'+esc(x.title)+'</h3>'
   +'<p style="font-size:12px;color:#595959;margin:0 0 6px">'+esc(x.addr)+'</p>'
-  +(x.home?'<a href="'+x.home+'" target="_blank" rel="noopener" style="font-size:12px">공식 홈페이지 ↗</a> · ':'')
+  +(x.home?'<span style="font-size:12px;color:#666">'+esc(String(x.home).replace(/^https?:\\/\\//,'').split('/')[0])+'</span> · ':'')
   +'</div></div>';
  wall.innerHTML='<div style="grid-column:1/-1"><h3 style="margin:8px 0">🏛️ 주변 관광지</h3><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px">'+(sights.map(card).join('')||'<p style="color:#595959;font-size:13px">반경 15km 내 관광지 데이터가 적습니다.</p>')+'</div></div>'
   +'<div style="grid-column:1/-1"><h3 style="margin:8px 0">🍜 주변 맛집</h3><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px">'+(foods.map(card).join('')||'<p style="color:#595959;font-size:13px">반경 15km 내 맛집 데이터가 적습니다.</p>')+'</div></div>';

@@ -41,11 +41,11 @@
 <main><div class="meta">한국 여행 · 2026-11-23</div><h1>상주 해변 실시간 카메라 — 경상남도 남해군</h1><p><strong>상주 해변</strong> 해변의 실시간 화면입니다. 해양수산부 연안포털 연안침식 모니터링 카메라가 4~5분 주기로 촬영한 공식 이미지를 보여주며, 5분마다 자동 갱신됩니다.</p>
 <h2>📷 실시간 화면</h2>
 <div style="position:relative;background:#000;border-radius:12px;overflow:hidden;margin:16px 0">
-<img loading="lazy" decoding="async" id="bimg" src="../live/cams/beach-9-0.jpg?t=1764000000" alt="상주 해변 해변 실시간 CCTV" style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block">
+<img loading="lazy" decoding="async" id="bimg" class="cam-hero" src="../live/cams/beach-9-0.jpg?t=1764000000" alt="상주 해변 해변 실시간 CCTV" style="width:100%;aspect-ratio:16/9;max-height:72vh;object-fit:cover;display:block;cursor:zoom-in">
 <span style="position:absolute;top:10px;left:10px;background:rgba(0,0,0,.65);color:#fff;font-size:12px;padding:4px 10px;border-radius:8px">🏖️ 상주 해변 · LIVE</span>
-<span style="position:absolute;bottom:10px;right:10px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;padding:3px 8px;border-radius:8px">5분 자동갱신</span>
+<span style="position:absolute;bottom:10px;right:10px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;padding:3px 8px;border-radius:8px">5분 자동갱신 · 클릭하면 크게 보기</span>
 </div>
-<p style="font-size:13px;color:#888">클릭하면 원본 크기로 확대됩니다. 화면이 검게 나오면 카메라 점검 중일 수 있습니다 — 잠시 후 다시 보면 됩니다.</p>
+<p style="font-size:13px;color:#888">클릭하면 크게 확대됩니다. 화면이 검게 나오면 카메라 점검 중일 수 있습니다 — 잠시 후 다시 보면 됩니다.</p>
 <script>
 setInterval(()=>{const i=document.getElementById('bimg');if(i)i.src='../live/cams/beach-9-0.jpg?t='+Date.now();},300000);
 </script>
@@ -102,7 +102,7 @@ btn.onclick=function(){
 </tr>
 </tbody>
 </table>
-<p>공식 포털에서 실시간 영상 보기 ↗</p>
+<p>끊김 없는 실시간 영상은 해양수산부 연안포털(coast.mof.go.kr) '연안카메라' 메뉴의 해변 목록에서 '상주'을 선택하면 볼 수 있습니다.</p>
 <h2>방문 전 체크</h2>
 <ul>
 <li><strong>파도·바람</strong>: 위 날씨 위젯의 시간별 예보와 기상청 특보를 함께 보면 됩니다. 파고가 높거나 강풍 특보가 있으면 입수 금지입니다.</li>
@@ -111,7 +111,7 @@ btn.onclick=function(){
 </ul>
 <h2>자주 묻는 질문</h2>
 <p><strong>실시간 영상도 볼 수 있나요?</strong>
-이 페이지는 5분 단위 저장 이미지입니다. 끊김 없는 실시간 영상은 위 공식 포털 링크에서 '해변 목록'에서 '상주'을 선택하면 볼 수 있습니다.</p>
+이 페이지는 5분 단위 저장 이미지입니다. 끊김 없는 실시간 영상은 해양수산부 연안포털의 해변 카메라 목록에서 '상주'을 선택하면 볼 수 있습니다.</p>
 <p><strong>카메라가 설치된 정확한 위치는 어디인가요?</strong>
 카메라는 해수욕장 주변 고층 건물에 설치되어 있으며, 좌표는 공식 서비스가 제공한 참고 위치입니다. 촬영 방향과 정확한 설치 지점은 공개되지 않습니다.</p>
 <h2>함께 보기</h2>

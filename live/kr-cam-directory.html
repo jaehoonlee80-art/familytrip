@@ -100,7 +100,7 @@ footer{background:#1f2937;color:#9ca3af;text-align:center;padding:20px;font-size
 
 <div id="lmodal" role="dialog" aria-modal="true" aria-label="카메라 실시간 화면"><div class="lm-card">
   <div class="lm-hd"><span class="nm" id="lm-name"></span><span class="meta" id="lm-meta"></span><span class="sp"></span>
-    <a id="lm-official" href="#" target="_blank" rel="noopener">공식 페이지 ↗</a>
+    <span id="lm-official" style="font-size:12px;color:#888"></span>
     <button class="lm-x" id="lm-x">✕</button></div>
   <div class="lm-bd" id="lm-bd"></div>
   <div class="lm-ft"><span id="lm-src"></span><span id="lm-note"></span></div>
@@ -156,7 +156,7 @@ function showCam(id){
  const c=CAMS.find(x=>x.id===id);if(!c)return;
  document.getElementById('lm-name').textContent=c.short;
  document.getElementById('lm-meta').textContent=c.region+(c.approx?' · 위치 추정':'')+' · '+typeLabel(c)+' · '+(c.source||'');
- document.getElementById('lm-official').href=c.official;
+ document.getElementById('lm-official').textContent=(c.official||'').replace(/^https?:\/\//,'');
  document.getElementById('lm-src').textContent='출처: '+(c.source||'공공기관')+' · 확인일 2026-11-29';
  document.getElementById('lm-note').textContent=c.desc||'';
  const bd=document.getElementById('lm-bd');
@@ -188,7 +188,7 @@ function mount(card){
    {const v=bd.querySelector('video');let ok=false;
     const fallback=()=>{if(ok||!v.isConnected)return;try{if(v._hls){v._hls.destroy();v._hls=null;}}catch(_){}v.remove();
      bd.innerHTML=snapjobHTML(c);const im=bd.querySelector('img');
-     im.onerror=()=>{bd.innerHTML='<div class="ph"><a href="'+c.official+'" target="_blank" rel="noopener">실시간 연결 실패 — 공식 페이지에서 보기 ↗</a></div>';};
+     im.onerror=()=>{bd.innerHTML='<div class="ph"><span style="font-size:12px;color:#666">실시간 연결 실패 — 공식 페이지에서 보기 ('+(c.official||'').replace(/^https?:\/\//,'')+')</span></div>';};
      snapRefresh(im,()=>SNAP+c.snap+'?t='+Date.now(),60000);};
     v.addEventListener('playing',()=>{ok=true;const ph=bd.querySelector('.ph');if(ph)ph.remove();},{once:true});
     playHls(v,c.hls);
@@ -220,10 +220,10 @@ function mount(card){
   case 'snapjob':
    bd.innerHTML=snapjobHTML(c);
    const _im=bd.querySelector('img');
-   _im.onerror=()=>{if(_im.dataset.dead)return;_im.dataset.dead=1;bd.innerHTML='<div class="ph"><a href="'+c.official+'" target="_blank" rel="noopener">스냅샷 준비 중 — 공식 페이지에서 보기 ↗</a></div>';};
+   _im.onerror=()=>{if(_im.dataset.dead)return;_im.dataset.dead=1;bd.innerHTML='<div class="ph"><span style="font-size:12px;color:#666">스냅샷 준비 중 — 공식 페이지에서 보기 ('+(c.official||'').replace(/^https?:\/\//,'')+')</span></div>';};
    snapRefresh(_im,()=>SNAP+c.snap+'?t='+Date.now(),60000);
    break;
-  default: bd.innerHTML='<div class="ph"><a href="'+c.official+'" target="_blank" rel="noopener">공식 페이지에서 실시간 화면 보기 ↗</a></div>';
+  default: bd.innerHTML='<div class="ph"><span style="font-size:12px;color:#666">공식 페이지에서 실시간 화면 보기 ('+(c.official||'').replace(/^https?:\/\//,'')+')</span></div>';
  }
 }
 function snapjobHTML(c){
@@ -252,8 +252,8 @@ async function startProxy(c,video){
 async function startKbs(c,bd){
  const kbsImgFallback=()=>{
   const k=KBS[c.sid];
-  if(k&&k.img){bd.innerHTML='<img loading="lazy" decoding="async" src="'+k.img+'" alt="'+esc(c.short)+'">';snapRefresh(bd.querySelector('img'),()=>KBS[c.sid]?KBS[c.sid].img:k.img,90000);bd.querySelector('img').onerror=()=>{bd.innerHTML='<div class="ph"><a href="'+c.official+'" target="_blank" rel="noopener">공식 페이지에서 보기 ↗</a></div>';};}
-  else bd.innerHTML='<div class="ph"><a href="'+c.official+'" target="_blank" rel="noopener">공식 페이지에서 보기 ↗</a></div>';
+  if(k&&k.img){bd.innerHTML='<img loading="lazy" decoding="async" src="'+k.img+'" alt="'+esc(c.short)+'">';snapRefresh(bd.querySelector('img'),()=>KBS[c.sid]?KBS[c.sid].img:k.img,90000);bd.querySelector('img').onerror=()=>{bd.innerHTML='<div class="ph"><span style="font-size:12px;color:#666">공식 페이지에서 보기 ('+(c.official||'').replace(/^https?:\/\//,'')+')</span></div>';};}
+  else bd.innerHTML='<div class="ph"><span style="font-size:12px;color:#666">공식 페이지에서 보기 ('+(c.official||'').replace(/^https?:\/\//,'')+')</span></div>';
  };
  try{
   if(!Object.keys(KBS).length){
@@ -296,7 +296,7 @@ function initWrtc(c,bd,done){
    check();
    if(ok){done();return;}
    try{p.Stop&&p.Stop();p.Terminate&&p.Terminate();}catch(_){}
-   bd.innerHTML='<div class="ph"><a href="'+c.official+'" target="_blank" rel="noopener">실시간 연결 실패 — 공식 페이지에서 보기 ↗</a></div>';
+   bd.innerHTML='<div class="ph"><span style="font-size:12px;color:#666">실시간 연결 실패 — 공식 페이지에서 보기 ('+(c.official||'').replace(/^https?:\/\//,'')+')</span></div>';
   },15000);
  }catch(e){const ph=bd.querySelector('.ph');if(ph)ph.textContent='연결 실패';}
 }
