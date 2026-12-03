@@ -143,6 +143,18 @@ function renderHlsWall(elId,cams){
  // IntersectionObserver 미지원 구형 브라우저 폴백 — 보이는 것만 순차 시작
  const cards=Array.prototype.slice.call(wall.querySelectorAll('.cam-card'));
  cards.forEach(function(d){d._state='new';});
+ // 카드 어디를 눌러도 라이트박스가 열리도록 명시적 클릭 핸들러
+ // (video/img 외 영역·라벨 클릭 시 document 캡처 리스너가 타겟을 못 잡는 문제 방지)
+ cards.forEach(function(d){
+  d.style.cursor='pointer';
+  d.addEventListener('click',function(e){
+   if(e.target.closest&&e.target.closest('.cam-off'))return; // 재시도 오버레이는 자체 핸들러
+   var v=cardVideo(d),im=cardImg(d);
+   if(v&&v.style.display!=='none'&&v.readyState>0){v.click();return;}
+   if(im&&im.src){im.click();return;}
+   if(v)v.click();
+  });
+ });
  if('IntersectionObserver' in window){
   const io=new IntersectionObserver(es=>{es.forEach(e=>{
    if(e.isIntersecting){resumeCam(e.target);}
