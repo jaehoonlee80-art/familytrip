@@ -160,6 +160,9 @@ const iso=d=>d.toISOString().slice(0,10);
 const d30=new Date(Date.now()+30*864e5),d33=new Date(Date.now()+33*864e5);
 document.getElementById('f-dep').value=iso(d30);document.getElementById('f-ret').value=iso(d33);
 document.getElementById('h-in').value=iso(d30);document.getElementById('h-out').value=iso(d33);
+// 과거 날짜 선택 방지 — min을 오늘로 설정
+const todayIso=iso(new Date());
+['f-dep','f-ret','h-in','h-out'].forEach(id=>{const el=document.getElementById(id);if(el)el.min=todayIso;});
 
 function gFlights(){
   const org=document.getElementById('f-org').value,dest=document.getElementById('f-dest').value.trim();
@@ -215,6 +218,10 @@ let _hotelCtx=null;
 function gHotels(){
   const q=document.getElementById('h-q').value.trim();
   if(!q){document.getElementById('h-status').textContent='도시 또는 호텔명을 입력하세요.';return;}
+  const cin=document.getElementById('h-in').value,cout=document.getElementById('h-out').value;
+  if(!cin||!cout){document.getElementById('h-status').textContent='체크인/체크아웃 날짜를 선택하세요.';return;}
+  if(cin<todayIso){document.getElementById('h-status').textContent='❌ 체크인이 과거 날짜입니다. 오늘('+todayIso+') 이후 날짜를 선택하세요.';return;}
+  if(cout<=cin){document.getElementById('h-status').textContent='❌ 체크아웃은 체크인보다 늦은 날짜여야 합니다.';return;}
   const p=new URLSearchParams({place:q,q:q,checkin:document.getElementById('h-in').value,checkout:document.getElementById('h-out').value,adults:document.getElementById('h-adults').value,rooms:document.getElementById('h-rooms').value});
   document.getElementById('h-status').textContent='실시간 호텔 요금을 조회하는 중… (최대 30초)';
   document.getElementById('h-result').innerHTML='';
