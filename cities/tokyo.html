@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Cache-Control" content="no-cache">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <title>도쿄 여행 완벽 가이드 — 일본 도쿄(Tokyo)</title>
 <meta name="description" content="도쿄(Tokyo) 여행 필수 정보 총정리. 3~5월, 9~11월이 최적기, 4~6일 코스. 주요 명소 5곳, 먹거리, 교통, 예산, 당일치기, 날씨까지 한 번에.">
@@ -97,7 +98,7 @@
 if(typeof L==='undefined'){var _d=document.getElementById('city-map');if(_d)_d.innerHTML='<div style="padding:40px;text-align:center;color:#888;font-size:13px">지도를 불러오지 못했습니다. 페이지를 새로고침(Ctrl+F5)해주세요.</div>';return}
 var MK=[{"name": "센소지", "lat": 35.7134032, "lon": 139.7955265}, {"name": "스카이트리", "lat": 35.7100543, "lon": 139.8107141}, {"name": "시부야 스크램블", "lat": 35.6583792, "lon": 139.7022161}, {"name": "메이지 신궁", "lat": 35.6748417, "lon": 139.6996266}, {"name": "teamLab Planets", "lat": 35.64938, "lon": 139.789728}];
 var m=L.map('city-map').setView([35.6762,139.6503],12);
-L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap contributors',maxZoom:19}).addTo(m);
+L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{attribution:'© OpenStreetMap contributors © CARTO',maxZoom:19}).addTo(m);
 MK.forEach(function(s){
  L.circleMarker([s.lat,s.lon],{radius:9,color:'#fff',weight:2,fillColor:'#0f766e',fillOpacity:.95}).addTo(m)
   .bindPopup('<b>📍 '+s.name+'</b>');
@@ -151,7 +152,7 @@ if(MK.length>1)m.fitBounds(L.latLngBounds(MK.map(function(s){return [s.lat,s.lon
 <p>도쿄의 쇼핑은 신주쿠, 시부야 지역을 중심으로 이루어집니다. 센소지 근처의 시장과 상점에서는 현지 특산품과 기념품을 찾을 수 있으며, 우에노 지역은 세련된 브랜드와 디자이너 매장이 모여 있습니다.</p>
 <p>쇼핑 시에는 JPY 화폐와 카드 사용이 가능한지 확인하세요. 시장이나 노점에서는 현금이 기본이며, 일본의 가격 흥정 문화에 맞춰 대응하는 것이 좋습니다. 또한 3~5월, 9~11월 시기에는 세일 기간이 있어 더 좋은 가격에 구매할 수 있습니다.</p>
 <h2>도쿄 주요 비용 상세</h2>
-<p>도쿄 여행의 주요 비용은 입장료, 교통비, 식비, 숙박비로 나뉩니다. 1인 1일 식비 5,000~10,000엔, 숙소 1박 8,000~20,000엔, 교통 8일권 8,000엔. 스카이트리·팀랩 합쳐 10,000엔대.</p>
+<p>도쿄 여행의 주요 비용은 입장료, 교통비, 식비, 숙박비로 나뉩니다. 1인 1일 식비 5,000~10,000엔, 숙소 1박 8,000~20,000엔, 교통은 Suica/Pasmo IC카드 충전제(1,000엔 단위) 또는 Tokyo Subway Ticket 24/48/72시간권(성인 1,000/1,500/2,000엔, 도쿄 메트로+도에이 지하철 공통). 스카이트리·팀랩 합쳐 10,000엔대.</p>
 <p>입장료는 센소지 같은 대표 명소부터 teamLab Planets까지 다양합니다. 대부분의 명소는 온라인 예매가 가능하며, 현장 구매보다 온라인이 저렴한 경우가 많습니다. 교통비는 나리타·하네다는 시내까지 나리타 익스프레스(70분)/게이큐선(40분) 교통 수단을 이용하면 절약할 수 있습니다.</p>
 <p>식비는 회전초밥(스시로·하마스시) 같은 로컬 음식을 선택하면 저렴하게 해결할 수 있습니다. 숙박비는 신주쿠, 시부야 지역의 호텔이나 게스트하우스가 가성비가 좋습니다. 여행 경비를 아끼려면 패키지보다 자유 여행이 유리하며, 특히 3~5월, 9~11월 시기에는 얼리버드 할인도 많습니다.</p>
 <h2>도쿄 여행 에티켓과 문화</h2>
@@ -274,7 +275,7 @@ if(MK.length>1)m.fitBounds(L.latLngBounds(MK.map(function(s){return [s.lat,s.lon
 <p>교통 팁: 피크 시간(출퇴근)에는 대중교통이 혼잡합니다. 관광지는 오전~오후 초반이 한산하므로 이 시간대를 활용하세요. 교통카드가 있다면 미리 충전해 두면 개별 구매보다 저렴합니다.</p>
 <p><img loading="lazy" decoding="async" alt="도쿄(Tokyo) — 일본 사진" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Senso-ji_Temple_%40_Asakusa_%2813824525803%29.jpg/1280px-Senso-ji_Temple_%40_Asakusa_%2813824525803%29.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" /></p>
 <h2>여행 예산과 비용</h2>
-<p>1인 1일 식비 5,000~10,000엔, 숙소 1박 8,000~20,000엔, 교통 8일권 8,000엔. 스카이트리·팀랩 합쳐 10,000엔대.</p>
+<p>1인 1일 식비 5,000~10,000엔, 숙소 1박 8,000~20,000엔, 교통은 Suica/Pasmo IC카드 충전제(1,000엔 단위) 또는 Tokyo Subway Ticket 24/48/72시간권(성인 1,000/1,500/2,000엔, 도쿄 메트로+도에이 지하철 공통). 스카이트리·팀랩 합쳐 10,000엔대.</p>
 <p>예산 계획 시 JPY 환율을 미리 확인하세요. 카드 결제가 가능한 곳이 많지만, 시장이나 소규모 가게는 현금만 받는 경우가 있습니다. 팁 문화가 있는 나라는 서비스 요금과 별도로 10~20%를 준비하는 것이 일반적입니다.</p>
 <h2>언제 가야 할까 — 도쿄 최적 여행 시기</h2>
 <p>도쿄의 최적 여행 시기는 3~5월, 9~11월입니다. 이 시기에는 기후가 쾌적하고 관광지가 한산해 여유롭게 즐길 수 있습니다. 성수기(여름·연휴)에는 숙소와 교통이 빠르게 마감되므로 최소 2~3개월 전에 예약하는 것이 안전합니다.</p>
@@ -288,7 +289,7 @@ if(MK.length>1)m.fitBounds(L.latLngBounds(MK.map(function(s){return [s.lat,s.lon
 <p><strong>닛코(기차 2시간, 당일~1박 — 동조궁+호수)</strong> — 도쿄에서 닛코(으)로의 당일치기는 3~5월, 9~11월 시기에 가장 쾌적합니다. 오전 일찍 출발해 현지에서 충분한 시간을 확보하고, 저녁에는 도쿄로 돌아와 휴식하세요.</p>
 </li>
 <li>
-<p><strong>가마쿠라(기타 1시간, 당일 — 대불+해변)</strong> — 도쿄에서 가마쿠라(으)로의 당일치기는 3~5월, 9~11월 시기에 가장 쾌적합니다. 오전 일찍 출발해 현지에서 충분한 시간을 확보하고, 저녁에는 도쿄로 돌아와 휴식하세요.</p>
+<p><strong>가마쿠라(기차 1시간, 당일 — 대불+해변)</strong> — 도쿄에서 가마쿠라(으)로의 당일치기는 3~5월, 9~11월 시기에 가장 쾌적합니다. 오전 일찍 출발해 현지에서 충분한 시간을 확보하고, 저녁에는 도쿄로 돌아와 휴식하세요.</p>
 </li>
 </ul>
 <p>당일치기는 나리타·하네다는 시내까지 나리타 익스프레스(70분)/게이큐선(40분) 교통으로 접근 가능하며, 오전 일찍 출발하는 것이 핵심입니다. 왕복 교통 시간과 현지 체류 시간을 고려해 무리하지 않는 일정을 짜세요. 당일치기 장소는 하코네가 가장 인기 있으며, 사전 예약이 필요한 경우가 많으므로 출발 전 확인하세요.</p>
@@ -356,9 +357,9 @@ if(MK.length>1)m.fitBounds(L.latLngBounds(MK.map(function(s){return [s.lat,s.lon
 <p><strong>Q. 도쿄에서 아이와 함께 가기 좋은 곳은?</strong></p>
 <p>A. 센소지는 아이와 함께해도 무리 없이 즐길 수 있는 볼거리입니다. 또한 회전초밥(스시로·하마스시) 같은 음식은 아이도 좋아하는 경우가 많습니다.</p>
 <p><strong>Q. 도쿄 여행의 예산은 어느 정도인가요?</strong></p>
-<p>A. 1인 1일 식비 5,000~10,000엔, 숙소 1박 8,000~20,000엔, 교통 8일권 8,000엔. 스카이트리·팀랩 합쳐 10,000엔대. — 체류 일수와 활동에 따라 달라지지만, 4~6일 기준으로 계획하면 대부분 만족할 수 있습니다.</p>
+<p>A. 1인 1일 식비 5,000~10,000엔, 숙소 1박 8,000~20,000엔, 교통은 Suica/Pasmo IC카드 충전제(1,000엔 단위) 또는 Tokyo Subway Ticket 24/48/72시간권(성인 1,000/1,500/2,000엔, 도쿄 메트로+도에이 지하철 공통). 스카이트리·팀랩 합쳐 10,000엔대. — 체류 일수와 활동에 따라 달라지지만, 4~6일 기준으로 계획하면 대부분 만족할 수 있습니다.</p>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "도쿄 교통카드는", "acceptedAnswer": {"@type": "Answer", "text": "Suica 또는 Pasmo(IC카드)가 표준. 1,000엔 충전부터 지하철·JR·편의점·자판기에서 사용."}}, {"@type": "Question", "name": "일본어가 필요한가요", "acceptedAnswer": {"@type": "Answer", "text": "관광지·지하철 안내·메뉴판은 영어 병기. 지방은 일본어만 있는 경우도 있습니다."}}, {"@type": "Question", "name": "도쿄는 비싼가요", "acceptedAnswer": {"@type": "Answer", "text": "아시아에서 가장 비싼 도시 중 하나. 숙소·식비·입장료 고가. 편의점 음식이 가성비 최고."}}, {"@type": "Question", "name": "팁 문화는 있나요", "acceptedAnswer": {"@type": "Answer", "text": "없습니다. 서비스료 포함이 일반적이며 팁을 주면 오히려 불쾌해할 수 있습니다."}}, {"@type": "Question", "name": "지하철이 어려운가요", "acceptedAnswer": {"@type": "Answer", "text": "노선도가 복잡하나 Google Maps가 정확합니다. JR선(녹색)과 사철 구분만 주의하면 됩니다."}}, {"@type": "Question", "name": "여권 분실 시", "acceptedAnswer": {"@type": "Answer", "text": "대사관 연락처를 미리 저장하세요. 도쿄는 치안이 좋아 분실보다 소매치기 주의가 우선입니다."}}, {"@type": "Question", "name": "도쿄 여행에 며칠이 필요한가요?", "acceptedAnswer": {"@type": "Answer", "text": "도쿄의 핵심 명소를 모두 즐기려면 최소 4~6일이 필요합니다. 당일치기를 포함하면 여유 있게 움직일 수 있습니다."}}, {"@type": "Question", "name": "도쿄의 공식 언어는 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "일본어가 공용어입니다. 관광지와 호텔에서는 영어가 통하는 경우가 많지만, 기본적인 인사말은 미리 익혀두면 좋습니다."}}, {"@type": "Question", "name": "도쿄에서 가장 좋은 사진 명소는 어디인가요?", "acceptedAnswer": {"@type": "Answer", "text": "센소지가 대표적입니다. 일출 또는 일몰 시간대에 방문하면 가장 좋은 결과를 얻을 수 있습니다."}}, {"@type": "Question", "name": "도쿄 여행 중 가장 기억에 남을 순간은 무엇일까요?", "acceptedAnswer": {"@type": "Answer", "text": "센소지를 방문하는 순간입니다. 도쿄는 세계 최대 도시권(약 3,700만 명)이자 전통과 미래가 공존하는 도시입니다 — 이 도시의 매력을 직접 느낄 수 있습니다."}}, {"@type": "Question", "name": "도쿄에서 아이와 함께 가기 좋은 곳은?", "acceptedAnswer": {"@type": "Answer", "text": "센소지는 아이와 함께해도 무리 없이 즐길 수 있는 볼거리입니다. 또한 회전초밥(스시로·하마스시) 같은 음식은 아이도 좋아하는 경우가 많습니다."}}, {"@type": "Question", "name": "도쿄 여행의 예산은 어느 정도인가요?", "acceptedAnswer": {"@type": "Answer", "text": "1인 1일 식비 5,000~10,000엔, 숙소 1박 8,000~20,000엔, 교통 8일권 8,000엔. 스카이트리·팀랩 합쳐 10,000엔대. — 체류 일수와 활동에 따라 달라지지만, 4~6일 기준으로 계획하면 대부분 만족할 수 있습니다."}}]}
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "도쿄 교통카드는", "acceptedAnswer": {"@type": "Answer", "text": "Suica 또는 Pasmo(IC카드)가 표준. 1,000엔 충전부터 지하철·JR·편의점·자판기에서 사용."}}, {"@type": "Question", "name": "일본어가 필요한가요", "acceptedAnswer": {"@type": "Answer", "text": "관광지·지하철 안내·메뉴판은 영어 병기. 지방은 일본어만 있는 경우도 있습니다."}}, {"@type": "Question", "name": "도쿄는 비싼가요", "acceptedAnswer": {"@type": "Answer", "text": "아시아에서 가장 비싼 도시 중 하나. 숙소·식비·입장료 고가. 편의점 음식이 가성비 최고."}}, {"@type": "Question", "name": "팁 문화는 있나요", "acceptedAnswer": {"@type": "Answer", "text": "없습니다. 서비스료 포함이 일반적이며 팁을 주면 오히려 불쾌해할 수 있습니다."}}, {"@type": "Question", "name": "지하철이 어려운가요", "acceptedAnswer": {"@type": "Answer", "text": "노선도가 복잡하나 Google Maps가 정확합니다. JR선(녹색)과 사철 구분만 주의하면 됩니다."}}, {"@type": "Question", "name": "여권 분실 시", "acceptedAnswer": {"@type": "Answer", "text": "대사관 연락처를 미리 저장하세요. 도쿄는 치안이 좋아 분실보다 소매치기 주의가 우선입니다."}}, {"@type": "Question", "name": "도쿄 여행에 며칠이 필요한가요?", "acceptedAnswer": {"@type": "Answer", "text": "도쿄의 핵심 명소를 모두 즐기려면 최소 4~6일이 필요합니다. 당일치기를 포함하면 여유 있게 움직일 수 있습니다."}}, {"@type": "Question", "name": "도쿄의 공식 언어는 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "일본어가 공용어입니다. 관광지와 호텔에서는 영어가 통하는 경우가 많지만, 기본적인 인사말은 미리 익혀두면 좋습니다."}}, {"@type": "Question", "name": "도쿄에서 가장 좋은 사진 명소는 어디인가요?", "acceptedAnswer": {"@type": "Answer", "text": "센소지가 대표적입니다. 일출 또는 일몰 시간대에 방문하면 가장 좋은 결과를 얻을 수 있습니다."}}, {"@type": "Question", "name": "도쿄 여행 중 가장 기억에 남을 순간은 무엇일까요?", "acceptedAnswer": {"@type": "Answer", "text": "센소지를 방문하는 순간입니다. 도쿄는 세계 최대 도시권(약 3,700만 명)이자 전통과 미래가 공존하는 도시입니다 — 이 도시의 매력을 직접 느낄 수 있습니다."}}, {"@type": "Question", "name": "도쿄에서 아이와 함께 가기 좋은 곳은?", "acceptedAnswer": {"@type": "Answer", "text": "센소지는 아이와 함께해도 무리 없이 즐길 수 있는 볼거리입니다. 또한 회전초밥(스시로·하마스시) 같은 음식은 아이도 좋아하는 경우가 많습니다."}}, {"@type": "Question", "name": "도쿄 여행의 예산은 어느 정도인가요?", "acceptedAnswer": {"@type": "Answer", "text": "1인 1일 식비 5,000~10,000엔, 숙소 1박 8,000~20,000엔, 교통은 Suica/Pasmo IC카드 충전제(1,000엔 단위) 또는 Tokyo Subway Ticket 24/48/72시간권(성인 1,000/1,500/2,000엔, 도쿄 메트로+도에이 지하철 공통). 스카이트리·팀랩 합쳐 10,000엔대. — 체류 일수와 활동에 따라 달라지지만, 4~6일 기준으로 계획하면 대부분 만족할 수 있습니다."}}]}
 </script>
 
 <h2>함께 보면 좋은 도구</h2>

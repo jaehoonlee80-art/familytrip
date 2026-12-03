@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Cache-Control" content="no-cache">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <title>삿포로 여행 완벽 가이드 — 일본 삿포로(Sapporo)</title>
 <meta name="description" content="삿포로(Sapporo) 여행 필수 정보 총정리. 6~8월(여름), 12~2월(겨울)이 최적기, 2~3일 코스. 주요 명소 5곳, 먹거리, 교통, 예산, 당일치기, 날씨까지 한 번에.">
@@ -97,7 +98,7 @@
 if(typeof L==='undefined'){var _d=document.getElementById('city-map');if(_d)_d.innerHTML='<div style="padding:40px;text-align:center;color:#888;font-size:13px">지도를 불러오지 못했습니다. 페이지를 새로고침(Ctrl+F5)해주세요.</div>';return}
 var MK=[{"name": "오도리 공원", "lat": 43.0599018, "lon": 141.3475101}, {"name": "삿포로 TV탑", "lat": 43.06111111, "lon": 141.35638889}, {"name": "스스키노", "lat": 43.0553612, "lon": 141.3533762}, {"name": "삿포로 시계탑", "lat": 43.0625537, "lon": 141.3536448}];
 var m=L.map('city-map').setView([43.0618,141.3545],12);
-L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap contributors',maxZoom:19}).addTo(m);
+L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{attribution:'© OpenStreetMap contributors © CARTO',maxZoom:19}).addTo(m);
 MK.forEach(function(s){
  L.circleMarker([s.lat,s.lon],{radius:9,color:'#fff',weight:2,fillColor:'#0f766e',fillOpacity:.95}).addTo(m)
   .bindPopup('<b>📍 '+s.name+'</b>');

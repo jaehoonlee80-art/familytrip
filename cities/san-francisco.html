@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Cache-Control" content="no-cache">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <title>샌프란시스코 여행 완벽 가이드 — 미국 샌프란시스코(San Francisco)</title>
 <meta name="description" content="샌프란시스코(San Francisco) 여행 필수 정보 총정리. 9~11월, 3~5월이 최적기, 3~4일 코스. 주요 명소 5곳, 먹거리, 교통, 예산, 당일치기, 날씨까지 한 번에.">
@@ -97,7 +98,7 @@
 if(typeof L==='undefined'){var _d=document.getElementById('city-map');if(_d)_d.innerHTML='<div style="padding:40px;text-align:center;color:#888;font-size:13px">지도를 불러오지 못했습니다. 페이지를 새로고침(Ctrl+F5)해주세요.</div>';return}
 var MK=[{"name": "골든 게이트 브리지", "lat": 37.81972222, "lon": -122.47861111}, {"name": "알카트라즈 섬", "lat": 37.82666667, "lon": -122.42277778}, {"name": "피셔맨스 워프", "lat": 37.8081325, "lon": -122.4165913}, {"name": "케이블카", "lat": 51.5109, "lon": -0.0521}, {"name": "미션 디스트릭트", "lat": 37.75993, "lon": -122.4191376}];
 var m=L.map('city-map').setView([37.7749,-122.4194],12);
-L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap contributors',maxZoom:19}).addTo(m);
+L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{attribution:'© OpenStreetMap contributors © CARTO',maxZoom:19}).addTo(m);
 MK.forEach(function(s){
  L.circleMarker([s.lat,s.lon],{radius:9,color:'#fff',weight:2,fillColor:'#0f766e',fillOpacity:.95}).addTo(m)
   .bindPopup('<b>📍 '+s.name+'</b>');

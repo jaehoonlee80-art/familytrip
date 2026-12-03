@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Cache-Control" content="no-cache">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <title>라스베이거스 여행 완벽 가이드 — 미국 라스베이거스(Las Vegas)</title>
 <meta name="description" content="라스베이거스(Las Vegas) 여행 필수 정보 총정리. 11~4월(겨울~봄)이 최적기, 2~3일 코스. 주요 명소 5곳, 먹거리, 교통, 예산, 당일치기, 날씨까지 한 번에.">
@@ -97,7 +98,7 @@
 if(typeof L==='undefined'){var _d=document.getElementById('city-map');if(_d)_d.innerHTML='<div style="padding:40px;text-align:center;color:#888;font-size:13px">지도를 불러오지 못했습니다. 페이지를 새로고침(Ctrl+F5)해주세요.</div>';return}
 var MK=[{"name": "하이롤러 전망대", "lat": 36.117698, "lon": -115.16815}, {"name": "모허브 사막", "lat": 35.008333, "lon": -115.475}];
 var m=L.map('city-map').setView([36.1699,-115.1398],12);
-L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap contributors',maxZoom:19}).addTo(m);
+L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{attribution:'© OpenStreetMap contributors © CARTO',maxZoom:19}).addTo(m);
 MK.forEach(function(s){
  L.circleMarker([s.lat,s.lon],{radius:9,color:'#fff',weight:2,fillColor:'#0f766e',fillOpacity:.95}).addTo(m)
   .bindPopup('<b>📍 '+s.name+'</b>');

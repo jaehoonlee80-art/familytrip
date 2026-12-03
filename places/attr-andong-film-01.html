@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Cache-Control" content="no-cache">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <title>안동 하회마을 — 사극 단골 촬영지 | 가볼만한 곳</title>
 <meta name="description" content="사극 단골 촬영지로 알려진 안동 하회마을. 유교 마을 — 사극·시대극의 단골 촬영지. 하회별신굿 탈춤 원형지. 오시는 법·운영시간·주차·화장실·위치·위키백과 내용을 한 페이지에 모았습니다.">
@@ -82,7 +83,7 @@
 if(typeof L==='undefined'){var _d=document.getElementById('main-map');if(_d)_d.innerHTML='<div style="padding:40px;text-align:center;color:#888;font-size:13px">지도를 불러오지 못했습니다. 페이지를 새로고침(Ctrl+F5)해주세요.</div>';return}
 var SPOTS_R=[{s:'안동 하회마을',t:'사극 단골',lat:36.543,lon:128.509,d:'유교 마을 — 사극·시대극의 단골 촬영지. 하회별신굿 탈춤 원형지.'}];
 var m=L.map('main-map').setView([36.543,128.509],13);
-L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap contributors',maxZoom:19}).addTo(m);
+L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{attribution:'© OpenStreetMap contributors © CARTO',maxZoom:19}).addTo(m);
 SPOTS_R.forEach(function(s){
  var isMain=(s.s==="안동 하회마을");
  L.circleMarker([s.lat,s.lon],{radius:isMain?11:8,color:'#fff',weight:2,fillColor:isMain?'#0f766e':'#8b5cf6',fillOpacity:.95}).addTo(m)

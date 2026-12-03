@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Cache-Control" content="no-cache">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <title>최저가 여행 상품 찾기 — 항공권·호텔 실시간 가격 비교</title>
 <meta name="description" content="출발지·목적지·날짜를 입력하면 실제 검색된 항공권 최저가를 가격순으로 보여줍니다. 호텔은 조건이 채워진 예약 사이트 검색으로 바로 연결됩니다. 월별 최저가 캘린더와 가격 알림도 제공.">
@@ -213,10 +214,15 @@ function gFlights(){
     const depIn=document.getElementById('f-dep').value,retIn=document.getElementById('f-ret').value;
     const aviaFor=(dep,ret)=>aviaUrl(org,pcode,dep||depIn,ret||retIn,one);
     let html='<div style="font-size:13px;color:#6b7280;margin-bottom:8px">'+esc(pl)+' ('+esc(pcode)+') · '+esc(d.note||'최근 실제 검색 운임 기준')+'</div>';
-    if(d.dateShift)html+='<div style="font-size:12.5px;color:#92400e;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:10px;margin-bottom:10px">⚠️ '+esc(d.dateShift)+'</div>';
     const directOnly=document.getElementById('f-direct').checked;
-    const prices=(d.prices||[]).filter(x=>!directOnly||x.changes===0);
-    if(prices.length){
+    const allPrices=d.prices||[];
+    const prices=allPrices.filter(x=>!directOnly||x.changes===0);
+    // 요청한 정확한 날짜의 운임이 없으면 날짜가 밀린 운임은 표시하지 않음 (월별 캘린더는 유지)
+    // - 워커가 dateShift를 반환한 경우
+    // - 날짜 지정 검색(왕복)인데 반환된 모든 운임의 출발·귀국일이 요청일과 다른 경우
+    const datedReq=(mode.value==='dates'&&!one);
+    const shifted=(!!d.dateShift)||(datedReq&&allPrices.length>0&&!allPrices.some(x=>x.depart===depIn&&x.ret===retIn));
+    if(prices.length&&!shifted){
       const low=prices[0],high=prices[prices.length-1];
       html+='<div style="background:#f0fdfa;border:1.5px solid #0f766e;border-radius:12px;padding:16px;margin-bottom:14px">'+
         '<div style="font-size:12px;font-weight:800;color:#0f766e">💰 이 조건 가격 범위</div>'+
@@ -224,13 +230,14 @@ function gFlights(){
         '<span style="font-size:26px;font-weight:900;color:#0f766e">'+won(low.price)+' ~ '+won(high.price)+'</span>'+
         '<span style="font-size:13px;color:#6b7280">최저 ~ 최고 · '+prices.length+'개 운임 · 🛫 '+esc(low.depart||'날짜없음')+(one?' · 편도':(low.ret?' → 🛬 '+esc(low.ret):' · 귀국일 미확인'))+'</span></div>'+
         '<div style="font-size:12px;color:#6b7280;margin-top:6px">'+
-        (low.changes===0?'직항':low.changes+'회 경유')+' · 비행 '+low.hours+'시간'+(low.agency?' · '+esc(low.agency):'')+'</div>'+
+        (low.changes===0?'직항':low.changes+'회 경유')+' · 총 소요 약 '+low.hours+'시간(경유·대기 포함 가능)'+(low.agency?' · '+esc(low.agency):'')+'</div>'+
         '<div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">'+
         aviaBtn(aviaFor(low.depart,low.ret),'예약·실시간 가격 확인')+
-        (d.dateShift?'<span style="font-size:11.5px;color:#92400e">위 날짜는 요청일이 아닌 가장 가까운 운임 날짜입니다</span>':'')+
         '</div></div>';
     }else{
-      html+='<div style="font-size:13px;color:#92400e;background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:12px;margin-bottom:14px">지정 조건의 운임 데이터가 없습니다. 월별 모드로 조회하거나 날짜를 바꿔보세요.</div>';
+      html+= datedReq||shifted
+        ?'<div style="font-size:13px;color:#92400e;background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:12px;margin-bottom:14px"><b>요청한 날짜의 운임 데이터가 없습니다.</b> 아래 월별 최저가 캘린더에서 다른 날짜를 확인하거나, 날짜 지정 없이 월별 모드로 조회해 보세요.</div>'
+        :'<div style="font-size:13px;color:#92400e;background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:12px;margin-bottom:14px">지정 조건의 운임 데이터가 없습니다. 월별 모드로 조회하거나 날짜를 바꿔보세요.</div>';
     }
     // 월별 캘린더
     if((d.calendar||[]).length){

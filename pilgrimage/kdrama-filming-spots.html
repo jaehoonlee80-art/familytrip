@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Cache-Control" content="no-cache">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <title>K드라마·영화 촬영지 순례 지도 — 드라마별로 모아서 1일 코스 자동 생성</title>
 <meta name="description" content="눈물의 여왕·도깨비·사랑의 불시착·호텔 델루나·이태원 클라쓰·오징어 게임 등 인기 K-드라마·영화의 실제 촬영지 30곳을 모았습니다. 장소명을 누르면 사진·운영시간·입장료·오시는 법·주차·화장실·위키백과 내용을 한 페이지에 담은 상세 페이지로 이동합니다.">
@@ -127,7 +128,7 @@ function render(){
  document.getElementById('pg-out').innerHTML=html||'<div style="color:#595959;padding:20px;text-align:center">조건에 맞는 촬영지가 없습니다.</div>';
 }
 map=L.map('pg-map').setView([36.5,127.8],7);
-L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{attribution:'© OpenStreetMap contributors © CARTO',maxZoom:19}).addTo(map);
+L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{attribution:'© OpenStreetMap contributors © CARTO',maxZoom:19}).addTo(map);
 [fr,rg,document.getElementById('pg-q')].forEach(el=>el.addEventListener('input',render));
 render();
 </script>

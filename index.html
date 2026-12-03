@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Cache-Control" content="no-cache">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <title>가족여행 가이드 | 아이와 가기 좋은 국내외 여행지 - 온 가족 여행 연구소</title>
 <meta name="description" content="아이와 함께 가도 후회 없는 여행, 직접 다녀온 가족여행 가이드">
@@ -83,7 +84,7 @@ q.addEventListener('input',function(){{var t=q.value.trim().toLowerCase();
 <div class="card-grid">
 <div class="card"><div class="body"><h3><a href="/familytrip/live/kr-cam-directory.html">📷 전국 실시간 카메라 190곳</a></h3><p>지도에서 바로 재생되는 공공기관 라이브 카메라 디렉토리</p></div></div>
 <div class="card"><div class="body"><h3><a href="/familytrip/live.html">🎥 실시간 카메라 모음</a></h3><p>공항·지역별·관광명소 공식 라이브 채널</p></div></div>
-<div class="card"><div class="body"><h3><a href="/familytrip/korea.html">🇰🇷 한국 여행 허브</a></h3><p>관광지 700+·맛집 3,500+·축제·날씨·항공편</p></div></div>
+<div class="card"><div class="body"><h3><a href="/familytrip/korea.html">🇰🇷 한국 여행 허브</a></h3><p>관광지 567곳·맛집 3,565곳·축제·날씨·항공편</p></div></div>
 <div class="card"><div class="body"><h3><a href="/familytrip/cities.html">🌍 세계 도시 100곳</a></h3><p>도시별 가이드·코스·실시간 날씨</p></div></div>
 <div class="card"><div class="body"><h3><a href="/familytrip/places.html">📍 가볼만한 곳</a></h3><p>세계 명소 지도와 상세 가이드</p></div></div>
 <div class="card"><div class="body"><h3><a href="/familytrip/tripfinder.html">🧭 내 여행 찾아줌</a></h3><p>조건에 맞는 여행지를 AI가 추천</p></div></div>
@@ -97,17 +98,46 @@ q.addEventListener('input',function(){{var t=q.value.trim().toLowerCase();
  const NLAYERS=3; // 0=서울,1=울산,2=제주(YouTube)
  let started=false,hlsLoading=false,cur=0;
  const SWITCH_MS=30000;
+ const HLS_LIB='/familytrip/lib/hls.min.js';
+ const lists=[[],[]],bad=[new Set(),new Set()],hlsI=[null,null],curl=[null,null];
  function loadHls(cb){if(window.Hls){cb();return}
-  if(hlsLoading){const t=setInterval(()=>{if(window.Hls){clearInterval(t);cb();}},200);return}hlsLoading=true;
+  if(hlsLoading){const t=setInterval(()=>{if(window.Hls){clearInterval(t);cb();}else if(t._g++>50){clearInterval(t);cb();}});t._g=0;return}hlsLoading=true;
   const s=document.createElement('script');
-  s.src='/familytrip/lib/hls.min.js';
-  s.onload=cb;s.onerror=()=>{btn&&(btn.style.display='none')};
+  s.src=HLS_LIB;
+  // lib 로드 실패해도 cb를 호출 — attach가 네이티브 HLS/YouTube 폴백을 시도
+  s.onload=cb;s.onerror=cb;
   document.head.appendChild(s);}
- function attach(v,url){
+ function killHls(i){if(hlsI[i]){try{hlsI[i].destroy();}catch(_){}hlsI[i]=null;}}
+ function ytFallback(){killHls(0);killHls(1);show(2);}
+ function nextUrl(i){
+  const c=lists[i]||[];if(!c.length)return null;
+  for(let k=0;k<c.length;k++){const u=c[(k)%c.length];if(u&&!bad[i].has(u))return u;}
+  return null;
+ }
+ function attach(v,url,i){
+  killHls(i);curl[i]=url;
+  v.dataset.ready='';
+  v.addEventListener('loadeddata',()=>{v.dataset.ready='1';},{once:true});
   // MSE(hls.js) 우선 — canPlayType('maybe')만 반환하고 실제 재생은 안 되는
   // 브라우저에서 네이티브 HLS가 실패하는 문제 방지 (Safari만 네이티브 사용)
-  if(window.Hls&&Hls.isSupported()){const h=new Hls({maxBufferLength:6});h.loadSource(url);h.attachMedia(v);v._hls=h;return;}
-  if(v.canPlayType('application/vnd.apple.mpegurl')){v.src=url;}
+  if(window.Hls&&Hls.isSupported()){
+   const h=new Hls({maxBufferLength:6});hlsI[i]=h;h.loadSource(url);h.attachMedia(v);
+   h.on(Hls.Events.ERROR,(e,d)=>{if(d&&d.fatal)fail(i);});
+   return;
+  }
+  if(v.canPlayType('application/vnd.apple.mpegurl')){
+   v.addEventListener('error',()=>fail(i),{once:true});v.src=url;v.play().catch(()=>{});return;
+  }
+  fail(i);
+ }
+ function fail(i){
+  // 현재 URL을 bad 처리하고 같은 목록의 다음 카메라로, 없으면 다른 목록, 최종 YouTube
+  if(curl[i])bad[i].add(curl[i]);
+  const u=nextUrl(i);
+  if(u){attach(vids[i],u,i);vids[i].play().catch(()=>{});return;}
+  const j=1-i;
+  if(lists[j]&&lists[j].length){bad[j].clear();const u2=nextUrl(j);if(u2){attach(vids[j],u2,j);vids[j].play().catch(()=>{});if(cur!==j)show(j);return;}}
+  ytFallback();
  }
  function show(i){
   vids.forEach((v,j)=>{v.style.opacity=(j===i)?'1':'0';
@@ -120,11 +150,11 @@ q.addEventListener('input',function(){{var t=q.value.trim().toLowerCase();
  }
  function start(){if(started)return;started=true;if(btn)btn.style.display='none';
   loadHls(()=>{
-   Promise.all(SRC.map(u=>fetch(u).then(r=>r.json()).catch(()=>[]))).then(lists=>{
-    lists.forEach((cams,i)=>{const v=vids[i];if(!v||!cams.length)return;
-     v.addEventListener('loadeddata',()=>{v.dataset.ready='1';},{once:true});
-     attach(v,cams[0].url);if(i===0)v.play().catch(()=>{});});
-    show(0);
+   Promise.all(SRC.map(u=>fetch(u).then(r=>r.json()).catch(()=>[]))).then(l=>{
+    l.forEach((cams,i)=>{lists[i]=cams.filter(c=>c&&c.url);});
+    let any=false;
+    for(let i=0;i<2;i++){const u=nextUrl(i);if(u){attach(vids[i],u,i);vids[i].play().catch(()=>{});any=true;}}
+    if(any){show(0);}else{ytFallback();}
     setInterval(()=>{for(let k=1;k<NLAYERS;k++){const nxt=(cur+k)%NLAYERS;
      if(nxt===2||vids[nxt].dataset.ready==='1'){show(nxt);break;}}},SWITCH_MS);
    });

@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Cache-Control" content="no-cache">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <title>전국 온천 지도 — 한국관광공사 등록 온천·스파 91곳</title>
 <meta name="description" content="한국관광공사 TourAPI 온천 정보 91곳. 지역별 검색, 지도 위치, 온천별 상세 정보(수질·이용 시간·입장료·가는 법).">
@@ -78,7 +79,7 @@ function render(){
 function drawMap(list){
  const el=document.getElementById('omap');
  if(!window.L){el.innerHTML='<p style="padding:16px;color:#888">지도를 불러오는 중…</p>';return;}
- if(!map){map=L.map('omap').setView([36.4,127.9],7);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap'}).addTo(map);}
+ if(!map){map=L.map('omap').setView([36.4,127.9],7);L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{maxZoom:18,attribution:'© OpenStreetMap contributors © CARTO'}).addTo(map);}
  marks.forEach(m=>map.removeLayer(m));marks=[];
  const show=list.slice(0,500);
  show.forEach(p=>{const mk=L.circleMarker([p.lat,p.lon],{radius:5,color:'#0369a1',weight:1,fillColor:'#0ea5e9',fillOpacity:.6}).addTo(map);

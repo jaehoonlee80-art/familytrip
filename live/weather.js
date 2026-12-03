@@ -5,7 +5,16 @@ const WMO={0:'맑음',1:'대체로 맑음',2:'구름 조금',3:'흐림',45:'안�
 const ICON={'맑음':'☀️','대체로 맑음':'🌤️','구름 조금':'⛅','흐림':'☁️','안개':'🌫️'};
 function icon(w){return ICON[w]||'🌦️';}
 function wd(iso){const d=new Date(iso+'T00:00:00');return (d.getMonth()+1)+'/'+d.getDate()+'('+['일','월','화','수','목','금','토'][d.getDay()]+')';}
-function jget(u,ms){const sig=(window.AbortSignal&&AbortSignal.timeout)?AbortSignal.timeout(ms||9000):undefined;return fetch(u,sig?{signal:sig}:{}).then(r=>r.json());}
+function jget(u,ms){
+ ms=ms||9000;
+ // AbortSignal.timeout 미지원 브라우저에서도 타임아웃 보장 — 무한 스피너 방지
+ if(window.AbortSignal&&AbortSignal.timeout){return fetch(u,{signal:AbortSignal.timeout(ms)}).then(r=>r.json());}
+ const ctl=(window.AbortController)?new AbortController():null;
+ return new Promise((res,rej)=>{
+  const t=setTimeout(()=>{try{ctl&&ctl.abort();}catch(e){}rej(new Error('timeout'));},ms);
+  fetch(u,ctl?{signal:ctl.signal}:{}).then(r=>r.json()).then(v=>{clearTimeout(t);res(v);},e=>{clearTimeout(t);rej(e);});
+ });
+}
 
 // 월별 평균 기후 테이블 — archive API는 응답이 커서 느릴 수 있어 별도 비동기 로드
 async function loadMonthly(el,lat,lon){
@@ -45,15 +54,20 @@ async function mount(el){
  const mid='wx-monthly-'+lat+'-'+lon;
  el.innerHTML='<div style="padding:14px;color:#999;font-size:13px">'+label+' 날씨 불러오는 중…</div>';
  try{
-  const [cur,fc,hfc]=await Promise.all([
+  // allSettled: 하나의 요청이 실패/지연돼도 나머지 데이터로 위젯을 렌더링
+  const res=await Promise.allSettled([
    jget(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,apparent_temperature,weather_code,precipitation,wind_speed_10m&timezone=auto`),
    jget(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=8`),
    jget(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&hourly=temperature_2m,weather_code,precipitation_probability&timezone=auto&forecast_days=2`)
   ]);
-  const c=cur.current,d=fc.daily;
+  const cur=res[0].status==='fulfilled'?res[0].value:null;
+  const fc=res[1].status==='fulfilled'?res[1].value:null;
+  const hfc=res[2].status==='fulfilled'?res[2].value:null;
+  if(!cur||!cur.current){el.innerHTML='<div style="padding:10px;color:#999;font-size:12px">날씨를 불러오지 못했습니다.</div>';return;}
+  const c=cur.current,d=(fc&&fc.daily)||{};
   // 시간별 예보 (앞으로 24시간)
   let hourly='';
-  if(hfc.hourly&&hfc.hourly.time){
+  if(hfc&&hfc.hourly&&hfc.hourly.time){
    const ht=hfc.hourly.time,htm=hfc.hourly.temperature_2m,hw=hfc.hourly.weather_code,hp=hfc.hourly.precipitation_probability;
    const _n=new Date(),nowH=_n.getFullYear()+'-'+String(_n.getMonth()+1).padStart(2,'0')+'-'+String(_n.getDate()).padStart(2,'0')+'T'+String(_n.getHours()).padStart(2,'0');
    let started=false,count=0;
@@ -65,9 +79,9 @@ async function mount(el){
    }
   }
   let daily='';
-  for(let i=1;i<Math.min(8,d.time.length);i++){
+  if(d.time){for(let i=1;i<Math.min(8,d.time.length);i++){
    daily+=`<div style="text-align:center;padding:8px 4px;border-left:1px solid #eee"><div style="font-size:12px;color:#888">${wd(d.time[i])}</div><div style="font-size:20px">${icon(WMO[d.weather_code[i]]||'')}</div><div style="font-size:13px;font-weight:600">${Math.round(d.temperature_2m_max[i])}°/<span style="color:#888;font-weight:400">${Math.round(d.temperature_2m_min[i])}°</span></div><div style="font-size:11px;color:#3b82f6">${d.precipitation_probability_max[i]||0}%</div></div>`;
-  }
+  }}
   el.innerHTML=`<div style="border:1px solid #e5e7eb;border-radius:12px;padding:14px 16px;background:#fff">
    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
     <div style="font-size:34px">${icon(WMO[c.weather_code]||'')}</div>
@@ -76,8 +90,7 @@ async function mount(el){
     <div style="margin-left:auto;font-size:12px;color:#999">Open-Meteo 실시간</div>
    </div>
    ${hourly?`<div style="font-size:12px;color:#888;margin-top:10px;font-weight:600">🕐 시간별 예보 (24시간)</div><div style="display:flex;overflow-x:auto;border-top:1px solid #f0f0f0;margin-top:4px;padding-top:4px">${hourly}</div>`:''}
-   <div style="font-size:12px;color:#888;margin-top:10px;font-weight:600">📆 일별 예보 (7일)</div>
-   <div style="display:flex;overflow-x:auto;border-top:1px solid #f0f0f0;margin-top:4px;padding-top:4px">${daily}</div>
+   ${daily?`<div style="font-size:12px;color:#888;margin-top:10px;font-weight:600">📆 일별 예보 (7일)</div><div style="display:flex;overflow-x:auto;border-top:1px solid #f0f0f0;margin-top:4px;padding-top:4px">${daily}</div>`:''}
    <div id="${mid}"></div>
   </div>`;
   loadMonthly(el,lat,lon); // 월별 기후 테이블은 뒤늦게 채워짐

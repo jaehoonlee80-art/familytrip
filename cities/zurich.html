@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Cache-Control" content="no-cache">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <title>취리히 여행 완벽 가이드 — 스위스 취리히(Zurich)</title>
 <meta name="description" content="취리히(Zurich) 여행 필수 정보 총정리. 5~9월이 최적기, 2~3일 코스. 주요 명소 5곳, 먹거리, 교통, 예산, 당일치기, 날씨까지 한 번에.">
@@ -97,7 +98,7 @@
 if(typeof L==='undefined'){var _d=document.getElementById('city-map');if(_d)_d.innerHTML='<div style="padding:40px;text-align:center;color:#888;font-size:13px">지도를 불러오지 못했습니다. 페이지를 새로고침(Ctrl+F5)해주세요.</div>';return}
 var MK=[{"name": "프라우미ュ스터", "lat": 47.369722222222, "lon": 8.5411111111111}, {"name": "취리히 호수", "lat": 47.2790956, "lon": 8.597868}, {"name": "취리히 동물원", "lat": 47.3869141, "lon": 8.5775992}, {"name": "취리히 서역", "lat": 47.41305561111111, "lon": 8.65638888888889}];
 var m=L.map('city-map').setView([47.3769,8.5417],12);
-L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap contributors',maxZoom:19}).addTo(m);
+L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{attribution:'© OpenStreetMap contributors © CARTO',maxZoom:19}).addTo(m);
 MK.forEach(function(s){
  L.circleMarker([s.lat,s.lon],{radius:9,color:'#fff',weight:2,fillColor:'#0f766e',fillOpacity:.95}).addTo(m)
   .bindPopup('<b>📍 '+s.name+'</b>');

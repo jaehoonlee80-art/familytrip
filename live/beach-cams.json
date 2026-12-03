@@ -238,20 +238,6 @@
   "snap": "cams/beach-62-0.jpg"
  },
  {
-  "id": "beach-62-1",
-  "code": 62,
-  "cam": 1,
-  "name": "하맹방 해변",
-  "beach": "하맹방",
-  "region": "강원특별자치도 삼척시",
-  "sido": "강원특별자치도",
-  "sigungu": "삼척시",
-  "lat": 37.394157,
-  "lon": 129.225396,
-  "src": "해양수산부 연안포털",
-  "snap": "cams/beach-62-1.jpg"
- },
- {
   "id": "beach-63-0",
   "code": 63,
   "cam": 0,

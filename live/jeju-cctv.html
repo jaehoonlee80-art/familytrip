@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Cache-Control" content="no-cache">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <title>제주도 실시간 CCTV — 39개 카메라 라이브 화면 모음</title>
 <meta name="description" content="제주공항·성산일출봉·중문해수욕장·서귀포항 등 제주 전역 공공 CCTV 39곳을 이 페이지에서 바로 실시간 재생. 바람·파도·날씨를 영상으로 확인하세요.">
@@ -56,7 +57,7 @@ function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'
 grid.innerHTML=CAMS.map(c=>
  '<div class="cam-card" id="cam-'+esc(c.slug)+'" style="display:block;background:#000;border-radius:12px;overflow:hidden;scroll-margin-top:90px">'+
  '<div style="position:relative;padding-top:56.25%;background:#111">'+
- '<img class="cam-img" data-slug="'+esc(c.slug)+'" loading="lazy" alt="'+esc(c.name)+' 실시간 CCTV 캡처" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">'+
+ '<img class="cam-img" data-slug="'+esc(c.slug)+'" loading="lazy" decoding="async" alt="'+esc(c.name)+' 실시간 CCTV 캡처" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" onerror="if(!this.dataset.e)this.dataset.e=0;this.dataset.e=+this.dataset.e+1;if(this.dataset.e<=3)setTimeout(()=>{this.src=\'https://funjeju.com/sky/cams/\'+this.dataset.slug+\'.jpg?t=\'+Date.now()},5000);else this.style.opacity=\'.25\'">'+
  '<div style="position:absolute;top:8px;left:8px;background:#0f766e;color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:10px">캡처</div>'+
  '</div>'+
  '<div style="padding:10px 12px;background:#fff"><b style="font-size:14px;color:#2b2b2b">'+esc(c.name)+'</b>'+

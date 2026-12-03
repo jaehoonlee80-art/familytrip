@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Cache-Control" content="no-cache">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <title>전국 맛집 지도 — 한국관광공사 등록 음식점 3,500+곳</title>
 <meta name="description" content="한국관광공사 TourAPI 음식점 데이터 기반 전국 등록 맛집 검색. 지역·음식 종류별 필터, 지도 위치, 전화번호 확인.">
@@ -82,7 +83,7 @@ function render(){
 function drawMap(list){
  const el=document.getElementById('rmap');
  if(!window.L){el.innerHTML='<p style="padding:16px;color:#888">지도를 불러오는 중…</p>';return;}
- if(!map){map=L.map('rmap').setView([36.3,127.9],7);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap'}).addTo(map);}
+ if(!map){map=L.map('rmap').setView([36.3,127.9],7);L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{maxZoom:18,attribution:'© OpenStreetMap contributors © CARTO'}).addTo(map);}
  marks.forEach(m=>map.removeLayer(m));marks=[];
  const show=list.slice(0,500);
  show.forEach(r=>{const m=L.circleMarker([r.lat,r.lon],{radius:4,color:'#dc2626',weight:1,fillColor:'#dc2626',fillOpacity:.5}).addTo(map);

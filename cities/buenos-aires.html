@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Cache-Control" content="no-cache">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <title>부에노스아이레스 여행 완벽 가이드 — 아르헨티나 부에노스아이레스(Buenos Aires)</title>
 <meta name="description" content="부에노스아이레스(Buenos Aires) 여행 필수 정보 총정리. 10~4월(봄~가을)이 최적기, 3~4일 코스. 주요 명소 5곳, 먹거리, 교통, 예산, 당일치기, 날씨까지 한 번에.">
@@ -97,7 +98,7 @@
 if(typeof L==='undefined'){var _d=document.getElementById('city-map');if(_d)_d.innerHTML='<div style="padding:40px;text-align:center;color:#888;font-size:13px">지도를 불러오지 못했습니다. 페이지를 새로고침(Ctrl+F5)해주세요.</div>';return}
 var MK=[{"name": "콜론 극장", "lat": -34.60108333, "lon": -58.38308333}, {"name": "레콜레타 묘지", "lat": -34.58638889, "lon": -58.39222222}, {"name": "산텔모 지구", "lat": 37.38015, "lon": -5.99373333}, {"name": "카미니토 거리", "lat": 36.915833, "lon": -4.772778}];
 var m=L.map('city-map').setView([-34.6037,-58.3816],12);
-L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap contributors',maxZoom:19}).addTo(m);
+L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{attribution:'© OpenStreetMap contributors © CARTO',maxZoom:19}).addTo(m);
 MK.forEach(function(s){
  L.circleMarker([s.lat,s.lon],{radius:9,color:'#fff',weight:2,fillColor:'#0f766e',fillOpacity:.95}).addTo(m)
   .bindPopup('<b>📍 '+s.name+'</b>');

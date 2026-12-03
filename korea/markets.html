@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Cache-Control" content="no-cache">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <title>전국 전통시장 지도 — 1,439개 시장 검색·필터</title>
 <meta name="description" content="소상공인시장진흥공단 공식 데이터 기반 전국 전통시장 1,439곳. 지도에서 위치 확인, 클릭하면 시장 상세 정보·주소·편의시설·가는 법.">
@@ -55,6 +56,7 @@
 <label style="font-size:13px;color:#666;margin-left:10px"><input type="checkbox" id="mwc"> 화장실 있음</label>
 <span id="mcount" style="font-size:13px;color:#888;margin-left:10px"></span>
 </p>
+<div id="mbanner" style="display:none;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:10px 14px;font-size:13px;color:#92400e;margin:8px 0"></div>
 <div id="mgrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin-top:12px"></div>
 
 <p><link rel="stylesheet" href="/familytrip/lib/leaflet.css"></p>
@@ -78,12 +80,15 @@ let mshown=400;
 function render(){
  const list=MK.filter(match);
  document.getElementById('mcount').textContent=list.length+'곳';
+ const bn=document.getElementById('mbanner');
+ if(bn){bn.style.display=(list.length>mshown)?'block':'none';
+  bn.innerHTML='📋 <b>'+list.length.toLocaleString()+'곳</b> 중 <b>'+Math.min(mshown,list.length).toLocaleString()+'곳</b>을 표시하고 있습니다 — 나머지는 아래 <b>더 보기</b> 버튼을 누르거나 검색·필터로 범위를 좁혀 확인하세요.';}
  document.getElementById('mgrid').innerHTML=list.slice(0,mshown).map(m=>{
   const inner='<div class="body">'
   +'<h3 style="font-size:15px">'+esc(m.n)+' <span class="badge">'+esc(m.s)+'</span></h3>'
   +'<p style="font-size:12px;color:#888;margin:2px 0">'+esc(m.t)+(m.year?' · 개설 '+esc(m.year):'')+(m.shops?' · 점포 '+esc(m.shops)+'개':'')+'</p>'
   +'<p style="font-size:13px;color:#555;margin:4px 0">📍 '+esc(m.a)+'</p>'
-  +(m.items?'<p style="font-size:12px;color:#777;margin:2px 0">취급: '+esc(m.items)+'</p>':'')
+  +(m.items&&m.items!=='-'?'<p style="font-size:12px;color:#777;margin:2px 0">취급: '+esc(m.items)+'</p>':'')
   +'<p style="font-size:12px;margin:4px 0 0;color:#0f766e">클릭하면 상세 정보 →</p>'
   +'<p style="font-size:12px;margin:4px 0 0">'
   +(m.park==='Y'?'🅿️주차 ':'')+(m.wc==='Y'?'🚻화장실 ':'')
@@ -98,7 +103,7 @@ let map=null,marks=[];
 function drawMap(list){
  const el=document.getElementById('mmap');
  if(!window.L){el.innerHTML='<p style="padding:16px;color:#888">지도를 불러오는 중…</p>';return;}
- if(!map){map=L.map('mmap').setView([36.4,127.9],7);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap'}).addTo(map);}
+ if(!map){map=L.map('mmap').setView([36.4,127.9],7);L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{maxZoom:18,attribution:'© OpenStreetMap contributors © CARTO'}).addTo(map);}
  marks.forEach(m=>map.removeLayer(m));marks=[];
  const show=list.filter(m=>m.lat!=null).slice(0,600);
  show.forEach(m=>{const mk=L.circleMarker([m.lat,m.lon],{radius:5,color:'#b45309',weight:1,fillColor:'#f59e0b',fillOpacity:.6}).addTo(map);
