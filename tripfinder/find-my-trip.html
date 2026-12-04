@@ -6,19 +6,19 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="robots" content="noindex,nofollow,noarchive">
-<title>내 여행 찾아줌 — MBTI와 조건으로 여행지 3안 추천</title>
-<meta name="description" content="여행 인원만큼 MBTI 유형을 고르고 출발 월·지역·예산을 정하면 나에게 맞는 여행지 3안을 추천합니다. 장소를 고르면 AI가 일차별 여행코스까지 짜줍니다.">
+<title>30초 가족 여행 코스 판독기 — 동행·동선·날씨로 맞춤 코스 3곳</title>
+<meta name="description" content="동행 구성·이동 범위·날씨 3가지만 고르면 유모차·주차·수유실 정보와 솔직한 단점까지 담긴 가족 여행 코스 3곳을 추천합니다. 링크를 공유하면 같은 결과가 바로 열립니다.">
 <link rel="canonical" href="https://jaehoonlee80-art.github.io/familytrip/tripfinder/find-my-trip.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="내 여행 찾아줌 — MBTI와 조건으로 여행지 3안 추천">
-<meta property="og:description" content="여행 인원만큼 MBTI 유형을 고르고 출발 월·지역·예산을 정하면 나에게 맞는 여행지 3안을 추천합니다. 장소를 고르면 AI가 일차별 여행코스까지 짜줍니다.">
+<meta property="og:title" content="30초 가족 여행 코스 판독기 — 동행·동선·날씨로 맞춤 코스 3곳">
+<meta property="og:description" content="동행 구성·이동 범위·날씨 3가지만 고르면 유모차·주차·수유실 정보와 솔직한 단점까지 담긴 가족 여행 코스 3곳을 추천합니다. 링크를 공유하면 같은 결과가 바로 열립니다.">
 <meta property="og:url" content="https://jaehoonlee80-art.github.io/familytrip/tripfinder/find-my-trip.html">
 <meta property="og:image" content="https://jaehoonlee80-art.github.io/familytrip/assets/og-main.jpg">
 <meta property="og:site_name" content="온 가족 여행 연구소">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="내 여행 찾아줌 — MBTI와 조건으로 여행지 3안 추천">
-<meta name="twitter:description" content="여행 인원만큼 MBTI 유형을 고르고 출발 월·지역·예산을 정하면 나에게 맞는 여행지 3안을 추천합니다. 장소를 고르면 AI가 일차별 여행코스까지 짜줍니다.">
+<meta name="twitter:title" content="30초 가족 여행 코스 판독기 — 동행·동선·날씨로 맞춤 코스 3곳">
+<meta name="twitter:description" content="동행 구성·이동 범위·날씨 3가지만 고르면 유모차·주차·수유실 정보와 솔직한 단점까지 담긴 가족 여행 코스 3곳을 추천합니다. 링크를 공유하면 같은 결과가 바로 열립니다.">
 <meta name="twitter:image" content="https://jaehoonlee80-art.github.io/familytrip/assets/og-main.jpg">
 <link rel="icon" href="/familytrip/assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/familytrip/assets/favicon.ico" sizes="32x32">
@@ -39,11 +39,311 @@
   </nav>
   
 </header>
-<main><div class="meta">내 여행 찾아줌 · 2026-11-25</div><h1>내 여행 찾아줌 — MBTI와 조건으로 여행지 3안 추천</h1><p>여행 <strong>인원 수만큼 각자의 MBTI 유형</strong>을 고르고, <strong>출발 월·지역·예산</strong>을 정하면 — 규칙 엔진이 50여 개 여행지를 스코어링해 <strong>3안</strong>을 추천합니다. 마음에 드는 장소를 고르면 <strong>AI가 일차별 여행코스</strong>를 짜줍니다.</p>
+<main><div class="meta">내 여행 찾아줌 · 2026-11-25</div><h1>30초 가족 여행 코스 판독기 — 동행·동선·날씨로 맞춤 코스 3곳</h1><p>동행 구성·이동 범위·날씨 <strong>3가지만 고르면</strong> — 유모차 접근성·주차·수유실 정보와 <strong>솔직한 단점</strong>까지 담긴 가족 코스 3곳을 추천합니다. 결과 링크를 복사해 가족에게 보내면 같은 화면이 그대로 열립니다.</p>
 <blockquote>
-<p>⚠️ 추천은 일반적인 정보 기준입니다. 실제 항공권·숙소 가격과 운영 여부는 방문 전 확인하세요.</p>
+<p>⚠️ 추천은 일반적인 정보 기준입니다. 실제 운영 시간·혼잡도·날씨는 방문 전 확인하세요.</p>
 </blockquote>
-<h2>여행 조건 입력</h2>
+<div class="calc-box" style="background:#fff;border:1px solid #eee;border-radius:14px;padding:20px;margin:18px 0">
+<div id="fc-steps" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px"></div>
+<div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
+<button id="fc-go" style="background:#0f766e;color:#fff;border:none;padding:13px 30px;border-radius:12px;font-size:15px;font-weight:800;cursor:pointer">🧭 코스 3곳 보기</button>
+<button id="fc-share" type="button" style="display:none;background:#fff;color:#0f766e;border:1.5px solid #0f766e;padding:13px 20px;border-radius:12px;font-size:14px;font-weight:700;cursor:pointer">🔗 이 결과 링크 복사</button>
+<span id="fc-note" style="font-size:12.5px;color:#888;align-self:center"></span>
+</div>
+<div id="fc-result" style="margin-top:18px"></div>
+</div>
+
+<script>
+// ── 30초 판독기 데이터 ─────────────────────────────────────
+// who: i=영유아(유모차) e=초등 s=부모님·3대 / rng: day=서울근교 kr=국내1박2일 abroad=해외단거리
+// wx: sun=맑음·야외 rain=비·미세먼지·더위(실내·온천)
+const FC=[
+{n:'남이섬·여주',tag:'경기 · 당일',rng:'day',who:{i:2,e:3,s:2},wx:{sun:2,rain:1},
+ spec:{st:'가능 — 평지 산책로·유모차 대여',pk:'유료 — 남이섬 주차+입장',bb:'있음 — 안내소 수유실'},
+ cons:['주말 오전 셔틀 대기 최대 40분','섬 내 이동은 도보·전동카트 — 비 오면 활동 반감'],
+ why:'메타세쿼이아 가로수와 호수 뷰 — 아이는 풀밭·자전거, 어르신은 평지 산책로라 세대 모두 만족하는 코스',
+ link:'/familytrip/korea/area-gyeonggi.html'},
+{n:'송도 트리플스트리트·국제업무지구',tag:'인천 · 당일',rng:'day',who:{i:3,e:2,s:3},wx:{sun:2,rain:1},
+ spec:{st:'가능 — 평지 산책로·유모차 대여',pk:'유료 — 주말 만차 주의',bb:'있음 — 국제도서관 수유실'},
+ cons:['주말 주차 전쟁 — 공영주차장도 만차 잦음','실내 볼거리가 적어 비 오면 약함'],
+ why:'평지 산책로와 전망대 — 유모차·어르신 모두 무리 없이 걷고, 지하철 환승으로 당일치기 동선이 깔끔',
+ link:'/familytrip/korea/area-incheon.html'},
+{n:'수원 화성 행궁·팔달문·행궁동',tag:'경기 · 당일',rng:'day',who:{i:2,e:2,s:2},wx:{sun:2,rain:1},
+ spec:{st:'가능 — 단 경사 구간 있음',pk:'유료 — 화성행궁 주차장',bb:'화장실만'},
+ cons:['행궁 언덕 구간이 많아 유모차는 경사 주의','대형 행사 주말엔 혼잡'],
+ why:'조선 행궁과 근대 골목 카페가 한 동선에 — 아이는 전통 체험, 어르신은 한옥 카페로 쉬기 좋음',
+ link:'/familytrip/korea/area-gyeonggi.html'},
+{n:'남양주 월드컵공원·난지한강공원',tag:'서울 · 당일',rng:'day',who:{i:3,e:2,s:3},wx:{sun:2,rain:0},
+ spec:{st:'가능 — 잔디광장 평지',pk:'유료 — 주변 공영주차장',bb:'화장실만'},
+ cons:['야외 위주라 비 오면 볼거리가 적음','주말 강변 주차 혼잡'],
+ why:'넓은 잔디광장과 자전거길 — 도시에서 가장 부담 없이 뛰어놀 수 있는 서울 근교 코스',
+ link:'/familytrip/korea/area-seoul.html'},
+{n:'가평·춘천 레일바이크·소양강',tag:'강원 · 당일',rng:'day',who:{i:1,e:3,s:1},wx:{sun:2,rain:0},
+ spec:{st:'부분 — 레일바이크 유모차 탑승 제한',pk:'무료 — 가평역 공영주차장',bb:'화장실만'},
+ cons:['주말 레일바이크 대기 1시간+','산악자전거 구간은 유모차·어르신 부적합'],
+ why:'아이들 체험(레일바이크)과 강변 산책을 한 번에 — 단, 대기가 길어 오전 일찍 출발 필수',
+ link:'/familytrip/korea/area-gangwon.html'},
+{n:'파주 헤이리마을·출판도시',tag:'경기 · 당일',rng:'day',who:{i:3,e:2,s:3},wx:{sun:1,rain:2},
+ spec:{st:'가능 — 평지 마을 산책로',pk:'무료 — 공영주차장',bb:'있음 — 도서관·카페'},
+ cons:['볼거리가 박물관·서점 중심이라 아이 활동량은 적음','출판도시 셔틀 대기 발생'],
+ why:'비·미세먼지에도 실내 비중이 높아 날씨 걱정 없는 당일 코스 — 어르신과 천천히 걷기 좋음',
+ link:'/familytrip/korea/area-gyeonggi.html'},
+{n:'용인 에버랜드',tag:'경기 · 당일',rng:'day',who:{i:2,e:3,s:1},wx:{sun:1,rain:2},
+ spec:{st:'부분 — 유모차 대여·대부분 평지',pk:'유료 — 테마파크 주차',bb:'있음 — 수유실 다수'},
+ cons:['입장료가 비싸고 인기 어트랙션은 주말 대기 김','단체 인파로 이동 동선 혼잡'],
+ why:'실내 어트랙션 비중이 높아 비 오는 날에도 버틸 수 있는 국내 최대 테마파크',
+ link:'/familytrip/korea/area-gyeonggi.html'},
+{n:'과천과학관·서울랜드',tag:'경기 · 당일',rng:'day',who:{i:3,e:2,s:3},wx:{sun:1,rain:2},
+ spec:{st:'가능 — 실내 전시관',pk:'무료 — 과천과학관 주차',bb:'있음'},
+ cons:['규모가 작아 반나절이면 끝남','야외 놀이공원은 비 오면 제한적'],
+ why:'실내 과학관 + 소형 놀이공원 — 미세먼지·우천일에도 아이 지루할 틈 없는 실내 비중 높은 코스',
+ link:'/familytrip/korea/area-gyeonggi.html'},
+{n:'양평 두물머리·자라섬',tag:'경기 · 당일',rng:'day',who:{i:1,e:3,s:1},wx:{sun:2,rain:0},
+ spec:{st:'어려움 — 자라섬 흙길·물놀이',pk:'무료 — 두물머리 공영주차장',bb:'화장실만'},
+ cons:['여름 물놀이 외엔 볼거리가 적음','우천·미세먼지에 취약, 대중교통 불편'],
+ why:'메타세쿼이아·물놀이·드넓은 초원 — 초등 이상 아이가 노는 데는 근교 최고지만 맑은 날 한정',
+ link:'/familytrip/korea/area-gyeonggi.html'},
+{n:'강화 평화생태공원·고인돌 유적지',tag:'인천 · 당일',rng:'day',who:{i:2,e:2,s:2},wx:{sun:1,rain:1},
+ spec:{st:'부분 — 생태공원 평지·유적지는 잔디',pk:'무료 — 생태공원 주차장',bb:'화장실만'},
+ cons:['서울에서 이동이 1.5시간+','화장실·편의시설이 적어 장시간 체류는 비추'],
+ why:'선사시대 유적과 갯벌 생태를 한 번에 — 조용해서 어르신과 대화 나누며 걷기 좋음',
+ link:'/familytrip/korea/area-incheon.html'},
+// ── 국내 1박 2일 (kr) ──
+{n:'제주 서귀포·성산',tag:'제주 · 1박2일',rng:'kr',who:{i:2,e:3,s:2},wx:{sun:2,rain:0},
+ spec:{st:'부분 — 오름·우도는 유모차 어렵',pk:'유료 — 렌터카 필수(1일 4~6만)',bb:'있음 — 리조트·해수욕장'},
+ cons:['렌터카 없이는 이동이 사실상 불가','성산일출봉·우도 등 포인트가 멀리 떨어져 동선 계획 필수'],
+ why:'에메랄드 바다와 오름 풍경 — 아이는 해변, 어르신은 성산 해안 산책로로 볼륨 있는 1박2일',
+ link:'/familytrip/itineraries/jeju-3days.html'},
+{n:'제주 협재·함덕',tag:'제주 · 1박2일',rng:'kr',who:{i:3,e:3,s:2},wx:{sun:2,rain:0},
+ spec:{st:'가능 — 해변 산책로 평지',pk:'유료 — 렌터카·해변 주차',bb:'화장실만 — 해수욕장'},
+ cons:['여름 성수기 해수욕장 혼잡','물놀이 외 실내 대안이 적음'],
+ why:'유럽 감성 해변과 카페 거리가 가까워 — 아이 물놀이 + 어른 카페 코스로 무난한 제주 첫 코스',
+ link:'/familytrip/korea/area-jeju.html'},
+{n:'부산 해운대·감천문화마을·광안리',tag:'부산 · 1박2일',rng:'kr',who:{i:2,e:3,s:2},wx:{sun:2,rain:1},
+ spec:{st:'부분 — 감천 언덕·계단',pk:'유료 — 해운대 주차 전쟁',bb:'있음 — 시장·역사관'},
+ cons:['해운대 주말 혼잡·주차난','감천마을은 언덕·계단 많아 유모차 부분 가능'],
+ why:'바다+문화마을+야경 3종 세트 — 아이는 해변, 어른은 감천 골목과 광안리 야경까지 한 번에',
+ link:'/familytrip/korea/area-busan.html'},
+{n:'경주 대릉원·불국사·첨성대',tag:'경북 · 1박2일',rng:'kr',who:{i:1,e:3,s:3},wx:{sun:2,rain:1},
+ spec:{st:'어려움 — 불국사 계단·대릉원 흙길',pk:'유료 — 대릉원 주차장',bb:'화장실만'},
+ cons:['불국사·대릉원 경사·계단 많아 유모차·거동 불편 어르신에 부담','도보 동선이 길어 하루 코스 빡빡'],
+ why:'천년 고도 신라의 정수 — 박물관·시장까지 있어 비 오면 실내 대안이 있고 어르신 발걸음도 가능',
+ link:'/familytrip/korea/area-gyeongbuk.html'},
+{n:'강릉 경포대·해동용궁사·주문진',tag:'강원 · 1박2일',rng:'kr',who:{i:2,e:2,s:2},wx:{sun:2,rain:0},
+ spec:{st:'부분 — 해안도로 이동·케이블카',pk:'유료 — 경포·주문진 주차',bb:'화장실만'},
+ cons:['해안도로 이동이 많아 비 오면 체감 추위','주문진 회센터는 계절·시간 제한 있음'],
+ why:'바다·커피거리·회센터 — 1박이면 충분한 동해안 소도시 코스, 부모님도 산책하기 편함',
+ link:'/familytrip/korea/area-gangwon.html'},
+{n:'전주 한옥마을·경기전·전동성당',tag:'전북 · 1박2일',rng:'kr',who:{i:2,e:3,s:2},wx:{sun:1,rain:1},
+ spec:{st:'어려움 — 돌길·계단·경사',pk:'유료 — 한옥마을 주차',bb:'화장실만'},
+ cons:['한옥 골목은 돌길·경사가 많아 유모차·어르신에 불리','야간엔 골목이 어두워 주의'],
+ why:'한옥+비빔밥+전통체험 — 아이 체험(한복·전통놀이)과 어른 한옥 카페가 공존하는 문화 도시',
+ link:'/familytrip/korea/area-jeonbuk.html'},
+{n:'여수 오동도·돌산케이블카·만성리',tag:'전남 · 1박2일',rng:'kr',who:{i:2,e:2,s:2},wx:{sun:2,rain:0},
+ spec:{st:'부분 — 케이블카·오동도 도보',pk:'유료 — 시내·케이블카 주차',bb:'있음 — 리조트·카페'},
+ cons:['동선이 넓어 하루에 다 돌기 빠듯','돌산케이블카는 주말 대기 김'],
+ why:'오동도의 느린 산책과 케이블카 야경 — 아이와 어른 모두 바다 보며 쉬기 좋은 1박2일',
+ link:'/familytrip/korea/area-jeonnam.html'},
+{n:'통영 동피랑벽화마을·대포항',tag:'경남 · 1박2일',rng:'kr',who:{i:1,e:3,s:1},wx:{sun:2,rain:0},
+ spec:{st:'어려움 — 언덕 마을·계단',pk:'유료 — 대포항·송도 주차',bb:'화장실만'},
+ cons:['동피랑·송도는 언덕이 많아 유모차·부모님에 부담','대중교통 접근성 낮아 렌터카 권장'],
+ why:'미륵도 뷰와 벽화 골목 — 초등 이상 아이가 사진·탐험하기 좋지만 걷는 양이 많아 체력 필요',
+ link:'/familytrip/korea/area-gyeongnam.html'},
+{n:'포항 영일대·호미곶·송도해변',tag:'경북 · 1박2일',rng:'kr',who:{i:2,e:2,s:2},wx:{sun:2,rain:0},
+ spec:{st:'가능 — 해변 평지 산책로',pk:'유료 — 해수욕장 주차',bb:'화장실만'},
+ cons:['대중교통이 불편해 렌터카 없이는 이동이 답답','여름 해수욕장 혼잡'],
+ why:'호미곶 모래시계와 해안 드라이브 — 아이는 해변, 어른은 카페와 갯벌체험으로 무난한 동해안 코스',
+ link:'/familytrip/korea/area-gyeongbuk.html'},
+{n:'속초 설악산 케이블카·아바이마을',tag:'강원 · 1박2일',rng:'kr',who:{i:1,e:3,s:1},wx:{sun:2,rain:0},
+ spec:{st:'어려움 — 케이블카 탑승 가능하나 산악',pk:'유료 — 케이블카·시내 주차',bb:'화장실만'},
+ cons:['케이블카 주말 대기·운영시간 제한','산악 날씨 변화 커 우천·강풍 시 운휴'],
+ why:'설악 케이블카 정상뷰와 동해안 — 초등 아이 트레킹 체험엔 최고지만 날씨 변수 필수 확인',
+ link:'/familytrip/korea/area-gangwon.html'},
+{n:'안동 하회마을·도산서원·석굴사',tag:'경북 · 1박2일',rng:'kr',who:{i:2,e:2,s:2},wx:{sun:1,rain:1},
+ spec:{st:'부분 — 전통마을 돌길',pk:'유료 — 하회마을 주차',bb:'화장실만'},
+ cons:['편의시설이 적어 장시간 체류엔 불편','돌길·계단 구간 있어 유모차는 부분적'],
+ why:'유네스코 하회마을과 유교 유적 — 조용하고 문화 체험이 풍부해 어르신과 역사 이야기 나누기 좋음',
+ link:'/familytrip/korea/area-gyeongbuk.html'},
+{n:'목포 근대역사관·유달산·항구',tag:'전남 · 1박2일',rng:'kr',who:{i:3,e:2,s:2},wx:{sun:1,rain:2},
+ spec:{st:'가능 — 박물관 평지',pk:'유료 — 시내 주차',bb:'있음 — 역사관'},
+ cons:['볼거리가 역사관·항구 중심이라 아이 활동량은 적음','해안 바람이 강해 체감 추움'],
+ why:'근대역사박물관과 등대 야경 — 실내 비중이 높아 비 오는 날에도 무난한 서남권 코스',
+ link:'/familytrip/korea/area-jeonnam.html'},
+{n:'울릉도 성인봉·독도 뱃길',tag:'경북 · 1박2일',rng:'kr',who:{i:1,e:3,s:0},wx:{sun:2,rain:0},
+ spec:{st:'어려움 — 성인봉 트레킹·배 이동',pk:'유료 — 섬 내 이동 수단 필요',bb:'화장실만'},
+ cons:['배 운항이 날씨에 민감하고 취소 잦음','이동 시간이 길어 1박2일엔 빡빡'],
+ why:'동해 절경과 성인봉 트레킹 — 초등 이상 체력 좋은 가족의 도전 코스, 부모님은 기행 택 권장',
+ link:'/familytrip/korea/area-gyeongbuk.html'},
+{n:'대구 수성못·근대골목·수성유원지',tag:'대구 · 1박2일',rng:'kr',who:{i:2,e:2,s:2},wx:{sun:1,rain:2},
+ spec:{st:'부분 — 골목 경사·계단',pk:'유료 — 수성유원지 주차',bb:'있음 — 박물관·카페'},
+ cons:['골목이 경사진 곳이 있어 유모차는 일부 구간만','여름 무덥고 겨울 쌀쌀'],
+ why:'수성유원지 호수 산책 + 근대골목 카페 — 실내 비중이 높아 우천·더위에도 견디기 좋은 내륙 코스',
+ link:'/familytrip/korea/area-daegu.html'},
+// ── 해외 단거리 (abroad) ──
+{n:'도쿄',tag:'일본 · 단거리',rng:'abroad',who:{i:3,e:3,s:3},wx:{sun:1,rain:2},
+ spec:{st:'가능 — 지하철·에스컬레이터 완비',pk:'유료 — 도심 고가 주차',bb:'있음 — 역·백화점'},
+ cons:['물가가 비싸고 여름 무더위·습기','인기 스팟 주말 혼잡·대기 김'],
+ why:'지하철 한 번이면 어디든 — 박물관·테마파크·쇼핑 다 되는 실내 비중 높은 최강 가족 도시',
+ link:'/familytrip/cities/tokyo.html'},
+{n:'오사카',tag:'일본 · 단거리',rng:'abroad',who:{i:3,e:3,s:2},wx:{sun:1,rain:2},
+ spec:{st:'가능 — 평지 관광·유모차 대여',pk:'유료 — 간사이 공항 리무진',bb:'있음 — 역·아쿠아시티'},
+ cons:['여름 더위가 심하고 유니버설은 입장료·대기 부담','인기 맛집 골목은 주말 혼잡'],
+ why:'유니버설스튜디오재팬 + 신세카이 먹거리 — 아이 체험과 어른 쇼핑을 한 도시에서 해결',
+ link:'/familytrip/cities/osaka.html'},
+{n:'교토 기온·아라시야마·후시미',tag:'일본 · 단거리',rng:'abroad',who:{i:2,e:3,s:2},wx:{sun:2,rain:1},
+ spec:{st:'부분 — 사찰 돌계단·경사',pk:'유료 — 시내 고가 주차',bb:'화장실만 — 사찰'},
+ cons:['기온 사찰·아라시야마 돌계단 많아 유모차·거동 불편 어르신에 부담','지하철이 없어 버스 환승 복잡'],
+ why:'일본 최다 사찰·정원 도시 — 단풍·꽃 시즌엔 절경, 실내 비중도 높아 비 오면 박물관으로 전환',
+ link:'/familytrip/cities/kyoto.html'},
+{n:'후쿠오카 하카타·이토후 온천',tag:'일본 · 단거리',rng:'abroad',who:{i:3,e:2,s:3},wx:{sun:2,rain:1},
+ spec:{st:'가능 — 평지 관광지',pk:'유료 — 공항 근접',bb:'있음 — 온천·역'},
+ cons:['볼거리가 해변·온천 중심이라 박물관 등 실내 대안 적음','대부분 관광지가 시내에서 떨어짐'],
+ why:'가성비 최고 단거리 — 공항에서 1시간 내 관광지 대부분, 온천으로 어르신 피로 풀기 좋음',
+ link:'/familytrip/cities/fukuoka.html'},
+{n:'오키나와 나하·미야코',tag:'일본 · 단거리',rng:'abroad',who:{i:2,e:3,s:2},wx:{sun:2,rain:0},
+ spec:{st:'부분 — 섬 간 이동·모노레일',pk:'유료 — 렌터카 권장',bb:'있음 — 리조트'},
+ cons:['섬 간 이동이 길고 물놀이·해변 중심','우천 시 대안이 적어 날씨 변동에 민감'],
+ why:'에메랄드 바다와 리조트 — 맑은 날 한정 최고지만, 일정 짧으면 나하 섬만 집중 권장',
+ link:'/familytrip/cities/naha.html'},
+{n:'삿포로 눈축제·오타루',tag:'일본 · 단거리',rng:'abroad',who:{i:2,e:3,s:2},wx:{sun:1,rain:1},
+ spec:{st:'가능 — 눈축제 평지 산책',pk:'유료 — 공항 근접',bb:'있음 — 겨울 도구 대여'},
+ cons:['겨울(12~2월) 한정이라 시기 제한','눈길 미끄러움·방한 대비 필수'],
+ why:'세계 최대 눈축제 + 오타루 운하 — 겨울 가족 추억 코스, 단 겨울에만 유효',
+ link:'/familytrip/cities/sapporo.html'},
+{n:'타이베이 101·야시장·박물관',tag:'대만 · 단거리',rng:'abroad',who:{i:3,e:3,s:2},wx:{sun:1,rain:2},
+ spec:{st:'가능 — 지하철 완비·유모차 대여',pk:'유료 — 도심 고가',bb:'있음 — 역·쇼핑몰'},
+ cons:['여름 우기 소나기 잦고 밤 더위','야시장 인파 많아 아이 분실 주의'],
+ why:'야시장+스카이라인+박물관 — 지하철이 편하고 물가가 낮아 가족 단거리로 가성비 좋음',
+ link:'/familytrip/cities/taipei.html'},
+{n:'홍콩 빅토리아하버·디즈니·Ngong Ping',tag:'중국 · 단거리',rng:'abroad',who:{i:2,e:3,s:2},wx:{sun:1,rain:2},
+ spec:{st:'부분 — 도보 동선 길고 경사',pk:'유료 — 도심 고가',bb:'있음 — 지하철역'},
+ cons:['여름 습열·장마철 소나기 잦음','도보 동선이 길고 언덕이 많아 유모차는 부분적'],
+ why:'하버 야경+디즈니+Ngong Ping 케이블카 — 아이 체험 볼륨은 최고지만 여름 더위가 변수',
+ link:'/familytrip/cities/hong-kong.html'},
+{n:'방콕 사원·야시장·수상시장',tag:'태국 · 단거리',rng:'abroad',who:{i:3,e:3,s:2},wx:{sun:1,rain:2},
+ spec:{st:'가능 — 저렴한 지하철·택시',pk:'유료 — 도심 주차 적음',bb:'있음 — 역·몰'},
+ cons:['연중 고온·우기 소나기','사원 방문 시 복장 규정(어깨·무릎 가림)'],
+ why:'사원+야시장+수상시장 — 아이 활동·어른 쇼핑 모두 저렴하게 해결되는 단거리 인기 코스',
+ link:'/familytrip/cities/bangkok.html'},
+{n:'다낭 미케비치·바나힐·오행산',tag:'베트남 · 단거리',rng:'abroad',who:{i:2,e:3,s:2},wx:{sun:2,rain:0},
+ spec:{st:'부분 — 바나힐 케이블카·모노레일',pk:'유료 — 리조트 주차',bb:'있음 — 리조트·시내'},
+ cons:['여름 폭염·장마철 우천','해변-시내 동선이 길어 렌터카·Grab 필요'],
+ why:'미케비치 해변+바나힐 골드교 — 가성비 리조트와 아이 체험이 공존하는 베트남 대표 코스',
+ link:'/familytrip/cities/da-nang.html'},
+{n:'호치민 박물관·벤탄시장·동커이',tag:'베트남 · 단거리',rng:'abroad',who:{i:3,e:3,s:2},wx:{sun:1,rain:2},
+ spec:{st:'가능 — 택시·Grab 저렴',pk:'유료 — 시내 주차',bb:'있음 — 역·몰'},
+ cons:['연중 고온·우기 소나기','호치민은 오토바이 소음·교통 체증'],
+ why:'전쟁박물관+야시장+동커이 섬 — 실내 비중 높고 물가가 낮아 비 오는 날에도 버티기 좋은 코스',
+ link:'/familytrip/cities/ho-chi-minh-city.html'},
+{n:'하노이 구시가지·문묘·하롱베이 근교',tag:'베트남 · 단거리',rng:'abroad',who:{i:2,e:2,s:2},wx:{sun:1,rain:2},
+ spec:{st:'부분 — 구시가지 골목',pk:'무료~유료 — 구시가지 주차 적음',bb:'있음 — 호텔·카페'},
+ cons:['하롱베이 등 근교 동선이 멀어 1박2일엔 빠듯','골목 보행 시 오토바이 주의'],
+ why:'구시가지 골목+문묘+호안끼엠 호수 — 문화 체험 밀도가 높고 물가가 저렴한 베트남 북부 코스',
+ link:'/familytrip/cities/hanoi.html'},
+{n:'발리 우붓 테라스논·사원·요가리조트',tag:'인도네시아 · 단거리',rng:'abroad',who:{i:2,e:2,s:3},wx:{sun:2,rain:1},
+ spec:{st:'부분 — 사원 계단·논길',pk:'유료 — 리조트 주차',bb:'있음 — 리조트'},
+ cons:['섬 전체 이동이 길고 사원 복장 규정','우기엔 소나기 잦아 야외 일정 변동'],
+ why:'울루와뚜·띠르따엠 논 테라스+사원 — 어른은 요가·스파, 아이는 논밭 산책으로 모두 만족',
+ link:'/familytrip/cities/bali.html'}
+];
+const FC_WHO={infant:'영유아(유모차)',elementary:'초등학생',senior:'부모님·3대'};
+const FC_RANGE={day:'서울 근교 당일',kr:'국내 1박 2일',abroad:'해외 단거리(일본·동남아)'};
+const FC_WX={sunny:'맑음 — 야외 위주',rain:'비·미세먼지·더위 — 실내·온천'};
+const FC_SEL={who:null,range:null,weather:null};
+const FC_STEPS=[
+ {key:'who',label:'1. 동행 구성',opts:[['infant','👶 영유아 (유모차 필수)'],['elementary','🧒 초등학생 (체험·활동)'],['senior','👴 부모님·3대 (걷기 부담 최소)']]},
+ {key:'range',label:'2. 이동 범위·시간',opts:[['day','🚗 서울 근교 당일'],['kr','🏠 국내 1박 2일 (제주·부산 등)'],['abroad','✈️ 해외 단거리 (일본·동남아)']]},
+ {key:'weather',label:'3. 날씨·컨디션',opts:[['sunny','☀️ 맑음 (야외 위주)'],['rain','🌧️ 비·미세먼지·더위 (실내·온천)']]}
+];
+const stepsBox=document.getElementById('fc-steps');
+FC_STEPS.forEach(st=>{
+ const w=document.createElement('div');
+ w.innerHTML='<div style="font-size:12.5px;font-weight:800;color:#334155;margin-bottom:8px">'+st.label+'</div>'
+  +'<div style="display:flex;flex-direction:column;gap:6px">'
+  +st.opts.map(o=>'<button type="button" class="fc-chip" data-k="'+st.key+'" data-v="'+o[0]+'" style="text-align:left;padding:10px 12px;border:1.5px solid #e5e7eb;border-radius:10px;background:#fff;font-size:13.5px;cursor:pointer;color:#374151">'+o[1]+'</button>').join('')
+  +'</div>';
+ stepsBox.appendChild(w);
+});
+stepsBox.querySelectorAll('.fc-chip').forEach(b=>b.addEventListener('click',()=>{
+ FC_SEL[b.dataset.k]=b.dataset.v;
+ stepsBox.querySelectorAll('.fc-chip[data-k="'+b.dataset.k+'"]').forEach(x=>{
+  const on=x.dataset.v===b.dataset.v;
+  x.style.borderColor=on?'#0f766e':'#e5e7eb';x.style.background=on?'#f0fdfa':'#fff';x.style.fontWeight=on?'800':'400';
+ });
+}));
+function fcScore(c){
+ let s=0;
+ if(FC_SEL.who)s+=c.who[{infant:'i',elementary:'e',senior:'s'}[FC_SEL.who]]*10;
+ else s+=8;
+ if(FC_SEL.weather)s+=c.wx[FC_SEL.weather==='sunny'?'sun':'rain']*6;
+ return s;
+}
+function fcRun(){
+ if(!FC_SEL.range){document.getElementById('fc-note').textContent='이동 범위를 먼저 선택하세요.';return;}
+ if(!FC_SEL.weather){document.getElementById('fc-note').textContent='날씨·컨디션을 먼저 선택하세요.';return;}
+ const wk=FC_SEL.who?{infant:'i',elementary:'e',senior:'s'}[FC_SEL.who]:null;
+ let pool=FC.filter(c=>c.rng===FC_SEL.range);
+ // 동행 조건 하드 필터: 유모차 어려움은 영유아 추천에서 제외, 부모님에게 트레킹급은 감점 대신 제외는 안 함(점수로 처리)
+ if(wk==='i')pool=pool.filter(c=>c.spec.st.indexOf('어려움')<0);
+ let ranked=pool.map(c=>({c,s:fcScore(c)})).sort((a,b)=>b.s-a.s);
+ let picks=ranked.slice(0,3).map(x=>x.c);
+ // 부족하면 필터 완화해 채움
+ if(picks.length<3){ranked=FC.filter(c=>c.rng===FC_SEL.range).map(c=>({c,s:fcScore(c)})).sort((a,b)=>b.s-a.s);picks=ranked.slice(0,3).map(x=>x.c);}
+ const badge=['🥇 1안','🥈 2안','🥉 3안'];
+ let html='<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px">'
+  +'<span style="font-size:12px;background:#f1f5f9;color:#475569;padding:4px 10px;border-radius:12px;font-weight:700">'+(FC_SEL.who?FC_WHO[FC_SEL.who]:'동행 전체')+'</span>'
+  +'<span style="font-size:12px;background:#f1f5f9;color:#475569;padding:4px 10px;border-radius:12px;font-weight:700">'+FC_RANGE[FC_SEL.range]+'</span>'
+  +'<span style="font-size:12px;background:#f1f5f9;color:#475569;padding:4px 10px;border-radius:12px;font-weight:700">'+FC_WX[FC_SEL.weather]+'</span></div>'
+  +'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px">';
+ picks.forEach((c,i)=>{
+  html+='<div style="background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:18px;box-shadow:0 2px 8px rgba(0,0,0,.04)">'
+   +'<div style="font-size:12.5px;font-weight:800;color:#0f766e;margin-bottom:4px">'+badge[i]+' · '+c.tag+'</div>'
+   +'<div style="font-size:18px;font-weight:800;color:#111;margin-bottom:8px">'+c.n+'</div>'
+   +'<div style="font-size:13px;color:#444;line-height:1.7;margin-bottom:10px">'+c.why+'</div>'
+   +'<div style="font-size:12.5px;color:#334155;line-height:1.9;background:#f8fafc;border-radius:10px;padding:11px 13px;margin-bottom:10px">'
+   +'<b>🧒 유모차</b> — '+c.spec.st+'<br><b>🅿️ 주차</b> — '+c.spec.pk+'<br><b>🚻 수유실·화장실</b> — '+c.spec.bb+'</div>'
+   +'<div style="font-size:12.5px;color:#7f1d1d;line-height:1.7;background:#fef2f2;border-radius:10px;padding:10px 12px;margin-bottom:12px">'
+   +'<b>⚠️ 솔직한 단점</b><br>· '+c.cons.join('<br>· ')+'</div>'
+   +'<div style="display:flex;gap:8px;flex-wrap:wrap">'
+   +'<a href="'+c.link+'" style="flex:1;min-width:130px;text-align:center;background:#0f766e;color:#fff;padding:10px;border-radius:10px;font-size:13px;font-weight:700;text-decoration:none">📖 지역 상세 페이지 →</a>'
+   +'<a href="/familytrip/tripfinder/best-price.html" style="flex:1;min-width:130px;text-align:center;background:#fff;border:1.5px solid #0f766e;color:#0f766e;padding:10px;border-radius:10px;font-size:13px;font-weight:700;text-decoration:none">🏨 숙소 최저가 비교 →</a>'
+   +'</div></div>';
+ });
+ html+='</div>';
+ document.getElementById('fc-result').innerHTML=html;
+ document.getElementById('fc-share').style.display='inline-block';
+ // URL 파라미터 저장 + 공유 링크
+ const q=new URLSearchParams();
+ if(FC_SEL.who)q.set('who',FC_SEL.who);q.set('range',FC_SEL.range);q.set('weather',FC_SEL.weather);
+ try{history.replaceState(null,'',location.pathname+'?'+q.toString());}catch(e){}
+ document.getElementById('fc-note').textContent='결과가 '+FC_RANGE[FC_SEL.range]+' · '+FC_WX[FC_SEL.weather]+' 조건으로 맞춰졌습니다. 링크를 복사해 가족과 공유하세요.';
+}
+document.getElementById('fc-go').addEventListener('click',fcRun);
+document.getElementById('fc-share').addEventListener('click',async()=>{
+ const u=location.href;
+ try{await navigator.clipboard.writeText(u);document.getElementById('fc-note').textContent='링크를 복사했습니다 — 가족에게 보내면 같은 결과가 열립니다.';}
+ catch(e){prompt('이 링크를 복사하세요:',u);}
+});
+// URL 파라미터 복원 — 링크 공유 시 같은 결과 재현
+(function(){
+ const q=new URLSearchParams(location.search);
+ const w=q.get('who'),r=q.get('range'),x=q.get('weather');
+ const wrev={infant:'infant',elementary:'elementary',senior:'senior'};
+ if(w&&FC_WHO[w])FC_SEL.who=w;
+ if(r&&FC_RANGE[r])FC_SEL.range=r;
+ if(x&&FC_WX[x])FC_SEL.weather=x;
+ if(FC_SEL.who||FC_SEL.range||FC_SEL.weather){
+  stepsBox.querySelectorAll('.fc-chip').forEach(b=>{
+   const on=b.dataset.v===(FC_SEL[b.dataset.k]||'');
+   if(on){b.style.borderColor='#0f766e';b.style.background='#f0fdfa';b.style.fontWeight='800';}
+  });
+  if(FC_SEL.who&&FC_SEL.range&&FC_SEL.weather)fcRun();
+ }
+})();
+</script>
+
+<h2>더 자세한 맞춤 추천 — 인원·MBTI·예산</h2>
+<p>여행 <strong>인원 수만큼 각자의 MBTI 유형</strong>을 고르고, <strong>출발 월·지역·예산</strong>을 정하면 — 규칙 엔진이 50여 개 여행지를 스코어링해 <strong>3안</strong>을 추천합니다. 마음에 드는 장소를 고르면 <strong>AI가 일차별 여행코스</strong>를 짜줍니다.</p>
 <div class="calc-box" style="background:#fff;border:1px solid #eee;border-radius:14px;padding:20px;margin:18px 0">
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:16px">
 <div><label style="font-size:12px;font-weight:700;color:#4b5563">여행 인원</label><input id="p-pax" type="number" min="1" max="8" value="2" style="width:100%;margin-top:5px;padding:10px;border:1px solid #d1d5db;border-radius:8px;font-size:14px;box-sizing:border-box"></div>

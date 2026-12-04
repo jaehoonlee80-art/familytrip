@@ -56,7 +56,7 @@ q.addEventListener('input',function(){{var t=q.value.trim().toLowerCase();
    var f=9;if(ti.indexOf(k)>=0)f=ti.indexOf(k)===0?0:1;else if(ci.indexOf(k)>=0||di.indexOf(k)>=0)f=2;
    if(f===9){{ok=false;break;}}score=Math.min(score,f);}}
   if(ok)scored.push([score,i,x]);}}
- scored.sort(function(a,b){{return a[0]-b[0]||a[1]-b[1]}});
+ scored.sort(function(a,b){{var wa=(a[2].w||0)*0.45,wb=(b[2].w||0)*0.45;return (a[0]-wa)-(b[0]-wb)||a[1]-b[1];}});
  var hits=scored.slice(0,12).map(function(s){{return s[2]}});
  var dst=(window.DESTS||[]).filter(function(d){{var hay=(d.ko+' '+d.en+' '+(d.aliases||[]).join(' ')).toLowerCase();return toks.every(function(k){{return hay.indexOf(k)>=0;}});}}).slice(0,3);
  var dh='';
@@ -104,7 +104,65 @@ q.addEventListener('input',function(){{var t=q.value.trim().toLowerCase();
 .krdir-hero .tx p{margin:3px 0 0;font-size:12.5px;color:rgba(255,255,255,.85)}
 .krdir-hero .go{margin-left:auto;font-size:13px;font-weight:700;white-space:nowrap}
 @media(max-width:560px){.krdir-hero{flex-wrap:wrap}.krdir-hero .go{margin-left:0}}
-</style><section class="lx-sec" style="margin-top:16px"><h2>📷 한국 공공 카메라 디렉토리 <span class="sub">공공기관 카메라 190곳 — 지도에서 점을 클릭하면 실시간 화면</span><a href="/familytrip/live/kr-cam-directory.html" style="font-size:12px;color:#0f766e;font-weight:700;white-space:nowrap">전체 화면 ↗</a></h2><iframe id="krdir-frame" src="/familytrip/live/kr-cam-directory.html?embed=1" loading="lazy" style="width:100%;height:78vh;min-height:520px;border:1px solid #e5e0d8;border-radius:14px;background:#fff"></iframe></section><script>(function(){var f=document.getElementById("krdir-frame");if(!f)return;var done=0,t=null;function tidy(){try{var d=f.contentDocument;if(!d||!d.body)return;d.querySelectorAll("header,footer,nav,#google_translate_element").forEach(function(e){e.style.display="none";});var om=d.querySelector("main");if(om){om.querySelectorAll(":scope>.meta,:scope>h1,:scope>.page-foot").forEach(function(e){e.style.display="none";});om.style.padding="8px";om.style.maxWidth="none";}// iframe 안 Leaflet 지도가 0크기로 초기화돼 회색으로 보이는 문제 방지
+</style><style>
+.sig-board{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:4px 0 14px}
+.sig-card{background:#fff;border:1px solid #e5e0d8;border-radius:14px;overflow:hidden;text-decoration:none;color:inherit;transition:transform .15s,box-shadow .15s}
+.sig-card:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(15,118,110,.14)}
+.sig-card .ph{position:relative;aspect-ratio:16/9;background:#e5e7eb}
+.sig-card .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sig-card .badge{position:absolute;top:8px;left:8px;border-radius:20px;padding:3px 10px;font-size:11.5px;font-weight:800;color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.sig-card .info{padding:10px 12px}
+.sig-card .rgn{font-size:14px;font-weight:800;color:#1f2937}
+.sig-card .wx{font-size:12px;color:#595959;margin-top:4px;line-height:1.6}
+.sig-card .fl{font-size:11.5px;color:#6b7280;margin-top:2px}
+@media(max-width:900px){.sig-board{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.sig-board{grid-template-columns:1fr}}
+</style>
+<section class="lx-sec"><h2>🚦 지금 갈 만한 곳? <span class="sub">지역별 날씨·항공·CCTV 스냅샷으로 실시간 추천</span></h2>
+<div class="sig-board" id="sig-board">
+<a class="sig-card" href="/familytrip/live/jeju-cctv.html" data-lat="33.46" data-lon="126.94" data-apts="CJU" data-snap="cams/kr-jd-2.jpg" data-name="제주 애월·성산"><div class="ph"><img src="/familytrip/live/cams/kr-jd-2.jpg?t=0" alt="제주 애월·성산 실시간 카메라" loading="lazy"><span class="badge" style="background:#9ca3af">확인 중…</span></div><div class="info"><div class="rgn">제주 애월·성산</div><div class="wx">날씨 불러오는 중…</div><div class="fl">항공편 확인 중…</div></div></a><a class="sig-card" href="/familytrip/live/seoul-cctv.html" data-lat="37.53" data-lon="126.97" data-apts="GMP,ICN" data-snap="cams/kr-sel-42.jpg" data-name="서울 한강·도심"><div class="ph"><img src="/familytrip/live/cams/kr-sel-42.jpg?t=0" alt="서울 한강·도심 실시간 카메라" loading="lazy"><span class="badge" style="background:#9ca3af">확인 중…</span></div><div class="info"><div class="rgn">서울 한강·도심</div><div class="wx">날씨 불러오는 중…</div><div class="fl">항공편 확인 중…</div></div></a><a class="sig-card" href="/familytrip/live/beach-cams.html" data-lat="35.16" data-lon="129.16" data-apts="PUS" data-snap="cams/beach-81-0.jpg" data-name="부산 해운대"><div class="ph"><img src="/familytrip/live/cams/beach-81-0.jpg?t=0" alt="부산 해운대 실시간 카메라" loading="lazy"><span class="badge" style="background:#9ca3af">확인 중…</span></div><div class="info"><div class="rgn">부산 해운대</div><div class="wx">날씨 불러오는 중…</div><div class="fl">항공편 확인 중…</div></div></a><a class="sig-card" href="/familytrip/live/beach-cams.html" data-lat="37.75" data-lon="128.88" data-apts="WJU" data-snap="cams/beach-52-0.jpg" data-name="강릉·속초"><div class="ph"><img src="/familytrip/live/cams/beach-52-0.jpg?t=0" alt="강릉·속초 실시간 카메라" loading="lazy"><span class="badge" style="background:#9ca3af">확인 중…</span></div><div class="info"><div class="rgn">강릉·속초</div><div class="wx">날씨 불러오는 중…</div><div class="fl">항공편 확인 중…</div></div></a></div></section>
+<script>(function(){
+var WMO={0:'맑음',1:'대체로 맑음',2:'구름 조금',3:'흐림',45:'안개',48:'안개',61:'비',63:'비',65:'폭우',71:'눈',73:'눈',75:'폭설',80:'소나기',81:'소나기',82:'폭우',95:'뇌우'};
+var FL=null;
+function apis(){return FL?FL.items:null;}
+function flights(apts){
+ if(!apis())return null;
+ var bad=0,tot=0;
+ apis().forEach(function(x){if(apts.indexOf(x.apt)<0)return;tot++;if(x.rmk==='지연'||x.rmk.indexOf('결항')>=0)bad++;});
+ return {bad:bad,tot:tot};
+}
+function verdict(rain,wind,f){
+ if(rain>1||wind>35||(f&&f.bad>=3))return ['실내 추천','#dc2626'];
+ if(rain>0.1||wind>25||(f&&f.bad>0))return ['주의','#d97706'];
+ return ['쾌적','#059669'];
+}
+function paint(card){
+ var rain=+card.dataset.rain||0,wind=+card.dataset.wind||0,f=card._f;
+ var v=verdict(rain,wind,f),b=card.querySelector('.badge');
+ b.textContent=v[0];b.style.background=v[1];
+ var w=card.querySelector('.wx'),fl=card.querySelector('.fl');
+ w.textContent='🌡 '+(+card.dataset.temp).toFixed(0)+'°C · '+card.dataset.wtext+(rain>0?' · 🌧 '+rain.toFixed(1)+'mm':'')+' · 바람 '+wind.toFixed(0)+'m/s';
+ fl.textContent=f?(f.tot?('✈ 오늘 '+f.tot+'편 중 지연·결항 '+f.bad+'편'):('✈ 오늘 운항편 없음')):'✈ 항공 정보 없음';
+}
+function refresh(){
+ fetch('/familytrip/korea/flights.json').then(function(r){return r.json();}).then(function(j){FL=j;}).catch(function(){}).then(function(){
+  document.querySelectorAll('#sig-board .sig-card').forEach(function(card){
+   card._f=flights(card.dataset.apts.split(','));
+   if(card.dataset.temp!==undefined){paint(card);return;}
+   fetch('https://api.open-meteo.com/v1/forecast?latitude='+card.dataset.lat+'&longitude='+card.dataset.lon+'&current=temperature_2m,weather_code,precipitation,wind_speed_10m&timezone=Asia%2FSeoul')
+    .then(function(r){return r.json();}).then(function(j){
+     var c=j.current;
+     card.dataset.temp=c.temperature_2m;card.dataset.rain=c.precipitation;card.dataset.wind=c.wind_speed_10m;
+     card.dataset.wtext=WMO[c.weather_code]||'날씨';
+     paint(card);
+    }).catch(function(){card.querySelector('.badge').textContent='정보 없음';card.querySelector('.badge').style.background='#6b7280';card.querySelector('.wx').textContent='날씨 API 연결 실패';});
+  });
+  document.querySelectorAll('#sig-board .sig-card .ph img').forEach(function(i){i.src=i.getAttribute('data-src')||i.src;i.src=i.src.split('?')[0]+'?t='+Date.now();});
+ });
+}
+refresh();
+setInterval(refresh,300000);
+})();</script><section class="lx-sec" style="margin-top:16px"><h2>📷 한국 공공 카메라 디렉토리 <span class="sub">공공기관 카메라 190곳 — 지도에서 점을 클릭하면 실시간 화면</span><a href="/familytrip/live/kr-cam-directory.html" style="font-size:12px;color:#0f766e;font-weight:700;white-space:nowrap">전체 화면 ↗</a></h2><iframe id="krdir-frame" src="/familytrip/live/kr-cam-directory.html?embed=1" loading="lazy" style="width:100%;height:78vh;min-height:520px;border:1px solid #e5e0d8;border-radius:14px;background:#fff"></iframe></section><script>(function(){var f=document.getElementById("krdir-frame");if(!f)return;var done=0,t=null;function tidy(){try{var d=f.contentDocument;if(!d||!d.body)return;d.querySelectorAll("header,footer,nav,#google_translate_element").forEach(function(e){e.style.display="none";});var om=d.querySelector("main");if(om){om.querySelectorAll(":scope>.meta,:scope>h1,:scope>.page-foot").forEach(function(e){e.style.display="none";});om.style.padding="8px";om.style.maxWidth="none";}// iframe 안 Leaflet 지도가 0크기로 초기화돼 회색으로 보이는 문제 방지
 try{var M=f.contentWindow.MAP;if(M&&M.invalidateSize)M.invalidateSize();}catch(e){}if(++done>12&&t)clearInterval(t);}catch(e){}}t=setInterval(tidy,1500);f.addEventListener("load",tidy);tidy();setTimeout(tidy,800);setTimeout(tidy,3000);})();</script><section class="lx-sec"><div class="lx-row"><a class="lx-chip" href="/familytrip/live/cctv-map.html" title="전국 CCTV 지도 — 한국 공공 카메라 800+ 실시간 위치 검색"><span>🗺️</span>전국 지도</a><a class="lx-chip" href="/familytrip/live/korea-cctv.html" title="대한민국 실시간 카메라"><span>🗺️</span>대한민국 카메라</a><a class="lx-chip" href="/familytrip/live/airport-port-cctv.html" title="공항·항만 실시간 CCTV — 인천공항·인천항 라이브"><span>🛫</span>공항·항만</a><a class="lx-chip" href="/familytrip/live/seoul-cctv.html" title="서울 실시간 CCTV — 명소·교차로 113개 라이브"><span>🏙️</span>서울</a><a class="lx-chip" href="/familytrip/live/gyeonggi-cctv.html" title="경기도 실시간 CCTV — 인천공항·관광지 72개 라이브"><span>🏙️</span>경기도</a><a class="lx-chip" href="/familytrip/live/incheon-cctv.html" title="인천 실시간 CCTV — 송도·공항·항만 61개"><span>🏙️</span>인천</a><a class="lx-chip" href="/familytrip/live/daegu-cctv.html" title="대구 실시간 CCTV — 전역 186개 라이브"><span>🏙️</span>대구</a><a class="lx-chip" href="/familytrip/live/ulsan-cctv.html" title="울산 실시간 CCTV — 전 구 232개 라이브"><span>🏙️</span>울산</a><a class="lx-chip" href="/familytrip/live/jeju-cctv.html" title="제주도 실시간 CCTV — 39개 카메라 라이브 화면 모음"><span>🏙️</span>제주도</a><a class="lx-chip" href="/familytrip/live/tourist-live.html" title="실시간 관광명소 CCTV — 전국 명소 53곳 라이브 화면"><span>🎥</span>관광명소</a></div></section>
 </main>
 <footer>

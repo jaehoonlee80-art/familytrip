@@ -43,6 +43,12 @@
 <blockquote>
 <p>💡 <strong>공항→시내</strong>: 간사이공항은 특급 하루카(약 70분, 3,500엔)로 난바/우메다 직행. 오사카역에서 지하철로 교토 이동(약 30분).</p>
 </blockquote>
+<div class="itin-tools" style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0">
+<button onclick="navigator.clipboard&&navigator.clipboard.writeText(location.href).then(()=>{this.textContent='✅ 복사됨!'},()=>prompt('아래 링크를 복사하세요',location.href))" style="background:#0f766e;color:#fff;border:0;padding:9px 14px;border-radius:8px;font-weight:700;font-size:13px;cursor:pointer">📋 일정 링크 복사</button>
+<button onclick="window.print()" style="background:#fff;border:1px solid #0f766e;color:#0f766e;padding:9px 14px;border-radius:8px;font-weight:700;font-size:13px;cursor:pointer">🖨️ 인쇄·저장</button>
+</div>
+<style>@media print{header,footer,nav,.itin-tools{display:none!important}}</style>
+
 <h2>DAY 1 — 오사카 도착 + 난바·도톤보리</h2>
 <p><strong>테마</strong>: 오사카의 심장 — 먹거리와 번화가.</p>
 <table>

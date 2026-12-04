@@ -39,7 +39,7 @@
   </nav>
   
 </header>
-<main><div class="meta">한국 여행 · 2026-11-24</div><h1>실시간 항공편 운항정보 — 출발·도착·지연·결항 조회</h1><p>한국공항공사 <strong>실시간 항공운항 정보</strong> API로 수집한 전국 공항의 출발·도착 항공편입니다. 공항·구분·상태로 필터링하고, 지연·결항·탑승구 변경 여부를 바로 볼 수 있습니다. 데이터는 15분마다 자동 갱신됩니다.</p>
+<main><div class="meta">한국 여행 · 2026-11-24</div><h1>실시간 항공편 운항정보 — 출발·도착·지연·결항 조회</h1><p>한국공항공사 <strong>실시간 항공운항 정보</strong> API로 수집한 전국 공항의 출발·도착 항공편입니다. 공항·구분·상태로 필터링하고, 지연·결항·탑승구 변경 여부를 바로 볼 수 있습니다. 아래 '데이터 갱신' 시각(KST) 기준으로 확인하세요.</p>
 <blockquote>
 <p>⚠️ 인천국제공항은 한국공항공사 관할이 아니라 이 데이터에 포함되지 않을 수 있습니다. 실시간 정보는 각 공항 공식 앱·홈페이지와 항공사 안내를 함께 보는 것이 좋습니다.</p>
 </blockquote>
@@ -94,7 +94,8 @@ function paint(){
  // 정렬: 상태 긴급도 → 시간
  const pri={'사전결항':0,'지연':1,'탑승구 변경':2,'마감예정':3,'탑승중':4,'수속중':5,'탑승장 입장':6,'':7,'출발':8,'도착':8,'착륙':8};
  list.sort((a,b)=>(pri[a.rmk]??7)-(pri[b.rmk]??7)||((a.etd||a.std||'')>(b.etd||b.std||'')?1:-1));
- document.getElementById('f-ts').textContent='데이터 갱신: '+(DATA.ts||'').replace('T',' ').slice(0,16)+' UTC · '+DATA.count+'편';
+ let kst='—';try{kst=new Date(DATA.ts).toLocaleString('ko-KR',{timeZone:'Asia/Seoul',hour12:false}).replace(/\. /g,'-').replace(/\.$/,'');}catch(e){}
+ document.getElementById('f-ts').textContent='데이터 갱신: '+kst+' KST · '+DATA.count+'편';
  const alerts=list.filter(i=>['지연','사전결항','탑승구 변경'].includes(i.rmk));
  document.getElementById('f-alerts').innerHTML=alerts.length?'<div style="background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:12px 16px;margin-bottom:10px"><b style="color:#b91c1c">⚠️ 주의 필요 '+alerts.length+'편</b><div style="font-size:13px;color:#7f1d1d;margin-top:4px">'+alerts.slice(0,8).map(i=>esc(i.f)+' '+esc(i.al)+' ('+esc(i.rmk)+')').join(' · ')+(alerts.length>8?' 외 '+(alerts.length-8)+'편':'')+'</div></div>':'';
  document.getElementById('f-empty').style.display=list.length?'none':'block';

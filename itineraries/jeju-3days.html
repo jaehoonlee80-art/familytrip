@@ -43,6 +43,12 @@
 <blockquote>
 <p>💡 <strong>출발 전 확인</strong>: <a href="/familytrip/live/jeju-cctv.html">제주 실시간 CCTV</a>에서 성산·중문·제주공항 등 40개 지점의 현재 화면을 확인하세요. 날씨는 <a href="/familytrip/tools/travel-weather.html">여행지 실시간 날씨</a>에서.</p>
 </blockquote>
+<div class="itin-tools" style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0">
+<button onclick="navigator.clipboard&&navigator.clipboard.writeText(location.href).then(()=>{this.textContent='✅ 복사됨!'},()=>prompt('아래 링크를 복사하세요',location.href))" style="background:#0f766e;color:#fff;border:0;padding:9px 14px;border-radius:8px;font-weight:700;font-size:13px;cursor:pointer">📋 일정 링크 복사</button>
+<button onclick="window.print()" style="background:#fff;border:1px solid #0f766e;color:#0f766e;padding:9px 14px;border-radius:8px;font-weight:700;font-size:13px;cursor:pointer">🖨️ 인쇄·저장</button>
+</div>
+<style>@media print{header,footer,nav,.itin-tools{display:none!important}}</style>
+
 <h2>DAY 1 — 서부: 협재·함덕 해변 + 카페 거리</h2>
 <p><strong>테마</strong>: 서쪽 해변과 카페 — 편안한 첫날.</p>
 <table>

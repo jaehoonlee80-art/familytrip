@@ -256,21 +256,26 @@ snapWall('wall-port','port-cams.json');
 fetch('kbs-cams.json').then(r=>r.json()).then(cams=>{
  function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
  const wall=document.getElementById('kbs-wall');
- wall.innerHTML=cams.map(c=>'<div class="kbs-card" data-api="'+esc(c.api)+'"><div class="ph" style="position:relative;padding-top:56.25%;cursor:pointer"><video muted playsinline autoplay style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video><div class="off" style="position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.55);color:#fff;font-size:12px;text-align:center;padding:8px">송출 준비 중…</div><span style="position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.7);color:#fff;font-size:12px;padding:3px 8px;border-radius:6px">'+esc(c.name)+' · '+esc(c.region)+'</span></div></div>').join('');
+ wall.innerHTML=cams.map(c=>'<div class="kbs-card" data-api="'+esc(c.api)+'" data-img="'+esc(c.img||'')+'"><div class="ph" style="position:relative;padding-top:56.25%;cursor:pointer"><video muted playsinline autoplay style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video><img class="snap" alt="'+esc(c.name)+'" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none"><div class="off" style="position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.55);color:#fff;font-size:12px;text-align:center;padding:8px">송출 준비 중…</div><span style="position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.7);color:#fff;font-size:12px;padding:3px 8px;border-radius:6px">'+esc(c.name)+' · '+esc(c.region)+'</span></div></div>').join('');
  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){start(e.target);io.unobserve(e.target);}})},{rootMargin:'200px'});
  document.querySelectorAll('.kbs-card').forEach(d=>io.observe(d));
  const PROXY='https://jeju-cctv-proxy.jaehoonlee80.workers.dev/?url=';
+ function fail(card,msg){
+  const img=card.querySelector('.snap'),v=card.querySelector('video'),off=card.querySelector('.off');
+  if(card.dataset.img){v.style.display='none';img.style.display='block';img.src=card.dataset.img;off.textContent='일시 중단 — 최신 스냅샷';off.style.display='flex';setTimeout(()=>{off.style.display='none';},4000);return;}
+  off.style.display='flex';off.textContent=msg||'송출 준비 중…';
+ }
  function start(card){
   const v=card.querySelector('video'),off=card.querySelector('.off');
   card.querySelector('.ph').addEventListener('click',()=>{v.muted=!v.muted;});
   fetch(PROXY+encodeURIComponent(card.dataset.api)).then(r=>r.text()).then(pl=>{
    const url=(pl||'').trim();
-   if(!url||!url.includes('.m3u8')){off.style.display='flex';off.textContent='일시 송출 중단';return;}
+   if(!url||!url.includes('.m3u8')){fail(card,'일시 송출 중단 — 스냅샷 표시');return;}
    const src=PROXY+encodeURIComponent(url);
-   if(window.Hls&&Hls.isSupported()){const h=new Hls({maxBufferLength:8});h.loadSource(src);h.attachMedia(v);h.on(Hls.Events.ERROR,(e,d)=>{if(d.fatal)off.style.display='flex';});}
+   if(window.Hls&&Hls.isSupported()){const h=new Hls({maxBufferLength:8});h.loadSource(src);h.attachMedia(v);h.on(Hls.Events.ERROR,(e,d)=>{if(d.fatal)fail(card,'송출 오류 — 스냅샷 표시');});}
    else if(v.canPlayType('application/vnd.apple.mpegurl')){v.src=src;}
-   else{off.style.display='flex';off.textContent='미지원 브라우저';}
-  }).catch(()=>{off.style.display='flex';off.textContent='로드 실패';});
+   else{fail(card,'미지원 브라우저');}
+  }).catch(()=>{fail(card,'로드 실패');});
  }
 }).catch(()=>{});
 </script>

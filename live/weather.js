@@ -53,6 +53,8 @@ async function mount(el){
  const lat=el.dataset.lat,lon=el.dataset.lon,label=el.dataset.label||'';
  const mid='wx-monthly-'+lat+'-'+lon;
  el.innerHTML='<div style="padding:14px;color:#999;font-size:13px">'+label+' 날씨 불러오는 중…</div>';
+ // 워치독: 15초 후에도 로딩 문구면 실패 폴백 (네트워크 블랙홀 대비)
+ const _wd=setTimeout(()=>{if(el.innerHTML.indexOf('불러오는 중')>=0)el.innerHTML='<div style="padding:10px;color:#999;font-size:12px">'+label+' 날씨를 불러오지 못했습니다. (네트워크 지연)</div>';},15000);
  try{
   // allSettled: 하나의 요청이 실패/지연돼도 나머지 데이터로 위젯을 렌더링
   const res=await Promise.allSettled([
