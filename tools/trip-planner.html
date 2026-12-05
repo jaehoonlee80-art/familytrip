@@ -557,6 +557,7 @@ function tpShareBar(title,daysArr){
   h+='<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px">';
   daysArr.forEach((items,d)=>{h+='<span style="background:#f0fdfa;border:1px solid #99e5d8;border-radius:8px;padding:5px 10px;font-size:11.5px;color:#0f766e;font-weight:700">D'+(d+1)+' '+esc(items.slice(0,3).join(' · '))+(items.length>3?' 외'+(items.length-3):'')+'</span>'});
   h+='</div>';}
+ h+='<div style="font-size:11.5px;color:#595959;margin-bottom:10px;line-height:1.7">🧳 출발 전 체크 — 유모차 대여 가능 여부 · 주차 요금/무료 여부 · 수유실·유아화장실 위치 · 명소 간 이동 시간(도보/대중교통) · 날씨 우천 대비 실내 코스</div>';
  h+='<div style="display:flex;gap:8px;flex-wrap:wrap">'
   +'<button id="tp-copy" onclick="tpCopyShare()" class="noprint" style="background:#0f766e;color:#fff;border:0;padding:10px 16px;border-radius:8px;font-weight:700;font-size:13px;cursor:pointer">📋 일정 링크 복사</button>'
   +'<button onclick="tpPrint()" class="noprint" style="background:#fff;border:1px solid #0f766e;color:#0f766e;padding:10px 16px;border-radius:8px;font-weight:700;font-size:13px;cursor:pointer">🖨️ 인쇄·이미지 저장</button>'

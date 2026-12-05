@@ -67,7 +67,7 @@ q.addEventListener('input',function(){{var t=q.value.trim().toLowerCase();
   if(d.section)el+='<a href="'+d.section+'">전체 가이드 →</a>';
   dh+='<div style="border:1px solid #99f6e4;background:#f0fdfa;border-radius:10px;padding:10px 12px;margin:6px 0"><b>'+d.ko+' '+d.en+'</b> <span style="color:#0f766e;font-size:12px">'+(d.season||'')+(d.visa?' · '+d.visa:'')+'</span><p style="margin:4px 0;font-size:13px">'+d.sum+'</p><div style="font-size:12px">'+cl+(cl?' · ':'')+tl+(el?' · '+el:'')+'</div></div>';
  }});
- r.innerHTML=dh+(hits.length?hits.map(function(x){{return '<div style="margin:3px 0"><a href="'+x.u+'">'+x.t+'</a> <span style="color:#767676;font-size:12px">'+x.c+'</span></div>'}}).join(''):'')+(hits.length||dst.length?'':'<span style="color:#767676">결과 없음</span>');}});}})();
+ r.innerHTML=dh+(hits.length?hits.map(function(x){{return '<div style="margin:3px 0"><a href="'+x.u+'">'+x.t+'</a>'+(x.w?'<span style="font-size:10.5px;color:#0f766e;border:1px solid #99e5d8;border-radius:8px;padding:1px 6px;margin-left:4px;font-weight:700">가족 추천 검증</span>':'')+' <span style="color:#767676;font-size:12px">'+x.c+'</span></div>'}}).join(''):'')+(hits.length||dst.length?'':'<span style="color:#767676">결과 없음</span>');}});}})();
 </script><h1>가볼만한 곳</h1><style>
 .gx-hero{background:linear-gradient(135deg,#0f766e,#14b8a6);color:#fff;border-radius:16px;padding:26px 24px;margin:6px 0 8px}
 .gx-hero h1{color:#fff;margin:0 0 6px;font-size:26px}

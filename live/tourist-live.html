@@ -59,8 +59,10 @@
 const PROXY='https://jeju-cctv-proxy.jaehoonlee80.workers.dev';
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
 
-const CAMS=[];const GIGA=[];
-function gigaNear(spot){let best=null,bd=1e9;for(const c of GIGA){const d=dist(spot.lat,spot.lng,c.lat,c.lng);if(d<bd){bd=d;best=c;}}return bd<=1.5?{cam:best,d:bd}:null;}
+const CAMS=[];const GIGA=[];const GIGA_OK={};
+// 전용 카메라 중복 매핑 방지 — 각 카메라는 가장 가까운 명소 1곳에만 배정
+function prepGiga(){for(const c of GIGA){if(!c.yt)continue;let bs=null,bd=1e9;for(const s of spotsData){const d=dist(s.lat,s.lng,c.lat,c.lng);const named=(c.name||'')===s.name&&d<=3.0;if(named||(d<bd)){if(named){bs=s;bd=d;break}if(d<bd){bd=d;bs=s;}}}if(bs&&bd<=1.5)GIGA_OK[bs.name]=c.yt;}}
+function gigaNear(spot){const yt=GIGA_OK[spot.name];if(!yt)return null;for(const c of GIGA){if(c.yt===yt)return{cam:c,d:0};}return null;}
 function dist(a,b,c,d){const R=6371,dl=(c-a)*Math.PI/180,dn=(d-b)*Math.PI/180,h=Math.sin(dl/2)**2+Math.cos(a*Math.PI/180)*Math.cos(c*Math.PI/180)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h));}
 function nearest(spot){let best=null,bd=1e9;for(const c of CAMS){const d=dist(spot.lat,spot.lng,c.lat,c.lng);if(d<bd){bd=d;best=c;}}return{cam:best,d:bd};}
 function mediaHtml(spot){
@@ -87,6 +89,7 @@ function srcTag(spot){
 }
 let cards=[];
 function build(){
+ prepGiga();
  const w=document.getElementById('spot-wall');
  let last='',html='';
  spotsData.forEach(s=>{
