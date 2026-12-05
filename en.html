@@ -44,10 +44,11 @@
 <input id="gsq" type="search" placeholder="Search cities, guides, cameras…" aria-label="Site search"
  style="width:100%;max-width:420px;padding:11px 16px;border:1px solid #d1d5db;border-radius:10px;font-size:15px">
 <div id="gsr" style="margin-top:8px;font-size:14px"></div></div>
-<script src="/familytrip/search-index.js"></script>
 <script src="/familytrip/destinations.js"></script>
 <script>
-(function(){{var q=document.getElementById('gsq'),r=document.getElementById('gsr');if(!q||!window.SI)return;
+(function(){{var q=document.getElementById('gsq'),r=document.getElementById('gsr');if(!q)return;
+var started=false,loading=false;
+function start(){{if(started||!window.SI)return;started=true;
 q.addEventListener('input',function(){{var t=q.value.trim().toLowerCase();
  if(t.length<1){{r.innerHTML='';return;}}
  var toks=t.split(/\s+/).filter(Boolean);
@@ -68,7 +69,9 @@ q.addEventListener('input',function(){{var t=q.value.trim().toLowerCase();
   if(d.section)el+='<a href="'+d.section+'">전체 가이드 →</a>';
   dh+='<div style="border:1px solid #99f6e4;background:#f0fdfa;border-radius:10px;padding:10px 12px;margin:6px 0"><b>'+d.ko+' '+d.en+'</b> <span style="color:#0f766e;font-size:12px">'+(d.season||'')+(d.visa?' · '+d.visa:'')+'</span><p style="margin:4px 0;font-size:13px">'+d.sum+'</p><div style="font-size:12px">'+cl+(cl?' · ':'')+tl+(el?' · '+el:'')+'</div></div>';
  }});
- r.innerHTML=dh+(hits.length?hits.map(function(x){{return '<div style="margin:3px 0"><a href="'+x.u+'">'+x.t+'</a>'+(x.w?'<span style="font-size:10.5px;color:#0f766e;border:1px solid #99e5d8;border-radius:8px;padding:1px 6px;margin-left:4px;font-weight:700">가족 추천 검증</span>':'')+' <span style="color:#767676;font-size:12px">'+x.c+'</span></div>'}}).join(''):'')+(hits.length||dst.length?'':'<span style="color:#767676">No results</span>');}});}})();
+ r.innerHTML=dh+(hits.length?hits.map(function(x){{return '<div style="margin:3px 0"><a href="'+x.u+'">'+x.t+'</a>'+(x.w?'<span style="font-size:10.5px;color:#0f766e;border:1px solid #99e5d8;border-radius:8px;padding:1px 6px;margin-left:4px;font-weight:700">가족 추천 검증</span>':'')+' <span style="color:#767676;font-size:12px">'+x.c+'</span></div>'}}).join(''):'')+(hits.length||dst.length?'':'<span style="color:#767676">No results</span>');}});}}
+function ensure(){{if(window.SI){{start();return;}}if(loading)return;loading=true;var s=document.createElement('script');s.src='/familytrip/search-index.js';s.onload=function(){{start();if(q.value)q.dispatchEvent(new Event('input'));}};s.onerror=function(){{r.innerHTML='<span style="color:#999;font-size:12px">검색 색인을 불러오지 못했습니다. 잠시 후 다시 입력해 주세요.</span>'}};document.head.appendChild(s);}}
+q.addEventListener('focus',ensure);q.addEventListener('input',ensure);q.addEventListener('pointerdown',ensure);}})();
 </script><h1>English</h1><div class="card-grid"><div class="card"><div class="body"><h3><a href="/familytrip/en/cities.html">100 World City Guides — Sights, Food, Transport, Weather</a></h3><p>In-depth travel guides for 100 cities across Europe, Asia, the Americas and Oceania — top sights, food, transport, budgets, itineraries and live weather forecasts.</p></div></div><div class="card"><div class="body"><h3><a href="/familytrip/en/home.html">FamilyTrip — Korea & World Travel Guides, Live Cameras, Price Tools</a></h3><p>FamilyTrip — Korean and world travel guides with real data: 3,500+ restaurants, 1,400+ markets, 570+ attractions, 190 live public cameras, real-time flight and hotel price search, weather, festivals and trip planners.</p></div></div><div class="card"><div class="body"><h3><a href="/familytrip/en/korea.html">Korea Travel Guide — Attractions, Food, Markets, Festivals, Live Cameras</a></h3><p>Complete Korea travel data: 570+ attractions with fees and hours, 3,500+ restaurants, 1,400+ markets with transit info, festivals, ski resorts, beach cams and 190 public live cameras.</p></div></div><div class="card"><div class="body"><h3><a href="/familytrip/en/live.html">Live Public Cameras — Korea & World</a></h3><p>190 live public cameras across Korea and the world — real-time video streams and periodic snapshots of beaches, mountains, harbors, airports and streets. Free, no login.</p></div></div><div class="card"><div class="body"><h3><a href="/familytrip/en/places.html">World Attractions & Filming Locations Map</a></h3><p>477 famous world landmarks and K-drama/K-movie filming locations on an interactive map — each with photos, descriptions, addresses and travel tips.</p></div></div><div class="card"><div class="body"><h3><a href="/familytrip/en/tripfinder.html">Trip Finder — Recommendations & Real-Time Best Prices</a></h3><p>Find your next trip — personalized destination recommendations plus real-time flight and hotel price search with email price-drop alerts.</p></div></div></div>
 </main>
 <footer>

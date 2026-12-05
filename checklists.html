@@ -43,10 +43,11 @@
 <input id="gsq" type="search" placeholder="도시·가이드·카메라 검색…" aria-label="사이트 내 검색"
  style="width:100%;max-width:420px;padding:11px 16px;border:1px solid #d1d5db;border-radius:10px;font-size:15px">
 <div id="gsr" style="margin-top:8px;font-size:14px"></div></div>
-<script src="/familytrip/search-index.js"></script>
 <script src="/familytrip/destinations.js"></script>
 <script>
-(function(){{var q=document.getElementById('gsq'),r=document.getElementById('gsr');if(!q||!window.SI)return;
+(function(){{var q=document.getElementById('gsq'),r=document.getElementById('gsr');if(!q)return;
+var started=false,loading=false;
+function start(){{if(started||!window.SI)return;started=true;
 q.addEventListener('input',function(){{var t=q.value.trim().toLowerCase();
  if(t.length<1){{r.innerHTML='';return;}}
  var toks=t.split(/\s+/).filter(Boolean);
@@ -67,7 +68,9 @@ q.addEventListener('input',function(){{var t=q.value.trim().toLowerCase();
   if(d.section)el+='<a href="'+d.section+'">전체 가이드 →</a>';
   dh+='<div style="border:1px solid #99f6e4;background:#f0fdfa;border-radius:10px;padding:10px 12px;margin:6px 0"><b>'+d.ko+' '+d.en+'</b> <span style="color:#0f766e;font-size:12px">'+(d.season||'')+(d.visa?' · '+d.visa:'')+'</span><p style="margin:4px 0;font-size:13px">'+d.sum+'</p><div style="font-size:12px">'+cl+(cl?' · ':'')+tl+(el?' · '+el:'')+'</div></div>';
  }});
- r.innerHTML=dh+(hits.length?hits.map(function(x){{return '<div style="margin:3px 0"><a href="'+x.u+'">'+x.t+'</a>'+(x.w?'<span style="font-size:10.5px;color:#0f766e;border:1px solid #99e5d8;border-radius:8px;padding:1px 6px;margin-left:4px;font-weight:700">가족 추천 검증</span>':'')+' <span style="color:#767676;font-size:12px">'+x.c+'</span></div>'}}).join(''):'')+(hits.length||dst.length?'':'<span style="color:#767676">결과 없음</span>');}});}})();
+ r.innerHTML=dh+(hits.length?hits.map(function(x){{return '<div style="margin:3px 0"><a href="'+x.u+'">'+x.t+'</a>'+(x.w?'<span style="font-size:10.5px;color:#0f766e;border:1px solid #99e5d8;border-radius:8px;padding:1px 6px;margin-left:4px;font-weight:700">가족 추천 검증</span>':'')+' <span style="color:#767676;font-size:12px">'+x.c+'</span></div>'}}).join(''):'')+(hits.length||dst.length?'':'<span style="color:#767676">결과 없음</span>');}});}}
+function ensure(){{if(window.SI){{start();return;}}if(loading)return;loading=true;var s=document.createElement('script');s.src='/familytrip/search-index.js';s.onload=function(){{start();if(q.value)q.dispatchEvent(new Event('input'));}};s.onerror=function(){{r.innerHTML='<span style="color:#999;font-size:12px">검색 색인을 불러오지 못했습니다. 잠시 후 다시 입력해 주세요.</span>'}};document.head.appendChild(s);}}
+q.addEventListener('focus',ensure);q.addEventListener('input',ensure);q.addEventListener('pointerdown',ensure);}})();
 </script><h1>준비물</h1><div class="card-grid"><div class="card"><div class="body"><h3><a href="/familytrip/checklists/kids-packing-list.html">아이 동반 여행 짐싸기 — 연령별 필수템과 분리 포장 팁</a></h3><p>아이와 함께 여행할 때 꼭 챙겨야 할 짐을 연령별(영유아·미취학·초등)로 정리하고, 기내 반입 vs 위탁 수하물 분리 포장 방법까지 안내합니다.</p></div></div><div class="card"><div class="body"><h3><a href="/familytrip/checklists/여행준비-타임라인.html">여행 준비 타임라인 — 출발 30일 전부터 당일까지 단계별 체크리스트</a></h3><p>여행 준비를 D-30부터 출발 당일까지 시간순으로 정리한 체크리스트. 서류, 예약, 날씨 확인, 짐싸기까지 놓치는 것 없이 준비하세요.</p></div></div></div>
 </main>
 <footer>
