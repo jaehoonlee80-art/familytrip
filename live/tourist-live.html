@@ -143,7 +143,7 @@ async function openLB(card){
  if(g){
   body.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+g.cam.yt+'?autoplay=1&rel=0" allow="autoplay;fullscreen" style="position:absolute;inset:0;width:100%;height:100%;border:0" allowfullscreen></iframe>';
  }else if(cam&&cam.snap&&d<=3.0){
-  body.innerHTML='<img loading="lazy" decoding="async" id="lbimg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" alt="'+esc(spot.name)+'">';
+  body.innerHTML='<img id="lbimg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" alt="'+esc(spot.name)+'">';
   const im=document.getElementById('lbimg');
   const load=()=>{im.src='cams/'+cam.snap+'.jpg?t='+Date.now();};
   load();lbTimer=setInterval(load,300000);

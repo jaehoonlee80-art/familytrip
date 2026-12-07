@@ -85,7 +85,7 @@ function openDetail(i){
  const lb=document.getElementById('dlb');
  const imgs=[p.img,p.img2].filter(Boolean);
  document.getElementById('dlb-img').innerHTML=imgs.length?
-  '<div style="display:flex;gap:8px;overflow-x:auto">'+imgs.map(u=>'<img loading="lazy" decoding="async" src="'+esc(u)+'" style="height:280px;max-width:340px;object-fit:cover;border-radius:10px;flex:0 0 auto" onerror="this.parentElement.innerHTML=\'<div style=&quot;padding:60px;text-align:center;color:#999;background:#f3f4f6;border-radius:10px&quot;>사진 없음</div>\'">').join('')+'</div>':'<div style="padding:50px;text-align:center;color:#999;background:#f3f4f6;border-radius:10px">등록된 사진이 없습니다</div>';
+  '<div style="display:flex;gap:8px;overflow-x:auto">'+imgs.map(u=>'<img src="'+esc(u)+'" style="height:280px;max-width:340px;object-fit:cover;border-radius:10px;flex:0 0 auto" onerror="this.parentElement.innerHTML=\'<div style=&quot;padding:60px;text-align:center;color:#999;background:#f3f4f6;border-radius:10px&quot;>사진 없음</div>\'">').join('')+'</div>':'<div style="padding:50px;text-align:center;color:#999;background:#f3f4f6;border-radius:10px">등록된 사진이 없습니다</div>';
  const nb=SP.filter(q=>q!==p&&q.page&&q.s===p.s&&sigOf(q.a)===sigOf(p.a)).slice(0,8);
  document.getElementById('dlb-body').innerHTML=
   '<h2 style="margin:0 0 6px;font-size:21px">'+esc(p.n)+'</h2>'

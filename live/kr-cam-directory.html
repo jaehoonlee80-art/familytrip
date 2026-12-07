@@ -272,7 +272,7 @@ async function startProxy(c,video){
 async function startKbs(c,bd){
  const kbsImgFallback=()=>{
   const k=KBS[c.sid];
-  if(k&&k.img){bd.innerHTML='<img loading="lazy" decoding="async" src="'+k.img+'" alt="'+esc(c.short)+'">';snapRefresh(bd.querySelector('img'),()=>KBS[c.sid]?KBS[c.sid].img:k.img,90000);bd.querySelector('img').onerror=()=>{bd.innerHTML='<div class="ph"><span style="font-size:12px;color:#666">공식 페이지에서 보기 ('+(c.official||'').replace(/^https?:\/\//,'')+')</span></div>';};}
+  if(k&&k.img){bd.innerHTML='<img src="'+k.img+'" alt="'+esc(c.short)+'">';snapRefresh(bd.querySelector('img'),()=>KBS[c.sid]?KBS[c.sid].img:k.img,90000);bd.querySelector('img').onerror=()=>{bd.innerHTML='<div class="ph"><span style="font-size:12px;color:#666">공식 페이지에서 보기 ('+(c.official||'').replace(/^https?:\/\//,'')+')</span></div>';};}
   else bd.innerHTML='<div class="ph"><span style="font-size:12px;color:#666">공식 페이지에서 보기 ('+(c.official||'').replace(/^https?:\/\//,'')+')</span></div>';
  };
  try{
