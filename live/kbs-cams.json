@@ -4,300 +4,307 @@
   "name": "서울 용산 남산송신소",
   "region": "서울 남산",
   "img": "https://uploadd.kbs.co.kr/cctvImg/109242.jpg",
-  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/109242/aWPRPZH8eUlcfzG+gwhcS0sbS+vrzGA54wwxsgxKvsNNhIxlwfNz6HIawAl8rnSU!hls"
+  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/109242/aWPRPZH8eUlcfzG+gwhcS0sbS+vrzGA54wwxsgxKvsPpWX0h4c19oc7q6648xPFP!hls"
  },
  {
   "id": "9951",
   "name": "전주 KBS전주방송총국",
   "region": "전북 전주 효자동3가",
   "img": "https://uploadd.kbs.co.kr/cctvImg/9951.jpg",
-  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9951/2lVSzYxn2H0Soxxi38bidSUoosgsGvh4HAYq7qzsn1W7AD2ll8B/cxYfHkwevPgK!hls"
+  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9951/2lVSzYxn2H0Soxxi38bidQKr/4ZMiwKtr9ZbJJpPlamlRJP3V9G8VPhGCQIDwh+n!hls"
  },
  {
   "id": "9952",
   "name": "강릉 강릉방송총국",
   "region": "강원 강릉 용강동",
   "img": "https://uploadd.kbs.co.kr/cctvImg/9952.jpg",
-  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9952/k7nuPu4DQar1dReT7uJPhn3Jm/tCpEBG9vtyadQ13CGx3Cp3TuRaxqoTgJes5VgP!hls"
+  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9952/k7nuPu4DQar1dReT7uJPhtlDBG8xBDDQZGJ9v/sBodpXOfEDs3zXGzZleSMXhIQP!hls"
  },
  {
   "id": "9954",
   "name": "제주 제주방송총국",
   "region": "제주 도남동 일대",
   "img": "https://uploadd.kbs.co.kr/cctvImg/9954.jpg",
-  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9954/YWmlQCa7bds9/I0uMSav0j6YxX2KVeuNgeTFZee300uCow/2piVW8tbBfZZrOdW9!hls"
+  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9954/YWmlQCa7bds9/I0uMSav0vm2xcm9pPgrMWIBXfw37iXxJ1RuM/Gcaol85/by84ef!hls"
  },
  {
   "id": "9955",
   "name": "울산 총국",
   "region": "울산 남구 달동 일대",
   "img": "https://uploadd.kbs.co.kr/cctvImg/9955.jpg",
-  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9955/mLOUu63iKB8T+eJ1T7Fxg7Ds1ZWAXCTJQ/uYzsr5Xpp/huw5gIHIkdxW4mHyXc7F!hls"
+  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9955/mLOUu63iKB8T+eJ1T7Fxg/5VCLx5bWhDVwBIe8fTnaP8egPOeCO2DPUW/QYCKHCe!hls"
  },
  {
   "id": "9956",
   "name": "파주 감악산",
   "region": "경기 파주 감악산 일대",
   "img": "https://uploadd.kbs.co.kr/cctvImg/9956.jpg",
-  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9956/WpMtqkAFduUaXGdpsI+/sE3ez1uiOq87dYWjDDeG+18J5nvVjXbXGTK2pLW5CMIW!hls"
+  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9956/WpMtqkAFduUaXGdpsI+/sCRubx1SJgQtxm8a3xfJ3RRxprp31bKJiB6xXajjrBHs!hls"
  },
  {
   "id": "9957",
   "name": "독도",
   "region": "독도",
   "img": "https://uploadd.kbs.co.kr/cctvImg/9957.jpg",
-  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9957/FJi4h6R9KpMhbwF0QWl4dAQBjaWT4jULSIFgCHnNEtixk03RXJu+R57Hbl8EIbI6!hls"
+  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9957/FJi4h6R9KpMhbwF0QWl4dMhOZDApnC3tKgkEC7ROfqB0V6CtNGRNlFWwZO2yzbrj!hls"
  },
  {
   "id": "9958",
   "name": "연평도",
   "region": "인천 옹진 연평도",
   "img": "https://uploadd.kbs.co.kr/cctvImg/9958.jpg",
-  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9958/JeZyL1wWfGqNc9ZxMik/JAAjPXQT3rGkkeYhPEgtVBEM2ekADhhrxZcu1IgPeZH/!hls"
+  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9958/JeZyL1wWfGqNc9ZxMik/JJQ1/dVLhGW2kgCrkiYNHiN00g2HUi7V1E81u7KgBPpf!hls"
  },
  {
   "id": "9959",
   "name": "한강",
   "region": "서울 용산 한강",
   "img": "https://uploadd.kbs.co.kr/cctvImg/9959.jpg",
-  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9959/amF8JeF05QxN2ho9Uy8kDE66xeBn0AofIMLK+bEBoti2SUjVrYEkwMVe6XWRhIxP!hls"
+  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9959/amF8JeF05QxN2ho9Uy8kDLYaOeiaYTzlIxpQE+STvggs4sfYUmsp9k0Qr1tU2jvy!hls"
  },
  {
   "id": "9961",
   "name": "여의도",
   "region": "서울 영등포 여의도",
   "img": "https://uploadd.kbs.co.kr/cctvImg/9961.jpg",
-  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9961/7r1gAps9s9j0iCSAEloDBDWiqOmxBPNmoBksMdAiTXhZ10dFJsccLhnc8RJEP0eS!hls"
+  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9961/7r1gAps9s9j0iCSAEloDBIKdhRR6GcaKOaAzSSt8/l0V/GJTBEzwj7P9acNbF+5H!hls"
  },
  {
   "id": "9962",
   "name": "서울광장",
   "region": "서울 중구 서울광장",
   "img": "https://uploadd.kbs.co.kr/cctvImg/9962.jpg",
-  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9962/ltcQPRDdfr2s3VqoNOICElFANEFBBA6Y2x2jbaKJr55Bm6dZalD6EnuRiyPE5LB/!hls"
+  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9962/ltcQPRDdfr2s3VqoNOICEhhA67Env7t+K/cTEcBaJNuflcTcrVleYGupyLhaS9Uf!hls"
  },
  {
   "id": "9965",
   "name": "서울 마포구 성산교",
   "region": "서울 마포 성산교(홍제천)",
   "img": "https://uploadd.kbs.co.kr/cctvImg/9965.jpg",
-  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9965/XjGDys9SF2HA+8S4rWNauEF2jtdPQLxlJ4HU8NH/4ihHXeJ1xK6yMYv6kPOEggcY!hls"
+  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9965/XjGDys9SF2HA+8S4rWNauGMzWbOswFryeHWKKDI6X215KGbp6WGU40vKvct2wAoA!hls"
  },
  {
   "id": "9966",
   "name": "서울 노원구 중랑천",
   "region": "서울 노원 월계동(중랑천)",
   "img": "https://uploadd.kbs.co.kr/cctvImg/9966.jpg",
-  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9966/x3NaZZMguOoHuhlCksxZlCW2mIi9Y6uJRuzECgEaxHlPZmOoo9TmeA7JCVskM5q5!hls"
+  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9966/x3NaZZMguOoHuhlCksxZlPrIGcUbD8hVsZnmhkDhASptYpIKAQ04EVaq474b6Vmi!hls"
  },
  {
   "id": "9967",
   "name": "부산 동래구 세병교(온천천)",
   "region": "부산 동래 세병교(온천천)",
   "img": "https://uploadd.kbs.co.kr/cctvImg/9967.jpg",
-  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9967/DnCGlOowlznXUlp3D6MFQgX2RbdsbBHul4KYUm7RrrWIXKcKUkWq7+jX4Gk5pBaV!hls"
+  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9967/DnCGlOowlznXUlp3D6MFQvpad0WBRA1TSiSfBTZHaT2CFrYN6quG+AO4jl7q0qVs!hls"
  },
  {
   "id": "9968",
   "name": "청주 무심천",
   "region": "충북 청주 사직동(무심천)",
   "img": "https://uploadd.kbs.co.kr/cctvImg/9968.jpg",
-  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9968/76bdOdmpH+1NliIDgdVzG8oTGrv/P+uFcsaSDZZWwSc6sc3ViUHmZlSD9vjsFQGq!hls"
+  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9968/76bdOdmpH+1NliIDgdVzG2Q+Glpr7FIkMQnKdybM08LAvB2cdfhTmWeOttsGR7Eh!hls"
  },
  {
   "id": "9969",
   "name": "대구 동구 신천",
   "region": "대구 동구 신천동(신천)",
   "img": "https://uploadd.kbs.co.kr/cctvImg/9969.jpg",
-  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9969/tInHd0urqKnnyVCbs9GpuJydzdT64UowblgX5WNigw9fJXCgzCPQOSfS+JiQEmTA!hls"
+  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9969/tInHd0urqKnnyVCbs9GpuEuZFjlxT6NI6PfSX35j/RZYrw7ePXBb1Ygk+KW98Lqm!hls"
  },
  {
   "id": "9970",
   "name": "대전 유성구 갑천",
   "region": "대전 유성 구성동(갑천)",
   "img": "https://uploadd.kbs.co.kr/cctvImg/9970.jpg",
-  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9970/QqmUzIRiqHRRtp7qQwX5hVoF4ZQnwTmxP5jthyHNmR31RvBNgPigTKqRSJYWflxI!hls"
+  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9970/QqmUzIRiqHRRtp7qQwX5hWCfB/BNu15AtoO1OfL4/0fgA1qjrIM8AzxLsRMRXsaM!hls"
  },
  {
   "id": "9971",
   "name": "남원 뱀사골(지리산)",
   "region": "전북 남원 뱀사골(지리산)",
   "img": "https://uploadd.kbs.co.kr/cctvImg/9971.jpg",
-  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9971/35/7y/z6ITNmIzXQV60bKwKaG6GFjygOkqsMcT441uOYGQjO71LLry4Zc/XKieeo!hls"
+  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9971/35/7y/z6ITNmIzXQV60bKwA8oXVc0oAWLmBinVQ9FGRzrF1ha6zJf9qBPVzseDWI!hls"
  },
  {
   "id": "9972",
   "name": "가평 가평2교(북한강)",
   "region": "경기 가평 가평2교(북한강)",
   "img": "https://uploadd.kbs.co.kr/cctvImg/9972.jpg",
-  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9972/bSPCGoiQv1VqppJ1FKIXiuV/Tl/ifUWsbKdijs+qyDXiilLQLzgnk+bqNDV+hZw6!hls"
+  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9972/bSPCGoiQv1VqppJ1FKIXinocayHZTAVTljamkhHgbDdm3ZmFh3fQJhrhjjHDvXjw!hls"
  },
  {
   "id": "9973",
   "name": "서울 서초구 양재천",
   "region": "서울 서초 양재동(양재천)",
   "img": "https://uploadd.kbs.co.kr/cctvImg/9973.jpg",
-  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9973/u7afD55IdFAGVH6WRPBwAKIt2B5DrLRB2YdjPliueR9QQ5Ise3Hs9CFMxIrl1I9z!hls"
+  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9973/u7afD55IdFAGVH6WRPBwANnojSWPrE7uVBStq/YR2Lv2oWbwdHbWcgnMOAxyJxJQ!hls"
  },
  {
   "id": "9974",
   "name": "구리 왕숙천",
   "region": "경기 구리 수택동(왕숙천)",
   "img": "https://uploadd.kbs.co.kr/cctvImg/9974.jpg",
-  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9974/27D8bCIsJQ7BCIgAjCoylkDaZE8BVXa1kRaksdl3sUF97WiI/ROkRflZ19594AO9!hls"
+  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9974/27D8bCIsJQ7BCIgAjCoyloGJom0t/pmnDV+tg1Y85cDYy0m4VF36XbMMh77JliXC!hls"
  },
  {
   "id": "9975",
   "name": "단양 도담삼봉",
   "region": "충북 단양 도담삼봉",
   "img": "https://uploadd.kbs.co.kr/cctvImg/9975.jpg",
-  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9975/fxetFcBGEK4LmMezgUZw3HujyEuw7/Rvah303Pt2VdlDJPxw/dRhHxHINLaEzeeX!hls"
+  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9975/fxetFcBGEK4LmMezgUZw3Evz0ghy4nYLeU8Np5JDW0xoMz31W2xahQW6A9iFrA+E!hls"
  },
  {
   "id": "9976",
   "name": "공주 금강교 (금강)",
   "region": "충남 공주 금강교(금강)",
   "img": "https://uploadd.kbs.co.kr/cctvImg/9976.jpg",
-  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9976/wgXMfV6woZJqaoWhYYXXdW2waVPyXMYR5SKouOHY2ig4BiH6kD8s9dN17cPhBq5l!hls"
+  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9976/wgXMfV6woZJqaoWhYYXXdQU9mAtB+WbczGy6C/s4SLN+mgvdgGqGb/gcPuDCaxTL!hls"
  },
  {
   "id": "9977",
   "name": "밀양 삼랑진(낙동강)",
   "region": "경남 밀양 삼랑진(낙동강)",
   "img": "https://uploadd.kbs.co.kr/cctvImg/9977.jpg",
-  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9977/eI6FELNWNQtBO8fT3h/L/tXMXxXgIRsqWhXRrv9P19oY5SDd+wWdlQ1383JZtJyJ!hls"
+  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9977/eI6FELNWNQtBO8fT3h/L/u2258ILFTckPFhuXrSwlohlP2gIqXHGPQYvVPmexbjU!hls"
  },
  {
   "id": "9978",
   "name": "나주 나주대교(영산강)",
   "region": "전남광주 나주 나주대교(영산강)",
   "img": "https://uploadd.kbs.co.kr/cctvImg/9978.jpg",
-  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9978/jBPKl2jUqNMCDW4tD9PJ9audDKt1V3rqqMxQHCKyPyxcWTbGlJd3azV36wkuIFmw!hls"
+  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9978/jBPKl2jUqNMCDW4tD9PJ9VjeJy+5lEPAcuAfMnWDqCnSlVG+2rGveztwzYRKRY0U!hls"
  },
  {
   "id": "9979",
   "name": "군산 비응항",
   "region": "전북 군산 비응항",
   "img": "https://uploadd.kbs.co.kr/cctvImg/9979.jpg",
-  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9979/261v3kiQrPrys7T/MDeAgq2dqilBhFmmFOQfqmc6cdQkcY9H7+qtG9U3dqmTdTUd!hls"
+  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9979/261v3kiQrPrys7T/MDeAgopq57Y+6DqF+0n/rZNW4k/Zc1y4Ipw6RB4LIR7ujeu6!hls"
  },
  {
   "id": "9980",
   "name": "태안 신진항",
   "region": "충남 태안 근흥면 신진항",
   "img": "https://uploadd.kbs.co.kr/cctvImg/9980.jpg",
-  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9980/yCXglttnl164ak0H3iqoxgc3a4i58B+yEPErPFPgdDK4EU6aN4VDF/eRXw6pQUU6!hls"
+  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9980/yCXglttnl164ak0H3iqoxl5K+IQ+qbG/0NzAvSXOXjcXRugmQViBTmtoifYY11k2!hls"
  },
  {
   "id": "9981",
   "name": "인천 연안부두",
   "region": "인천 제물포 연안부두",
   "img": "https://uploadd.kbs.co.kr/cctvImg/9981.jpg",
-  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9981/uvo6de584CZc/y05jRO0xgMy5FJWdQVYwroFSgoCBUij3+a6NSO3OFFdT7R9ObpS!hls"
+  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9981/uvo6de584CZc/y05jRO0xj5BMpM6ExIHcWg+H8D8Ag3M/N9D+EiFwJLbJXT37KvJ!hls"
  },
  {
   "id": "9982",
   "name": "마라도",
   "region": "제주 서귀포 마라도",
   "img": "https://uploadd.kbs.co.kr/cctvImg/9982.jpg",
-  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9982/3g+xKpOqzILwoDIqpPIo0L5B5dgalYAoCq21V2gkTncebtvrBUwY/+d6HC+qbOaj!hls"
+  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9982/3g+xKpOqzILwoDIqpPIo0EGi8KmU5lfju2ANfsn9ms9PORPDFq67ZS04wg1iSmdM!hls"
  },
  {
   "id": "9983",
   "name": "가거도",
   "region": "전남광주 신안 가거도",
   "img": "https://uploadd.kbs.co.kr/cctvImg/9983.jpg",
-  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9983/xoFY03KKLNegesV7un80oFNKS9D2NwwJ9rxIhsgn2f9f1c56d3Ow1Z0frEXbh61n!hls"
+  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9983/xoFY03KKLNegesV7un80oHC0+1OPfS6HEBgCheeGYD+hfB6Tv0ImQh8q9+4dYtAA!hls"
  },
  {
   "id": "9984",
   "name": "완도 완도항",
   "region": "전남광주 완도 완도항",
   "img": "https://uploadd.kbs.co.kr/cctvImg/9984.jpg",
-  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9984/p9L7Vhs8cf5d9Q8r9WrjzjeMmz4cUj/l/0jM5RxKxzMmGEnJ/pl9crhMc+g5akNt!hls"
+  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9984/p9L7Vhs8cf5d9Q8r9WrjzgkENNS5eFDJ+LvwWt4ARU6IV7lZD7qEUklDnVFb8JPZ!hls"
  },
  {
   "id": "9985",
   "name": "창원 마산연안여객선터미널",
   "region": "경남 창원 마산항",
   "img": "https://uploadd.kbs.co.kr/cctvImg/9985.jpg",
-  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9985/wHb2h4YXKE6gDkD+kcaOu0jRu2W/zuFDGImvuXsQyM8tqubp0RJAQWzSfM+nBC0p!hls"
+  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9985/wHb2h4YXKE6gDkD+kcaOuyxsNn7glxm4lCx5N+sC5EaKN0vtEUkjCCb5gTNHPDHz!hls"
  },
  {
   "id": "9986",
   "name": "속초 등대전망대",
   "region": "강원 속초 등대전망대",
   "img": "https://uploadd.kbs.co.kr/cctvImg/9986.jpg",
-  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9986//hNid5quLTnQGPwM5DSXvy2Ej+Ko8ba6MdrYD5xGwXi/eVyvDjvk+X5OFpxa1he5!hls"
+  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9986//hNid5quLTnQGPwM5DSXv86g/z1QWllRNeP5gvPPfxkr+eA5mPkFLIWTezKLGXF1!hls"
  },
  {
   "id": "9988",
   "name": "포항 두호동",
   "region": "경북 포항 두호동 해안로",
   "img": "https://uploadd.kbs.co.kr/cctvImg/9988.jpg",
-  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9988/0NjF8GgqllXtwSFoDwF+dWHUefO6VVgLiCDyxCY/Ap5pGbKt8O2WqDTeY3QLvBG7!hls"
+  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9988/0NjF8GgqllXtwSFoDwF+dQ9HG/nv5VbJiqLxI7bnOCTctlK2RR4d+EukoUPDIv4G!hls"
  },
  {
   "id": "9989",
   "name": "평창 대관령",
   "region": "강원 평창 대관령",
   "img": "https://uploadd.kbs.co.kr/cctvImg/9989.jpg",
-  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9989/YxIUn2DN3IaecFE+9RZMtp42aheNibTxSUhPKRWxMfj8oXVWDnyY0AZ70arvNtIh!hls"
+  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9989/YxIUn2DN3IaecFE+9RZMtpsl2OMpiCh5aJ5hLMi5llONHWr6DwsvMQplCsptz145!hls"
  },
  {
   "id": "9990",
   "name": "서울 서초구 서초대로",
   "region": "서울 서초 서초대로",
   "img": "https://uploadd.kbs.co.kr/cctvImg/9990.jpg",
-  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9990/vG6FhNsxLk7rLDPGEv0beHSRtH6uOSzW2NdeLijqwIA2SHHeoKCyK8fDT/9KBycL!hls"
+  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9990/vG6FhNsxLk7rLDPGEv0beCDrojM5K+CP0Svfq+ApwRuPTT5mxRGdvf06dqB/ByUE!hls"
  },
  {
   "id": "9991",
   "name": "부산 수영만",
   "region": "부산 수영 민락항 앞",
   "img": "https://uploadd.kbs.co.kr/cctvImg/9991.jpg",
-  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9991/5elHaCSSQYDpEXwQxT9RcObHn9EYf8zBDyNDuDf1X2AnZqigWw8hMXUB/scrJmsK!hls"
+  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9991/5elHaCSSQYDpEXwQxT9RcOMdUVhyxwtxh43kVQnih+vw6KEMIbV7Y2IuORko/pEG!hls"
  },
  {
   "id": "9992",
   "name": "목포 북항",
   "region": "전남광주 목포 죽교동 북항",
   "img": "https://uploadd.kbs.co.kr/cctvImg/9992.jpg",
-  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9992/VyvFsUMGQEQ0ivD18P3vmVWd1Lrok6duFTctAxmiPJg/XNEUNLVtwP2qaHFEJwTo!hls"
+  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9992/VyvFsUMGQEQ0ivD18P3vmSRi2FYUtF3rE+R2wPR3+diHNbMsaAtQvToZBmCmplzj!hls"
  },
  {
   "id": "9993",
   "name": "여수 거문도",
   "region": "전남광주 여수 거문도",
   "img": "https://uploadd.kbs.co.kr/cctvImg/9993.jpg",
-  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9993/ol4GRernNNknsM8NyDAl0ERDtGRIDH2f4UkLxNtFcbRQln6/H9NUV0jQfTzBM+UR!hls"
+  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9993/ol4GRernNNknsM8NyDAl0Pv7P6SyF+7pSaLlgoPaI0TTENjwwurcXlNP7LD3uW3h!hls"
  },
  {
   "id": "9994",
   "name": "여수 오동도",
   "region": "전남광주 여수 오동도 앞",
   "img": "https://uploadd.kbs.co.kr/cctvImg/9994.jpg",
-  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9994/Zr31Kn0KYxoqaiRZQEHXWVctYW2B50qdgK6d1tNkRw5Qzv9pZ+/EzivYdj72GEUe!hls"
+  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9994/Zr31Kn0KYxoqaiRZQEHXWfG8ARe1Dii9tZcYsEcUKbDlTvf47VLztB8eJlPDoIzW!hls"
+ },
+ {
+  "id": "9995",
+  "name": "강릉 주문진방파제",
+  "region": "강원 강릉 주문진방파제",
+  "img": "https://uploadd.kbs.co.kr/cctvImg/9995.jpg",
+  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9995/I35QtFK1clDAqe5NhoP044pKSVTQg87ggBlUFhDDzT3VlAreokMJq1hspg3oV57x!hls"
  },
  {
   "id": "9996",
   "name": "서울 강남구 대치역사거리",
   "region": "서울 강남 대치역사거리",
   "img": "https://uploadd.kbs.co.kr/cctvImg/9996.jpg",
-  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9996/GEuhQI215edRva7iBPQwB/magfinLcMfbYKrPO2HzzOQIx2V4WaTcPQUlvNdiK/q!hls"
+  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9996/GEuhQI215edRva7iBPQwB7JE+/5v1zVpIXubhTAHogdOCrkKGPLTf4GUlrRAhHOv!hls"
  },
  {
   "id": "9998",
   "name": "서울 반포한강시민공원",
   "region": "서울 서초 반포한강공원",
   "img": "https://uploadd.kbs.co.kr/cctvImg/9998.jpg",
-  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9998/X1ZjRgGjFWjj1RCx9hUhB1Jxdn4hkTl0qHKxqPHLNt0phVWGTMeO6WQMYM/33ZHx!hls"
+  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9998/X1ZjRgGjFWjj1RCx9hUhB9m5OqcxI1x1681dM9o3xAE92UYJfG4BCSAfLdsfCBvc!hls"
  },
  {
   "id": "9999",
   "name": "서울 강남구 강남대로",
   "region": "서울 강남 강남대로",
   "img": "https://uploadd.kbs.co.kr/cctvImg/9999.jpg",
-  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9999/Wh4UOZeXxaxqN2B+VK2TYDz63iPspUbDXSEqVpErnuB1LwgHku6fmI0f3zepQrIk!hls"
+  "api": "https://kbsapi.loomex.net/v1/api/cctvRequest/9999/Wh4UOZeXxaxqN2B+VK2TYPSTjL0WBBORVGEdj83A73Ez85EbUm/2YgapMvAJw9x7!hls"
  }
 ]
