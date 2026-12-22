@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>서울 전시·주차·할인 달력 | 아이와 가기 좋은 겨울 실내 전시 - 온 가족 여행 연구소</title>
-<meta name="description" content="2026년 12월 서울·경기 전시·박람회 일정, 휴관일, 입장료 할인, 주차 요금과 아이 동반 동선을 한눈에 확인하세요.">
+<title>전국 전시·공연·주차·할인 달력 (2026.12~2027.06) | 온 가족 여행 연구소</title>
+<meta name="description" content="서울부터 부산·대구·제주까지 2026년 12월~2027년 6월 전국 전시·공연 일정과 휴관일·마감일, 입장료·할인, 주차 정보를 한눈에 확인하세요.">
 <link rel="canonical" href="https://jaehoonlee80-art.github.io/familytrip/korea/exhibitions.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="서울 전시·주차·할인 달력 - 온 가족 여행 연구소">
-<meta property="og:description" content="날짜를 눌러 휴관·마감 여부와 입장료·주차 요금을 바로 확인하는 가족 실내 전시 달력">
+<meta property="og:title" content="전국 전시·공연·주차·할인 달력 (2026.12~2027) - 온 가족 여행 연구소">
+<meta property="og:description" content="지역과 월을 골라 전국 전시·공연의 휴관·마감일과 입장료·주차 정보를 바로 확인하는 가족 달력">
 <meta property="og:url" content="https://jaehoonlee80-art.github.io/familytrip/korea/exhibitions.html">
 <meta property="og:image" content="https://jaehoonlee80-art.github.io/familytrip/assets/og-main.jpg">
 <meta property="og:site_name" content="온 가족 여행 연구소">
@@ -73,12 +73,12 @@
   }
   .ex-layout {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 14px;
   }
   @media (min-width: 820px) {
     .ex-layout {
-      grid-template-columns: 330px 1fr;
+      grid-template-columns: 330px minmax(0, 1fr);
       align-items: start;
     }
   }
@@ -87,26 +87,49 @@
     border: 1px solid #e5e7eb;
     border-radius: 16px;
     padding: 16px;
+    min-width: 0;
   }
   .ex-cal-head {
-    display: flex;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr) 40px;
     align-items: center;
-    margin-bottom: 10px;
+    gap: 8px;
+    margin-bottom: 12px;
   }
-  .ex-cal-title { font-size: 16px; font-weight: 700; }
-  .ex-cal-hint { font-size: 12px; color: var(--ex-quiet); }
+  .ex-month-btn {
+    appearance: none;
+    width: 40px;
+    height: 40px;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    background: #fff;
+    color: var(--ex-text);
+    font: inherit;
+    font-size: 13px;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .ex-month-btn:hover:not(:disabled) { background: #f9fafb; }
+  .ex-month-btn:disabled { opacity: 0.3; cursor: default; }
+  .ex-cal-center { text-align: center; min-width: 0; }
+  .ex-cal-title { font-size: 17px; font-weight: 800; line-height: 1.2; }
+  .ex-cal-hint { font-size: 11.5px; color: var(--ex-quiet); margin-top: 3px; }
   .ex-dow {
     display: grid;
-    grid-template-columns: repeat(7, 1fr);
+    grid-template-columns: repeat(7, minmax(0, 1fr));
     text-align: center;
     font-size: 12px;
     color: var(--ex-quiet);
     margin-bottom: 6px;
   }
+  .ex-dow span:first-child { color: var(--ex-red); }
+  .ex-dow span:last-child { color: var(--ex-blue); }
   .ex-days {
     display: grid;
-    grid-template-columns: repeat(7, 1fr);
+    grid-template-columns: repeat(7, minmax(0, 1fr));
     gap: 4px;
   }
   .ex-day {
@@ -124,6 +147,7 @@
     align-items: center;
     justify-content: center;
     gap: 3px;
+    padding: 0;
   }
   .ex-day.empty { pointer-events: none; }
   .ex-day.today { background: var(--ex-fill); font-weight: 700; }
@@ -144,6 +168,7 @@
     justify-content: space-between;
     align-items: center;
     gap: 8px;
+    line-height: 1.45;
   }
   .ex-day-summary strong { color: var(--ex-text); }
   .ex-reset {
@@ -158,12 +183,21 @@
     white-space: nowrap;
   }
   .ex-right { min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+  .ex-filter-block { min-width: 0; }
+  .ex-filter-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ex-quiet);
+    margin: 0 0 6px 2px;
+  }
   .ex-chips {
     display: flex;
     gap: 8px;
     overflow-x: auto;
     padding-bottom: 2px;
     scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    max-width: 100%;
   }
   .ex-chips::-webkit-scrollbar { display: none; }
   .ex-chip {
@@ -179,21 +213,28 @@
     border-radius: 999px;
     cursor: pointer;
     white-space: nowrap;
+    flex-shrink: 0;
   }
   .ex-chip.active {
     background: var(--ex-teal);
     border-color: var(--ex-teal);
     color: #fff;
   }
+  .ex-chips.regions .ex-chip.active {
+    background: var(--ex-sky);
+    border-color: var(--ex-sky);
+  }
   .ex-list-card { padding: 8px; }
   .ex-list-head {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 8px;
     padding: 8px 10px 6px;
     font-size: 13px;
     color: var(--ex-quiet);
   }
+  .ex-list-head strong { color: var(--ex-text); }
   .ex-item {
     appearance: none;
     border: 0;
@@ -222,14 +263,18 @@
     border-radius: 999px;
     background: var(--ex-fill);
     color: var(--ex-quiet);
+    white-space: nowrap;
   }
   .ex-tag.free { background: var(--ex-green-bg); color: var(--ex-green); }
   .ex-tag.deadline { background: var(--ex-red-bg); color: var(--ex-red); }
   .ex-tag.paid { background: var(--ex-blue-bg); color: var(--ex-blue); }
   .ex-tag.family { background: var(--ex-amber-bg); color: var(--ex-amber); }
-  .ex-item-title { font-size: 15px; font-weight: 700; margin: 0 0 3px; line-height: 1.35; }
-  .ex-item-meta { font-size: 13px; color: var(--ex-quiet); line-height: 1.4; }
-  .ex-side { text-align: right; flex-shrink: 0; }
+  .ex-tag.kind-ex { background: rgba(15, 118, 110, 0.12); color: var(--ex-teal); }
+  .ex-tag.kind-perf { background: rgba(14, 165, 233, 0.14); color: #075985; }
+  .ex-tag.kind-exp { background: rgba(14, 165, 233, 0.09); color: #0369a1; }
+  .ex-item-title { font-size: 15px; font-weight: 700; margin: 0 0 3px; line-height: 1.35; word-break: keep-all; }
+  .ex-item-meta { font-size: 13px; color: var(--ex-quiet); line-height: 1.4; word-break: keep-all; }
+  .ex-side { text-align: right; flex-shrink: 0; max-width: 42%; }
   .ex-price { font-size: 14px; font-weight: 700; white-space: nowrap; }
   .ex-park { font-size: 12px; color: var(--ex-quiet); margin-top: 2px; white-space: nowrap; }
   .ex-disclosure {
@@ -240,6 +285,13 @@
     border: 1px solid #e5e7eb;
     font-size: 12.5px;
     color: var(--ex-quiet);
+    line-height: 1.5;
+  }
+  .ex-empty {
+    padding: 28px 16px;
+    text-align: center;
+    color: var(--ex-quiet);
+    font-size: 14px;
     line-height: 1.5;
   }
 
@@ -270,6 +322,7 @@
     z-index: 950;
     max-height: 86vh;
     overflow-y: auto;
+    box-sizing: border-box;
   }
   .ex-sheet.open { transform: translateY(0); }
   .ex-sheet-head {
@@ -279,8 +332,9 @@
     gap: 12px;
     margin-bottom: 14px;
   }
-  .ex-sheet-title { margin: 4px 0 2px; font-size: 20px; font-weight: 700; line-height: 1.25; }
-  .ex-sheet-venue { font-size: 13px; color: var(--ex-quiet); }
+  .ex-sheet-head > div { min-width: 0; }
+  .ex-sheet-title { margin: 4px 0 2px; font-size: 20px; font-weight: 700; line-height: 1.25; word-break: keep-all; }
+  .ex-sheet-venue { font-size: 13px; color: var(--ex-quiet); line-height: 1.4; }
   .ex-close {
     appearance: none;
     border: 0;
@@ -302,7 +356,7 @@
     margin-bottom: 9px;
   }
   .ex-fact-label { font-size: 12px; color: var(--ex-quiet); margin-bottom: 4px; font-weight: 600; }
-  .ex-fact-val { font-size: 14px; line-height: 1.48; white-space: pre-line; }
+  .ex-fact-val { font-size: 14px; line-height: 1.48; white-space: pre-line; word-break: keep-all; }
   .ex-actions {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -324,10 +378,25 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    padding: 0 8px;
+    text-align: center;
   }
   .ex-btn.primary {
     background: var(--ex-teal);
     color: #fff;
+  }
+  @media (max-width: 480px) {
+    .ex-hero { padding: 16px 18px; }
+    .ex-hero h1 { font-size: 20px; }
+    .ex-hero p { font-size: 13px; }
+    .ex-card { padding: 12px; }
+    .ex-item { padding: 12px 6px; gap: 8px; }
+    .ex-price { font-size: 13px; }
+    .ex-park { font-size: 11px; }
+    .ex-list-head { padding: 8px 6px 4px; }
+    .ex-sheet { padding: 16px 16px 22px; }
+    .ex-sheet-title { font-size: 18px; }
+    .ex-day { height: 40px; font-size: 13px; }
   }
 </style>
 </head>
@@ -345,8 +414,8 @@
 
 <main>
   <section class="ex-hero">
-    <h1>서울 전시·주차·할인 달력</h1>
-    <p>2026년 12월 기준 · 날짜를 누르면 휴관·마감 여부와 입장료·주차 요금을 바로 확인할 수 있어요.</p>
+    <h1>전국 전시·공연·주차·할인 달력</h1>
+    <p>2026년 12월~2027년 · 지역·월을 골라 휴관·마감일과 요금을 한눈에 확인하세요.</p>
   </section>
 
   <div class="ex-links-bar">
@@ -355,32 +424,41 @@
   </div>
 
   <div class="ex-layout">
-    <div class="ex-card">
+    <div class="ex-card ex-cal-card">
       <div class="ex-cal-head">
-        <span class="ex-cal-title">2026년 12월</span>
-        <span class="ex-cal-hint">빨간 점 = 마감일</span>
+        <button type="button" class="ex-month-btn" id="prevMonthBtn" aria-label="이전 달">◀</button>
+        <div class="ex-cal-center">
+          <div class="ex-cal-title" id="calTitle">2026년 12월</div>
+          <div class="ex-cal-hint">빨간 점 = 마감일 · 회색 점 = 운영 있는 날</div>
+        </div>
+        <button type="button" class="ex-month-btn" id="nextMonthBtn" aria-label="다음 달">▶</button>
       </div>
       <div class="ex-dow">
         <span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>
       </div>
       <div class="ex-days" id="calendarGrid"></div>
-      <div class="ex-day-summary" id="daySummary">
-        <span><strong>전체 일정</strong> · 날짜를 눌러 휴관일 확인</span>
-      </div>
+      <div class="ex-day-summary" id="daySummary" aria-live="polite"></div>
     </div>
 
     <div class="ex-right">
-      <div class="ex-chips" id="filterChips"></div>
+      <div class="ex-filter-block">
+        <div class="ex-filter-label">지역</div>
+        <div class="ex-chips regions" id="regionChips" role="group" aria-label="지역 필터"></div>
+      </div>
+      <div class="ex-filter-block">
+        <div class="ex-filter-label">유형·조건</div>
+        <div class="ex-chips" id="filterChips" role="group" aria-label="유형·조건 필터"></div>
+      </div>
       <div class="ex-card ex-list-card">
         <div class="ex-list-head">
-          <span id="listCount">9개 전시·행사</span>
-          <span>클릭해서 할인·주차 보기</span>
+          <span id="listCount">일정</span>
+          <span>클릭해서 휴관·요금·주차 보기</span>
         </div>
         <div id="expoList"></div>
       </div>
 
       <div class="ex-disclosure">
-        <strong>안내</strong> · 운영 시간·요금·주차 정보는 2026년 12월 공식 안내 기준이며 연말·연초 변동될 수 있습니다. 방문 전 해당 기관 공지를 한 번 더 확인하세요.
+        <strong>안내</strong> · 운영 시간·요금·주차 정보는 2026년 12월 기준 공식 안내와 확인된 자료를 바탕으로 정리했으며 연말·연초 변동될 수 있습니다. <strong>“공식 확인”</strong>으로 표시된 항목은 방문 전 해당 기관 공식 홈페이지·예매처에서 한 번 더 확인하세요. 달력의 ‘운영 있는 날’ 표시는 기관별 휴관일이 확인된 일정만 반영했습니다.
       </div>
     </div>
   </div>
@@ -404,210 +482,719 @@
 </div>
 
 <script>
+/* 공통 확인 문구 (검증된 수치가 없는 항목에만 사용) */
+const CHECK_HOURS = "운영 시간은 공식 홈페이지·예매처 확인";
+const CHECK_CLOSED = "휴관일은 공식 홈페이지 확인";
+const CHECK_PRICE = "입장료·예매 정보는 공식 홈페이지·예매처 확인";
+const CHECK_DISC = "할인 정보는 공식 홈페이지·예매처 확인";
+const CHECK_PARK = "주차·대중교통 정보는 공식 홈페이지 확인";
+const ART_PARK_SHORT = "3시간 4~6천원";
+const ART_PARK_DETAIL = "예술의전당 주차장 기준 3시간 평일 4,000원 / 주말·공휴일 6,000원 (전시·공연별 정산 조건 공식 확인) · 3호선 남부터미널역 5번 출구";
+
 const EXPOS = [
+  /* ================= 서울 · 기존 9곳 ================= */
   {
-    id: "mummy",
-    title: "미라, 봉인된 신비",
-    venue: "예술의전당 서울서예박물관 (서초)",
-    start: "2026-12-11",
-    end: "2027-04-11",
-    closedDow: [1],
+    id: "mummy", title: "미라, 봉인된 신비", venue: "예술의전당 서울서예박물관 (서초)",
+    region: "서울", kind: "전시", start: "2026-12-11", end: "2027-04-11",
+    closedDow: [1], closedDates: [], closedNote: "매주 월요일 휴관",
     hours: "10:00~19:00 (입장 마감 18:00)",
-    priceShort: "성인 22,000원",
-    priceDetail: "성인 22,000 / 청소년 17,000 / 어린이 15,000 / 36개월 미만 무료 · 성인2+초등1 정가 59,000원",
-    discount: "만 65세+·다자녀(3인+) 30%, 장애인·유공자 50%, 예술의전당 유료회원 10%",
-    parkingShort: "3시간 4~6천원",
-    parkingDetail: "오페라·음악당 주차장 관람객 할인 3시간 평일 4,000원 / 주말·공휴일 6,000원 (바코드 정산 필수) · 3호선 남부터미널역 5번 출구",
+    priceShort: "성인 22,000원", priceDetail: "성인 22,000 / 청소년 17,000 / 어린이 15,000 / 36개월 미만 무료 · 성인2+초등1 정가 59,000원",
+    discount: "만 65세+·다자녀(3인+) 30%, 장애인·유공자 50%, 예술의전당 유료회원 10%", free: false,
+    parkingShort: "3시간 4~6천원", parkingDetail: "오페라·음악당 주차장 관람객 할인 3시간 평일 4,000원 / 주말·공휴일 6,000원 (바코드 정산 필수) · 3호선 남부터미널역 5번 출구",
     tips: "도슨트 화~일 10:30 / 13:00 / 14:50 (별도 예약, 시작 5분 후 입장 불가, 3.5mm 이어폰 필요). 실제 인간 미라 2점 전시.",
-    tags: ["paid", "family"],
-    labels: ["유료", "가족·아이"]
+    family: true, badges: []
   },
   {
-    id: "seoulartshow",
-    title: "2026 서울아트쇼 (제15회)",
-    venue: "코엑스 1층 Hall A (삼성)",
-    start: "2026-12-23",
-    end: "2026-12-27",
-    closedDow: [],
+    id: "seoulartshow", title: "2026 서울아트쇼 (제15회)", venue: "코엑스 1층 Hall A (삼성)",
+    region: "서울", kind: "전시", start: "2026-12-23", end: "2026-12-27",
+    closedDow: [], closedDates: [], closedNote: "행사 기간 내 휴관일 없음",
     hours: "12/23 15~19시 · 12/24~26 11~19시 · 12/27 11~17시",
-    priceShort: "성인 15,000원",
-    priceDetail: "일반 15,000원 / 학생·경로·장애인 10,000원 / 7세 이하·국가유공자 무료",
-    discount: "현장 증빙 확인 후 학생·경로·장애인 할인 적용 (사전예매보다 현장 발권 기본 안내)",
-    parkingShort: "15분 1,500원",
-    parkingDetail: "코엑스 승용차 15분당 1,500원 / 일 최대 60,000원 (전시 단독 무료주차 없음) · 2호선 삼성역·9호선 봉은사역 연결통로 추천",
+    priceShort: "성인 15,000원", priceDetail: "일반 15,000원 / 학생·경로·장애인 10,000원 / 7세 이하·국가유공자 무료",
+    discount: "현장 증빙 확인 후 학생·경로·장애인 할인 적용 (사전예매보다 현장 발권 기본 안내)", free: false,
+    parkingShort: "15분 1,500원", parkingDetail: "코엑스 승용차 15분당 1,500원 / 일 최대 60,000원 (전시 단독 무료주차 없음) · 2호선 삼성역·9호선 봉은사역 연결통로 추천",
     tips: "24~25일 오후 혼잡, 오전 11시~1시 방문 권장. 회화·조각·영상·설치 원화 전시·판매 위주.",
-    tags: ["paid", "deadline"],
-    labels: ["유료", "마감임박"]
+    family: false, badges: []
   },
   {
-    id: "gogung",
-    title: "만국박람회, 세계 앞에 선 조선과 대한제국",
-    venue: "국립고궁박물관 2층 기획전시실1 (종로)",
-    start: "2026-12-05",
-    end: "2027-02-21",
-    closedDow: [],
+    id: "gogung", title: "만국박람회, 세계 앞에 선 조선과 대한제국", venue: "국립고궁박물관 2층 기획전시실1 (종로)",
+    region: "서울", kind: "전시", start: "2026-12-05", end: "2027-02-21",
+    closedDow: [], closedDates: [], closedNote: "휴관일(연휴 등) 공식 홈페이지 확인",
     hours: "09:30~17:30 · 토·12/30(마지막주 수) 21:00까지",
-    priceShort: "무료",
-    priceDetail: "전시 관람 무료 (도슨트 11:00·15:00 무료 해설)",
-    discount: "무료 전시 · 별도 예매 없이 입장 가능",
-    parkingShort: "경복궁 주차장",
-    parkingDetail: "3호선 경복궁역 5번 출구 도보 연결 (겨울 주말은 대중교통 추천)",
+    priceShort: "무료", priceDetail: "전시 관람 무료 (도슨트 11:00·15:00 무료 해설)",
+    discount: "무료 전시 · 별도 예매 없이 입장 가능", free: true,
+    parkingShort: "경복궁 주차장", parkingDetail: "3호선 경복궁역 5번 출구 도보 연결 (겨울 주말은 대중교통 추천)",
     tips: "1893 시카고·1900 파리 만국박람회 유물 180여 점. 국내 최초 공개되는 <감로도>(1755) 등 볼거리 풍부.",
-    tags: ["free", "family", "night"],
-    labels: ["무료", "가족·아이", "야간개관"]
+    family: true, badges: ["야간개관"]
   },
   {
-    id: "big",
-    title: "BIG 기획전: MATERIALISM",
-    venue: "서울도시건축전시관 (중구)",
-    start: "2026-11-07",
-    end: "2027-02-28",
-    closedDow: [1],
+    id: "big", title: "BIG 기획전: MATERIALISM", venue: "서울도시건축전시관 (중구)",
+    region: "서울", kind: "전시", start: "2026-11-07", end: "2027-02-28",
+    closedDow: [1], closedDates: [], closedNote: "매주 월요일 휴관",
     hours: "평일·일 10~18시 · 토요일 21:00까지",
-    priceShort: "무료",
-    priceDetail: "전시 관람 무료 (10가지 건축 재료 의자 체험 포함)",
-    discount: "무료 전시",
-    parkingShort: "대중교통 권장",
-    parkingDetail: "1·2호선 시청역 3번 출구 인근 · 도심 주차 혼잡으로 대중교통 유리",
+    priceShort: "무료", priceDetail: "전시 관람 무료 (10가지 건축 재료 의자 체험 포함)",
+    discount: "무료 전시", free: true,
+    parkingShort: "대중교통 권장", parkingDetail: "1·2호선 시청역 3번 출구 인근 · 도심 주차 혼잡으로 대중교통 유리",
     tips: "쓰레기 발전소 지붕에 스키장을 올린 코펜하겐 건축팀 BIG의 대표 재료·설계 체험전.",
-    tags: ["free", "night"],
-    labels: ["무료", "야간개관"]
+    family: false, badges: ["야간개관"]
   },
   {
-    id: "skate",
-    title: "서울광장 스케이트장 SEOUL ON ICE",
-    venue: "서울광장 (시청)",
-    start: "2026-12-18",
-    end: "2027-02-09",
-    closedDow: [],
+    id: "skate", title: "서울광장 스케이트장 SEOUL ON ICE", venue: "서울광장 (시청)",
+    region: "서울", kind: "체험", start: "2026-12-18", end: "2027-02-09",
+    closedDow: [], closedDates: [], closedNote: "야외 행사 · 한파·미세먼지 특보 시 운영 변동",
     hours: "회차별 운영 · 12/24~25 새벽 1시 연장·스노우 버블",
-    priceShort: "1,000원",
-    priceDetail: "1시간 1,000원 (스케이트 장비 대여 포함, 22년째 동결)",
-    discount: "매 회차 현장 발권 300매 별도 운영",
-    parkingShort: "대중교통 권장",
-    parkingDetail: "시청역 바로 앞 · 도심 주차장 이용 대신 지하철 이동 추천",
+    priceShort: "1,000원", priceDetail: "1시간 1,000원 (스케이트 장비 대여 포함, 22년째 동결)",
+    discount: "매 회차 현장 발권 300매 별도 운영", free: false,
+    parkingShort: "대중교통 권장", parkingDetail: "시청역 바로 앞 · 도심 주차장 이용 대신 지하철 이동 추천",
     tips: "야외 행사라 미세먼지·한파 특보 시 운영 변동 가능. 장갑 지참 필수.",
-    tags: ["family", "night"],
-    labels: ["가족·아이", "야간개관"]
+    family: true, badges: ["야간개관", "야외"]
   },
   {
-    id: "jamin",
-    title: "다비드 자맹: 자유로이, 해방되어",
-    venue: "예술의전당 한가람미술관 제7전시실 (서초)",
-    start: "2026-12-10",
-    end: "2027-03-28",
-    closedDow: [1],
+    id: "jamin", title: "다비드 자맹: 자유로이, 해방되어", venue: "예술의전당 한가람미술관 제7전시실 (서초)",
+    region: "서울", kind: "전시", start: "2026-12-10", end: "2027-03-28",
+    closedDow: [1], closedDates: [], closedNote: "매주 월요일 휴관",
     hours: "10:00~19:00 (입장 마감 18:30)",
-    priceShort: "성인 15,000원",
-    priceDetail: "성인 15,000원 / 만 3~18세·만 65세+ 12,000원",
-    discount: "예술의전당 회원 20%(등급별 매수 상이), 장애인·국가유공자 20%",
-    parkingShort: "3시간 4~6천원",
-    parkingDetail: "예술의전당 주차장 기준 3시간 평일 4,000원 / 주말 6,000원",
+    priceShort: "성인 15,000원", priceDetail: "성인 15,000원 / 만 3~18세·만 65세+ 12,000원",
+    discount: "예술의전당 회원 20%(등급별 매수 상이), 장애인·국가유공자 20%", free: false,
+    parkingShort: "3시간 4~6천원", parkingDetail: ART_PARK_DETAIL,
     tips: "본관이 아니라 비타민스테이션 안 제7전시실. 《미라》 전시와 하루에 묶어 보기 좋음.",
-    tags: ["paid"],
-    labels: ["유료"]
+    family: false, badges: []
   },
   {
-    id: "lautrec",
-    title: "툴루즈 로트렉과 수잔 발라동",
-    venue: "세종미술관 1관 (광화문)",
-    start: "2026-11-07",
-    end: "2027-02-09",
-    closedDow: [],
+    id: "lautrec", title: "툴루즈 로트렉과 수잔 발라동", venue: "세종미술관 1관 (광화문)",
+    region: "서울", kind: "전시", start: "2026-11-07", end: "2027-02-09",
+    closedDow: [], closedDates: [], closedNote: "휴무일 없음 (성탄절·월요일에도 관람 가능)",
     hours: "10:00~19:00 (입장 마감 18:00)",
-    priceShort: "성인 23,000원",
-    priceDetail: "성인 23,000 / 청소년 18,000 / 어린이 15,000 / 36개월 미만 무료",
-    discount: "장애인·국가유공자 50% (현장 증빙)",
-    parkingShort: "자체주차 없음",
-    parkingDetail: "자체 주차장 없음 → 세종로 공영주차장 이용 (주말 만차 잦음). 5호선 광화문역 1·8번 출구 연결",
+    priceShort: "성인 23,000원", priceDetail: "성인 23,000 / 청소년 18,000 / 어린이 15,000 / 36개월 미만 무료",
+    discount: "장애인·국가유공자 50% (현장 증빙)", free: false,
+    parkingShort: "자체주차 없음", parkingDetail: "자체 주차장 없음 → 세종로 공영주차장 이용 (주말 만차 잦음). 5호선 광화문역 1·8번 출구 연결",
     tips: "휴무일 없어 성탄절·월요일에도 관람 가능. 한불 수교 140주년 원화전.",
-    tags: ["paid"],
-    labels: ["유료"]
+    family: false, badges: []
   },
   {
-    id: "delacroix",
-    title: "사랑을 담아, 미셸 들라크루아 드림",
-    venue: "롯데뮤지엄 (잠실 롯데월드타워 7층)",
-    start: "2026-12-04",
-    end: "2027-03-07",
-    closedDow: [],
+    id: "delacroix", title: "사랑을 담아, 미셸 들라크루아 드림", venue: "롯데뮤지엄 (잠실 롯데월드타워 7층)",
+    region: "서울", kind: "전시", start: "2026-12-04", end: "2027-03-07",
+    closedDow: [], closedDates: [], closedNote: "월 1회 휴관 — 공식 홈페이지 확인",
     hours: "10:30~19:00 (입장 마감 18:30 · 월 1회 휴관 확인)",
-    priceShort: "성인 20,000원",
-    priceDetail: "성인 20,000 / 청소년·어린이 13,000 / 만 3세 미만 무료",
-    discount: "할인 가이드는 홈페이지 공지 확인",
-    parkingShort: "잠실역 연결",
-    parkingDetail: "2·8호선 잠실역 지하 연결로 겨울 실내 이동 최적. 타워몰 식사·쇼핑 한 번에 해결.",
+    priceShort: "성인 20,000원", priceDetail: "성인 20,000 / 청소년·어린이 13,000 / 만 3세 미만 무료",
+    discount: "할인 가이드는 홈페이지 공지 확인", free: false,
+    parkingShort: "잠실역 연결", parkingDetail: "2·8호선 잠실역 지하 연결로 겨울 실내 이동 최적. 타워몰 식사·쇼핑 한 번에 해결.",
     tips: "성탄절에도 정상 운영. 아이와 함께라면 롯데월드·서울스카이 티켓과 하루 코스 구성 추천.",
-    tags: ["paid", "family"],
-    labels: ["유료", "가족·아이"]
+    family: true, badges: []
   },
   {
-    id: "hoam",
-    title: "2026 아트스펙트럼 (사전예약 필수)",
-    venue: "호암미술관 (경기 용인)",
-    start: "2026-09-01",
-    end: "2026-12-27",
-    closedDow: [1],
+    id: "hoam", title: "2026 아트스펙트럼 (사전예약 필수)", venue: "호암미술관 (경기 용인)",
+    region: "경기·인천", kind: "전시", start: "2026-09-01", end: "2026-12-27",
+    closedDow: [1], closedDates: [], closedNote: "매주 월요일 휴관",
     hours: "10:00~18:00 (매표 마감 17:00)",
-    priceShort: "성인 16,000원",
-    priceDetail: "온라인 예매 기준 성인 16,000원 (전통정원 희원·묵시암 포함)",
-    discount: "할인·무료 입장은 매표소 증빙 확인 후 적용 (단체 할인 없음)",
-    parkingShort: "30분 1,500원",
-    parkingDetail: "최초 30분 무료, 이후 30분당 1,500원 / 일 최대 15,000원 (사전 정산 시 30분당 1,200원)",
+    priceShort: "성인 16,000원", priceDetail: "온라인 예매 기준 성인 16,000원 (전통정원 희원·묵시암 포함)",
+    discount: "할인·무료 입장은 매표소 증빙 확인 후 적용 (단체 할인 없음)", free: false,
+    parkingShort: "30분 1,500원", parkingDetail: "최초 30분 무료, 이후 30분당 1,500원 / 일 최대 15,000원 (사전 정산 시 30분당 1,200원)",
     tips: "100% 사전 예약제(현장 발권 불가, 관람 14일 전 10시 오픈). 12/27 종료 임박.",
-    tags: ["paid", "deadline"],
-    labels: ["유료", "마감임박"]
+    family: false, badges: []
+  },
+
+  /* ================= 서울 · 전시 추가 ================= */
+  {
+    id: "seodoho", title: "서도호", venue: "국립현대미술관 서울 (종로)",
+    region: "서울", kind: "전시", start: "2026-12-21", end: "2027-02-09",
+    closedDow: [], closedDates: [], closedNote: "월 휴관 여부는 공식 홈페이지 확인",
+    hours: CHECK_HOURS,
+    priceShort: "공식 확인", priceDetail: "무료/유료 및 예매 조건 공식 홈페이지 확인",
+    discount: CHECK_DISC, free: null,
+    parkingShort: "공식 확인", parkingDetail: CHECK_PARK,
+    tips: "온라인 예약 매진이 잦으니 방문 전 예약 현황 확인. 국립현대미술관 서울관 전시.",
+    family: false, badges: []
+  },
+  {
+    id: "uffizi", title: "우피치미술관 특별전: 보티첼리, 르네상스의 서막을 열다", venue: "예술의전당 한가람미술관 (서초)",
+    region: "서울", kind: "전시", start: "2027-01-22", end: "2027-05-30",
+    closedDow: [], closedDates: [], closedNote: CHECK_CLOSED,
+    hours: CHECK_HOURS,
+    priceShort: "공식 확인", priceDetail: CHECK_PRICE,
+    discount: CHECK_DISC, free: null,
+    parkingShort: ART_PARK_SHORT, parkingDetail: ART_PARK_DETAIL,
+    tips: "우피치미술관 특별전 · 예술의전당 한가람미술관.",
+    family: false, badges: []
+  },
+  {
+    id: "monet_mondrian", title: "새로운 지평: 모네에서 몬드리안까지", venue: "예술의전당 한가람미술관 (서초)",
+    region: "서울", kind: "전시", start: "2027-01-28", end: "2027-05-30",
+    closedDow: [], closedDates: [], closedNote: CHECK_CLOSED,
+    hours: CHECK_HOURS,
+    priceShort: "공식 확인", priceDetail: CHECK_PRICE,
+    discount: CHECK_DISC, free: null,
+    parkingShort: ART_PARK_SHORT, parkingDetail: ART_PARK_DETAIL,
+    tips: "보이만스 판뵈닝언 미술관 소장품 · 예술의전당 한가람미술관.",
+    family: false, badges: []
+  },
+  {
+    id: "picasso_smith", title: "피카소, 폴 스미스의 시선", venue: "예술의전당 한가람디자인미술관 (서초)",
+    region: "서울", kind: "전시", start: "2027-02-23", end: "2027-06-27",
+    closedDow: [], closedDates: [], closedNote: CHECK_CLOSED,
+    hours: CHECK_HOURS,
+    priceShort: "공식 확인", priceDetail: CHECK_PRICE,
+    discount: CHECK_DISC, free: null,
+    parkingShort: ART_PARK_SHORT, parkingDetail: ART_PARK_DETAIL,
+    tips: "피카소와 디자이너 폴 스미스의 시선으로 본 전시 · 예술의전당 한가람디자인미술관.",
+    family: false, badges: []
+  },
+  {
+    id: "yang", title: "함께해, 양! -멀고도 가까운 양 이야기-", venue: "국립민속박물관 (종로)",
+    region: "서울", kind: "전시", start: "2026-12-08", end: "2027-03-01",
+    closedDow: [], closedDates: [], closedNote: CHECK_CLOSED,
+    hours: CHECK_HOURS,
+    priceShort: "무료", priceDetail: "무료 관람",
+    discount: "무료 전시 · 관람 안내 공식 홈페이지 확인", free: true,
+    parkingShort: "공식 확인", parkingDetail: CHECK_PARK,
+    tips: "양을 주제로 한 가족 전시 · 국립민속박물관.",
+    family: true, badges: []
+  },
+
+  /* ================= 서울 · 공연 추가 ================= */
+  {
+    id: "mozart", title: "뮤지컬 모차르트! (8번째 시즌)", venue: "예술의전당 오페라극장 (서초)",
+    region: "서울", kind: "공연", start: "2027-01-16", end: "2027-03-14",
+    closedDow: [1], closedDates: [], closedNote: "월 공연 없음",
+    hours: "회차별 공연 시간 예매처 확인 · 러닝타임 170분 · 8세 이상",
+    priceShort: "R 18만원", priceDetail: "R·OP 180,000 / S 150,000 / A 120,000 / B 90,000원",
+    discount: CHECK_DISC, free: false,
+    parkingShort: ART_PARK_SHORT, parkingDetail: ART_PARK_DETAIL,
+    tips: "출연 박은태·김준수·규현·김지훈. 8번째 시즌.",
+    family: false, badges: []
+  },
+  {
+    id: "hamilton_seoul", title: "뮤지컬 해밀턴 내한공연 (서울)", venue: "세종문화회관 대극장 (광화문)",
+    region: "서울", kind: "공연", start: "2027-01-21", end: "2027-03-20",
+    closedDow: [1], closedDates: [], closedNote: "월 공연 없음",
+    hours: "회차별 공연 시간 예매처 확인 · 러닝타임 170분 · 중학생 이상",
+    priceShort: "VIP 22만원", priceDetail: "VIP 220,000 / R 180,000 / S 140,000 / A 100,000 / B 70,000원",
+    discount: CHECK_DISC, free: false,
+    parkingShort: "공식 확인", parkingDetail: CHECK_PARK + " (5호선 광화문역 인근)",
+    tips: "해밀턴 내한공연 서울 공연 · 회차·캐스팅 등 세부 정보는 공식 예매처 확인.",
+    family: false, badges: []
+  },
+  {
+    id: "rebecca", title: "뮤지컬 레베카 (8번째 시즌)", venue: "충무아트센터 대극장 (중구)",
+    region: "서울", kind: "공연", start: "2026-11-24", end: "2027-03-14",
+    closedDow: [], closedDates: [], closedNote: "공연 없는 요일은 예매처 확인",
+    hours: "회차별 공연 시간 예매처 확인 · 러닝타임 170분 · 8세 이상",
+    priceShort: "VIP 18만원", priceDetail: "VIP 180,000 / R 150,000 / S 120,000 / A 90,000원",
+    discount: CHECK_DISC, free: false,
+    parkingShort: "공식 확인", parkingDetail: CHECK_PARK,
+    tips: "8번째 시즌 · 충무아트센터 대극장.",
+    family: false, badges: []
+  },
+  {
+    id: "chicago", title: "뮤지컬 시카고", venue: "LG아트센터 서울 LG SIGNATURE홀 (강서)",
+    region: "서울", kind: "공연", start: "2026-12-05", end: "2027-03-14",
+    closedDow: [1], closedDates: [], closedNote: "월 공연 없음",
+    hours: "회차별 공연 시간 예매처 확인 · 러닝타임 145분 · 14세 이상",
+    priceShort: "VIP 17만원", priceDetail: "VIP·OP 170,000 / R 150,000 / S 110,000 / A 80,000원",
+    discount: CHECK_DISC, free: false,
+    parkingShort: "공식 확인", parkingDetail: CHECK_PARK,
+    tips: "LG아트센터 서울 LG SIGNATURE홀 공연.",
+    family: false, badges: []
+  },
+  {
+    id: "frozen", title: "뮤지컬 겨울왕국 (한국 초연)", venue: "샤롯데씨어터 (송파)",
+    region: "서울", kind: "공연", start: "2026-08-13", end: "2027-03-01",
+    closedDow: [], closedDates: [], closedNote: "공연 없는 요일은 예매처 확인",
+    hours: "회차별 공연 시간 예매처 확인 · 러닝타임 135분 · 8세 이상",
+    priceShort: "VIP 19만원", priceDetail: "VIP 190,000 / R 160,000 / S 130,000 / A 90,000원",
+    discount: CHECK_DISC, free: false,
+    parkingShort: "공식 확인", parkingDetail: CHECK_PARK,
+    tips: "한국 초연 · 샤롯데씨어터.",
+    family: true, badges: []
+  },
+  {
+    id: "numberblocks", title: "아동 뮤지컬 넘버블록스 시즌2: 자이언트 랜드를 찾아서", venue: "국립중앙박물관 극장 용 (용산)",
+    region: "서울", kind: "공연", start: "2027-01-08", end: "2027-03-01",
+    closedDow: [], closedDates: [], closedNote: "공연 없는 요일은 예매처 확인",
+    hours: "공연 시간·관람연령은 예매처 확인",
+    priceShort: "VIP 7.7만원", priceDetail: "VIP 77,000 ~ S 44,000원",
+    discount: CHECK_DISC, free: false,
+    parkingShort: "공식 확인", parkingDetail: CHECK_PARK,
+    tips: "아동 뮤지컬 · 국립중앙박물관 극장 용.",
+    family: true, badges: []
+  },
+  {
+    id: "catchu", title: "아동 뮤지컬 사랑의 하츄핑: 고래보석의 전설", venue: "올림픽공원 우리금융아트홀 (송파)",
+    region: "서울", kind: "공연", start: "2027-01-09", end: "2027-03-01",
+    closedDow: [], closedDates: [], closedNote: "공연 없는 요일은 예매처 확인",
+    hours: "공연 시간·관람연령은 예매처 확인",
+    priceShort: "VIP 8만원", priceDetail: "VIP 80,000 ~ S 50,000원",
+    discount: CHECK_DISC, free: false,
+    parkingShort: "공식 확인", parkingDetail: CHECK_PARK,
+    tips: "아동 뮤지컬 · 올림픽공원 우리금융아트홀.",
+    family: true, badges: []
+  },
+  {
+    id: "siren", title: "창작 초연 뮤지컬 세이렌", venue: "샤롯데씨어터 (송파)",
+    region: "서울", kind: "공연", start: "2027-03-24", end: "2027-06-13",
+    closedDow: [], closedDates: [], closedNote: "공연 없는 요일은 예매처 확인",
+    hours: "공연 시간·관람연령은 예매처 확인",
+    priceShort: "티켓가 추후 공개", priceDetail: "티켓가 추후 공개 (예매처 확인)",
+    discount: CHECK_DISC, free: null,
+    parkingShort: "공식 확인", parkingDetail: CHECK_PARK,
+    tips: "창작 초연 뮤지컬 · 티켓 가격 추후 공개.",
+    family: false, badges: []
+  },
+
+  /* ================= 경기·인천 ================= */
+  {
+    id: "okeeffe", title: "조지아 오키프와 미국 모더니즘", venue: "국립현대미술관 과천 (경기 과천)",
+    region: "경기·인천", kind: "전시", start: "2026-11-12", end: "2027-03-21",
+    closedDow: [1], closedDates: [], closedNote: "매주 월요일 휴관",
+    hours: "화~일 10:00~18:00",
+    priceShort: "관람권 3,000원", priceDetail: "과천 전시관람권 3,000원",
+    discount: CHECK_DISC, free: false,
+    parkingShort: "공식 확인", parkingDetail: CHECK_PARK,
+    tips: "시카고미술관 협력 전시 · 과천 1층 2전시실. 4월부터 부산현대미술관에서 이어질 예정.",
+    family: false, badges: []
+  },
+  {
+    id: "spanish", title: "스페인 미술 거장전: 피카소·미로·달리", venue: "고양시립 아람미술관 (경기 고양)",
+    region: "경기·인천", kind: "전시", start: "2026-10-21", end: "2027-02-21",
+    closedDow: [], closedDates: [], closedNote: CHECK_CLOSED,
+    hours: CHECK_HOURS,
+    priceShort: "공식 확인", priceDetail: CHECK_PRICE,
+    discount: CHECK_DISC, free: null,
+    parkingShort: "공식 확인", parkingDetail: CHECK_PARK,
+    tips: "피카소·미로·달리 스페인 미술 거장전 · 고양시립 아람미술관.",
+    family: false, badges: []
+  },
+  {
+    id: "love_labor", title: "사랑노동아시아하기 (경기도미술관 20주년 특별전)", venue: "경기도미술관 (경기 안산)",
+    region: "경기·인천", kind: "전시", start: "2026-10-29", end: "2027-02-14",
+    closedDow: [], closedDates: [], closedNote: CHECK_CLOSED,
+    hours: CHECK_HOURS,
+    priceShort: "공식 확인", priceDetail: CHECK_PRICE,
+    discount: CHECK_DISC, free: null,
+    parkingShort: "공식 확인", parkingDetail: CHECK_PARK,
+    tips: "경기도미술관 20주년 특별전.",
+    family: false, badges: []
+  },
+  {
+    id: "light", title: "과천관 40주년 프로젝트: 빛의 상상들", venue: "국립현대미술관 과천 (경기 과천)",
+    region: "경기·인천", kind: "전시", start: "2026-07-10", end: "2027-10-31",
+    closedDow: [], closedDates: [], closedNote: CHECK_CLOSED,
+    hours: CHECK_HOURS,
+    priceShort: "공식 확인", priceDetail: CHECK_PRICE,
+    discount: CHECK_DISC, free: null,
+    parkingShort: "공식 확인", parkingDetail: CHECK_PARK,
+    tips: "국립현대미술관 과천관 40주년 프로젝트 · 2027년 10월까지 이어지는 장기 전시.",
+    family: false, badges: []
+  },
+
+  /* ================= 부산 ================= */
+  {
+    id: "hamilton_busan", title: "뮤지컬 해밀턴 내한공연 (부산)", venue: "드림씨어터 (부산 남구)",
+    region: "부산", kind: "공연", start: "2026-12-17", end: "2027-01-16",
+    closedDow: [], closedDates: [], closedNote: "공연 없는 요일은 예매처 확인",
+    hours: "회차별 공연 시간 예매처 확인",
+    priceShort: "예매처 확인", priceDetail: "티켓 가격·예매 정보 공식 예매처 확인",
+    discount: CHECK_DISC, free: null,
+    parkingShort: "공식 확인", parkingDetail: CHECK_PARK,
+    tips: "해밀턴 부산 내한공연 · 드림씨어터.",
+    family: false, badges: []
+  },
+  {
+    id: "monet_busan", title: "모네와 인상파 : 빛이 머문 순간들 (레플리카展)", venue: "문화플랫폼 전시장 (부산 동구)",
+    region: "부산", kind: "전시", start: "2027-01-02", end: "2027-03-21",
+    closedDow: [1], closedDates: ["2027-02-07", "2027-02-10", "2027-03-02"],
+    closedNote: "매주 월요일 휴관 · 설당일(2/7)·대체휴관(2/10, 3/2) 휴관",
+    hours: "10:00~19:00 (입장 마감 18:00)",
+    priceShort: "성인 12,000원", priceDetail: "성인 12,000 / 청소년 10,000 / 어린이 9,000 / 36개월 미만 무료",
+    discount: "얼리버드 30% (8,400원, ~1/1 판매·~1/31 사용) · 동구민·한복 50%", free: false,
+    parkingShort: "부산진역 공영주차장 1시간 무료", parkingDetail: "부산진역 공영주차장 — 유료 관람객 1시간 무료",
+    tips: "무료 도슨트 매일 14:00·15:30·17:00. 레플리카 전시.",
+    family: false, badges: []
+  },
+  {
+    id: "fmoa", title: "Future Museology 퓨쳐뮤지올로지", venue: "부산시립미술관 (부산 해운대)",
+    region: "부산", kind: "전시", start: "2026-09-17", end: "2027-03-14",
+    closedDow: [], closedDates: [], closedNote: CHECK_CLOSED,
+    hours: CHECK_HOURS,
+    priceShort: "무료", priceDetail: "무료 관람",
+    discount: "무료 전시", free: true,
+    parkingShort: "공식 확인", parkingDetail: CHECK_PARK,
+    tips: "부산시립미술관 기획전.",
+    family: false, badges: []
+  },
+  {
+    id: "bmoca", title: "2026 부산현대미술관 플랫폼_공생 직조", venue: "부산현대미술관 (부산 사하구)",
+    region: "부산", kind: "전시", start: "2026-12-11", end: "2027-03-07",
+    closedDow: [], closedDates: [], closedNote: CHECK_CLOSED,
+    hours: CHECK_HOURS,
+    priceShort: "무료", priceDetail: "무료 관람",
+    discount: "무료 전시", free: true,
+    parkingShort: "공식 확인", parkingDetail: CHECK_PARK,
+    tips: "2026 부산현대미술관 플랫폼 전시.",
+    family: false, badges: []
+  },
+  {
+    id: "comicworld", title: "코믹월드 부산", venue: "벡스코 (부산 해운대)",
+    region: "부산", kind: "전시", start: "2027-02-27", end: "2027-02-28",
+    closedDow: [], closedDates: [], closedNote: "행사 기간 내 휴관일 없음",
+    hours: CHECK_HOURS,
+    priceShort: "예매처 확인", priceDetail: CHECK_PRICE,
+    discount: CHECK_DISC, free: null,
+    parkingShort: "공식 확인", parkingDetail: CHECK_PARK,
+    tips: "부산 벡스코에서 열리는 코믹월드.",
+    family: true, badges: []
+  },
+
+  /* ================= 대구·경북 ================= */
+  {
+    id: "cats_daegu", title: "뮤지컬 캣츠 내한공연 (대구)", venue: "계명아트센터 (대구 달서구)",
+    region: "대구·경북", kind: "공연", start: "2026-12-18", end: "2027-01-03",
+    closedDow: [], closedDates: [], closedNote: "공연 없는 요일은 예매처 확인",
+    hours: "회차별 공연 시간 예매처 확인",
+    priceShort: "예매처 확인", priceDetail: "티켓 가격·예매 정보 공식 예매처 확인",
+    discount: CHECK_DISC, free: null,
+    parkingShort: "공식 확인", parkingDetail: CHECK_PARK,
+    tips: "캣츠 대구 내한공연 · 계명아트센터.",
+    family: false, badges: []
+  },
+  {
+    id: "goya", title: "고야의 판화: 나는 그것을 보았다", venue: "대구미술관 (대구 수성구)",
+    region: "대구·경북", kind: "전시", start: "2026-09-15", end: "2027-02-14",
+    closedDow: [], closedDates: [], closedNote: CHECK_CLOSED,
+    hours: CHECK_HOURS,
+    priceShort: "무료", priceDetail: "무료 관람",
+    discount: "무료 전시", free: true,
+    parkingShort: "공식 확인", parkingDetail: CHECK_PARK,
+    tips: "고야의 판화 전 · 대구미술관.",
+    family: false, badges: []
+  },
+  {
+    id: "picasso_kiki", title: "피카소에서 키키 스미스까지 - 모더니티의 초상", venue: "대구미술관 (대구 수성구)",
+    region: "대구·경북", kind: "전시", start: "2026-11-17", end: "2027-03-14",
+    closedDow: [], closedDates: [], closedNote: CHECK_CLOSED,
+    hours: CHECK_HOURS,
+    priceShort: "공식 확인", priceDetail: CHECK_PRICE,
+    discount: CHECK_DISC, free: null,
+    parkingShort: "공식 확인", parkingDetail: CHECK_PARK,
+    tips: "피카소에서 키키 스미스까지 · 대구미술관.",
+    family: false, badges: []
+  },
+  {
+    id: "goldcrown", title: "금관의 나라 신라문화유산의 정수", venue: "상하이박물관 동관 (중국 상하이 · 국립경주박물관 공동 주최)",
+    region: "대구·경북", kind: "전시", start: "2026-09-23", end: "2027-01-18",
+    closedDow: [2], closedDates: [], closedNote: "매주 화요일 휴관 (국경일 제외)",
+    hours: "10:00~18:00 (입장 마감 17:00)",
+    priceShort: "무료", priceDetail: "입장료 없음 (사전 예약 없이 방문 가능, 유효한 신분증 지참)",
+    discount: "무료 전시", free: true,
+    parkingShort: "공식 확인", parkingDetail: "상하이박물관 공식 안내 확인",
+    tips: "국립경주박물관·상하이박물관 공동 주최로 중국 상하이박물관 동관에서 열리는 전시(국내 일정 아님). 금관총 금관 등 88건 251점.",
+    family: false, badges: ["해외"]
+  },
+
+  /* ================= 대전·충청 ================= */
+  {
+    id: "cats_sejong", title: "뮤지컬 캣츠 내한공연 (세종)", venue: "세종예술의전당 (세종)",
+    region: "대전·충청", kind: "공연", start: "2027-02-26", end: "2027-03-21",
+    closedDow: [], closedDates: [], closedNote: "공연 없는 요일은 예매처 확인",
+    hours: "회차별 공연 시간 예매처 확인",
+    priceShort: "예매처 확인", priceDetail: "티켓 가격·예매 정보 공식 예매처 확인",
+    discount: "조기예매 20% (~1/12)", free: null,
+    parkingShort: "공식 확인", parkingDetail: CHECK_PARK,
+    tips: "충청권 유일 공연 · 세종예술의전당.",
+    family: false, badges: []
+  },
+  {
+    id: "song", title: "우암 송시열의 마지막 당부, 直(곧음)", venue: "국립청주박물관 (충북 청주)",
+    region: "대전·충청", kind: "전시", start: "2026-12-23", end: "2027-03-14",
+    closedDow: [], closedDates: [], closedNote: CHECK_CLOSED,
+    hours: CHECK_HOURS,
+    priceShort: "무료", priceDetail: "무료 관람",
+    discount: "무료 전시", free: true,
+    parkingShort: "공식 확인", parkingDetail: CHECK_PARK,
+    tips: "우암 송시열 특별전 · 국립청주박물관.",
+    family: false, badges: []
+  },
+  {
+    id: "dma", title: "선과 색, 지역의 기억", venue: "대전시립미술관 (대전 유성구)",
+    region: "대전·충청", kind: "전시", start: "2026-10-21", end: "2027-01-31",
+    closedDow: [], closedDates: [], closedNote: CHECK_CLOSED,
+    hours: CHECK_HOURS,
+    priceShort: "무료", priceDetail: "무료 관람",
+    discount: "무료 전시", free: true,
+    parkingShort: "공식 확인", parkingDetail: CHECK_PARK,
+    tips: "대전시립미술관 기획전.",
+    family: false, badges: []
+  },
+  {
+    id: "gongju", title: "한국의 영산, 계룡산", venue: "국립공주박물관 (충남 공주)",
+    region: "대전·충청", kind: "전시", start: "2026-09-22", end: "2027-03-01",
+    closedDow: [], closedDates: [], closedNote: CHECK_CLOSED,
+    hours: CHECK_HOURS,
+    priceShort: "무료", priceDetail: "무료 관람",
+    discount: "무료 전시", free: true,
+    parkingShort: "공식 확인", parkingDetail: CHECK_PARK,
+    tips: "계룡산 특별전 · 국립공주박물관.",
+    family: false, badges: []
+  },
+
+  /* ================= 광주·전라 ================= */
+  {
+    id: "acc", title: "인상파, 찬란한 순간들", venue: "국립아시아문화전당 문화창조원 복합 6관 (광주 동구)",
+    region: "광주·전라", kind: "전시", start: "2026-09-23", end: "2027-02-21",
+    closedDow: [], closedDates: [], closedNote: CHECK_CLOSED,
+    hours: CHECK_HOURS,
+    priceShort: "무료", priceDetail: "무료 관람",
+    discount: "무료 전시", free: true,
+    parkingShort: "공식 확인", parkingDetail: CHECK_PARK,
+    tips: "인상파 전 · 국립아시아문화전당 문화창조원 복합 6관.",
+    family: false, badges: []
+  },
+  {
+    id: "gwangju_hyper", title: "2026 국제 하이퍼리얼리즘: 실재와 환영의 미로", venue: "광주시립미술관 (광주 북구)",
+    region: "광주·전라", kind: "전시", start: "2026-10-14", end: "2027-02-14",
+    closedDow: [], closedDates: [], closedNote: CHECK_CLOSED,
+    hours: CHECK_HOURS,
+    priceShort: "무료", priceDetail: "무료 관람",
+    discount: "무료 전시", free: true,
+    parkingShort: "공식 확인", parkingDetail: CHECK_PARK,
+    tips: "2026 국제 하이퍼리얼리즘 전 · 광주시립미술관.",
+    family: false, badges: []
+  },
+  {
+    id: "naju", title: "마한, 낯선 것을 만나다", venue: "국립나주박물관 (전남 나주)",
+    region: "광주·전라", kind: "전시", start: "2026-10-30", end: "2027-02-21",
+    closedDow: [], closedDates: [], closedNote: CHECK_CLOSED,
+    hours: CHECK_HOURS,
+    priceShort: "공식 확인", priceDetail: CHECK_PRICE,
+    discount: CHECK_DISC, free: null,
+    parkingShort: "공식 확인", parkingDetail: CHECK_PARK,
+    tips: "마한 특별전 · 국립나주박물관.",
+    family: false, badges: []
+  },
+
+  /* ================= 강원 ================= */
+  {
+    id: "parksoogeun", title: "마티에르! 박수근과 함께한 동시대작가展", venue: "양구군립 박수근미술관 (강원 양구)",
+    region: "강원", kind: "전시", start: "2026-07-17", end: "2027-03-07",
+    closedDow: [], closedDates: [], closedNote: CHECK_CLOSED,
+    hours: CHECK_HOURS,
+    priceShort: "공식 확인", priceDetail: CHECK_PRICE,
+    discount: CHECK_DISC, free: null,
+    parkingShort: "공식 확인", parkingDetail: CHECK_PARK,
+    tips: "박수근과 동시대 작가 전 · 양구군립 박수근미술관.",
+    family: false, badges: []
+  },
+  {
+    id: "chuncheon_unified", title: "강원의 통일신라", venue: "국립춘천박물관 (강원 춘천)",
+    region: "강원", kind: "전시", start: "2026-09-15", end: "2028-12-31",
+    closedDow: [], closedDates: [], closedNote: CHECK_CLOSED,
+    hours: CHECK_HOURS,
+    priceShort: "무료", priceDetail: "무료 관람",
+    discount: "무료 전시", free: true,
+    parkingShort: "공식 확인", parkingDetail: CHECK_PARK,
+    tips: "국립춘천박물관 상설·기획 전시실 · 2028년까지 이어지는 장기 전시.",
+    family: false, badges: []
+  },
+  {
+    id: "chuncheon_ancient", title: "강원의 고대", venue: "국립춘천박물관 (강원 춘천)",
+    region: "강원", kind: "전시", start: "2027-02-02", end: "2028-12-31",
+    closedDow: [], closedDates: [], closedNote: CHECK_CLOSED,
+    hours: CHECK_HOURS,
+    priceShort: "무료", priceDetail: "무료 관람",
+    discount: "무료 전시", free: true,
+    parkingShort: "공식 확인", parkingDetail: CHECK_PARK,
+    tips: "국립춘천박물관 · 2027년 2월 개막 예정, 2028년까지 이어지는 장기 전시.",
+    family: false, badges: []
+  },
+
+  /* ================= 제주 ================= */
+  {
+    id: "jeju_kim", title: "찰나의 영원, 제주를 담다 - 고 김영갑 작가 기증 사진전", venue: "국립제주박물관 (제주)",
+    region: "제주", kind: "전시", start: "2026-06-16", end: "2027-03-01",
+    closedDow: [], closedDates: [], closedNote: CHECK_CLOSED,
+    hours: CHECK_HOURS,
+    priceShort: "무료", priceDetail: "무료 관람",
+    discount: "무료 전시", free: true,
+    parkingShort: "공식 확인", parkingDetail: CHECK_PARK,
+    tips: "고 김영갑 작가 기증 사진전 · 국립제주박물관.",
+    family: false, badges: []
+  },
+  {
+    id: "jeju_salon", title: "제주미술사 조명전: 살롱 드 제주", venue: "제주도립미술관 (제주)",
+    region: "제주", kind: "전시", start: "2026-12-08", end: "2027-03-14",
+    closedDow: [], closedDates: [], closedNote: CHECK_CLOSED,
+    hours: CHECK_HOURS,
+    priceShort: "공식 확인", priceDetail: CHECK_PRICE,
+    discount: CHECK_DISC, free: null,
+    parkingShort: "공식 확인", parkingDetail: CHECK_PARK,
+    tips: "제주미술사 조명전 · 제주도립미술관.",
+    family: false, badges: []
+  },
+  {
+    id: "jeju_hyun", title: "김흥수: 하모니즘의 이름으로", venue: "제주현대미술관 (제주)",
+    region: "제주", kind: "전시", start: "2026-11-06", end: "2027-02-14",
+    closedDow: [], closedDates: [], closedNote: CHECK_CLOSED,
+    hours: CHECK_HOURS,
+    priceShort: "공식 확인", priceDetail: CHECK_PRICE,
+    discount: CHECK_DISC, free: null,
+    parkingShort: "공식 확인", parkingDetail: CHECK_PARK,
+    tips: "김흥수 전 · 제주현대미술관.",
+    family: false, badges: []
   }
 ];
 
-const FILTERS = [
+const REGIONS = ["전국", "서울", "경기·인천", "부산", "대구·경북", "대전·충청", "광주·전라", "강원", "제주"];
+const TYPE_FILTERS = [
   { id: "all", label: "전체" },
+  { id: "전시", label: "전시" },
+  { id: "공연", label: "공연" },
   { id: "free", label: "무료" },
   { id: "paid", label: "유료" },
-  { id: "deadline", label: "마감임박" },
   { id: "family", label: "가족·아이" },
-  { id: "night", label: "야간·저녁" }
+  { id: "deadline", label: "마감임박" }
 ];
 
-const YEAR = 2026;
-const MONTH = 12;
-const TODAY = "2026-12-22";
-
-let activeFilter = "all";
-let selectedDate = "";
+/* 표시 월: 2026년 12월 ~ 2027년 6월 (총 7개월) */
+const MONTH_LIST = [];
+(function () {
+  let y = 2026, m = 12;
+  while (true) {
+    MONTH_LIST.push({ y: y, m: m });
+    if (y === 2027 && m === 6) break;
+    m += 1;
+    if (m > 12) { m = 1; y += 1; }
+  }
+})();
 
 const pad = n => String(n).padStart(2, "0");
-const isOpenOn = (expo, dateStr) => {
-  if (dateStr < expo.start || dateStr > expo.end) return false;
-  const d = new Date(dateStr + "T12:00:00");
-  return !expo.closedDow.includes(d.getDay());
-};
+const toStr = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const parseD = s => new Date(s + "T12:00:00");
+const TODAY = toStr(new Date());
+const addDays = (s, n) => { const d = parseD(s); d.setDate(d.getDate() + n); return toStr(d); };
+const diffDays = (a, b) => Math.round((parseD(b) - parseD(a)) / 86400000);
 
-function tagClass(label) {
-  if (label === "무료") return "free";
-  if (label === "마감임박") return "deadline";
-  if (label === "유료") return "paid";
-  if (label === "가족·아이") return "family";
-  return "";
+function monthRange(y, m) {
+  const lastDay = new Date(y, m, 0).getDate();
+  return [`${y}-${pad(m)}-01`, `${y}-${pad(m)}-${pad(lastDay)}`];
+}
+
+function initialMonthIndex() {
+  const key = TODAY.slice(0, 7);
+  const i = MONTH_LIST.findIndex(x => `${x.y}-${pad(x.m)}` === key);
+  if (i >= 0) return i;
+  const first = MONTH_LIST[0], last = MONTH_LIST[MONTH_LIST.length - 1];
+  if (key < `${first.y}-${pad(first.m)}`) return 0;
+  if (key > `${last.y}-${pad(last.m)}`) return MONTH_LIST.length - 1;
+  return 0;
+}
+
+let viewMonth = initialMonthIndex();
+let activeRegion = "전국";
+let activeType = "all";
+let selectedDate = "";
+
+function isOpenOn(e, dateStr) {
+  if (dateStr < e.start || dateStr > e.end) return false;
+  if (e.closedDates && e.closedDates.indexOf(dateStr) >= 0) return false;
+  if (e.closedDow && e.closedDow.length) {
+    const dow = parseD(dateStr).getDay();
+    if (e.closedDow.indexOf(dow) >= 0) return false;
+  }
+  return true;
+}
+
+function getRefDate() {
+  if (selectedDate) return selectedDate;
+  const cur = MONTH_LIST[viewMonth];
+  const r = monthRange(cur.y, cur.m);
+  if (TODAY < r[0]) return r[0];
+  if (TODAY > r[1]) return r[1];
+  return TODAY;
+}
+
+function isDeadline(e, ref) {
+  if (!ref) return false;
+  return e.end >= ref && e.end <= addDays(ref, 14);
+}
+
+function matchType(e, ref) {
+  switch (activeType) {
+    case "all": return true;
+    case "전시": return e.kind === "전시" || e.kind === "체험";
+    case "공연": return e.kind === "공연";
+    case "free": return e.free === true;
+    case "paid": return e.free === false;
+    case "family": return !!e.family;
+    case "deadline": return isDeadline(e, ref);
+    default: return true;
+  }
+}
+
+function getPool() {
+  const ref = getRefDate();
+  return EXPOS.filter(e => (activeRegion === "전국" || e.region === activeRegion) && matchType(e, ref));
+}
+
+function kindKey(kind) {
+  if (kind === "공연") return "perf";
+  if (kind === "체험") return "exp";
+  return "ex";
+}
+
+function tagsFor(e, ref) {
+  const list = [];
+  list.push({ cls: "kind-" + kindKey(e.kind), label: e.kind });
+  list.push({ cls: "", label: e.region });
+  if (e.free === true) list.push({ cls: "free", label: "무료" });
+  if (e.free === false) list.push({ cls: "paid", label: "유료" });
+  if (e.family) list.push({ cls: "family", label: "가족·아이" });
+  (e.badges || []).forEach(b => list.push({ cls: "", label: b }));
+  if (isDeadline(e, ref)) {
+    const n = diffDays(ref, e.end);
+    list.push({ cls: "deadline", label: n <= 0 ? "오늘 마감" : "마감 D-" + n });
+  }
+  return list;
+}
+
+function tagHTML(list) {
+  return list.map(t => `<span class="ex-tag ${t.cls}">${t.label}</span>`).join("");
+}
+
+function rangeText(e) {
+  const a = e.start.replace(/-/g, ".");
+  const b = e.end.replace(/-/g, ".");
+  return `${a} ~ ${b}`;
+}
+
+function renderMonthBar() {
+  const cur = MONTH_LIST[viewMonth];
+  document.getElementById("calTitle").textContent = `${cur.y}년 ${cur.m}월`;
+  document.getElementById("prevMonthBtn").disabled = viewMonth === 0;
+  document.getElementById("nextMonthBtn").disabled = viewMonth === MONTH_LIST.length - 1;
 }
 
 function renderCalendar() {
+  const cur = MONTH_LIST[viewMonth];
   const grid = document.getElementById("calendarGrid");
   grid.innerHTML = "";
-  const firstDow = new Date(YEAR, MONTH - 1, 1).getDay();
+  const pool = getPool();
+  const daysInMonth = new Date(cur.y, cur.m, 0).getDate();
+  const firstDow = new Date(cur.y, cur.m - 1, 1).getDay();
+
   for (let i = 0; i < firstDow; i++) {
     const empty = document.createElement("div");
     empty.className = "ex-day empty";
     grid.appendChild(empty);
   }
-  for (let d = 1; d <= 31; d++) {
-    const dateStr = `${YEAR}-${pad(MONTH)}-${pad(d)}`;
-    const openCount = EXPOS.filter(e => isOpenOn(e, dateStr)).length;
-    const hasDeadline = EXPOS.some(e => e.end === dateStr);
+  for (let d = 1; d <= daysInMonth; d++) {
+    const dateStr = `${cur.y}-${pad(cur.m)}-${pad(d)}`;
+    const openCount = pool.filter(e => isOpenOn(e, dateStr)).length;
+    const hasDeadline = pool.some(e => e.end === dateStr);
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "ex-day" + (dateStr === TODAY ? " today" : "") + (dateStr === selectedDate ? " selected" : "");
-    btn.innerHTML = `<span>${d}</span><span class="ex-dots">${openCount > 0 ? '<span class="ex-dot"></span>' : ''}${hasDeadline ? '<span class="ex-dot deadline"></span>' : ''}</span>`;
+    btn.setAttribute("aria-label", `${cur.m}월 ${d}일` + (hasDeadline ? " 마감일" : ""));
+    btn.setAttribute("aria-pressed", dateStr === selectedDate ? "true" : "false");
+    btn.innerHTML = `<span>${d}</span><span class="ex-dots">${openCount > 0 ? '<span class="ex-dot"></span>' : ""}${hasDeadline ? '<span class="ex-dot deadline"></span>' : ""}</span>`;
     btn.onclick = () => {
       selectedDate = selectedDate === dateStr ? "" : dateStr;
       renderCalendar();
@@ -617,14 +1204,17 @@ function renderCalendar() {
   }
 
   const summary = document.getElementById("daySummary");
+  const [first, last] = monthRange(cur.y, cur.m);
   if (!selectedDate) {
-    summary.innerHTML = `<span><strong>전체 일정</strong> · 날짜를 눌러 휴관일 확인</span>`;
+    const monthCount = pool.filter(e => e.start <= last && e.end >= first).length;
+    const monthClosing = pool.filter(e => e.end >= first && e.end <= last).length;
+    summary.innerHTML = `<span><strong>${cur.y}년 ${cur.m}월</strong> · 운영 ${monthCount}곳${monthClosing ? " · 이 달 마감 " + monthClosing + "건" : ""}</span><span>날짜를 눌러 확인</span>`;
   } else {
-    const dt = new Date(selectedDate + "T12:00:00");
-    const dowNames = ["일","월","화","수","목","금","토"];
-    const openCount = EXPOS.filter(e => isOpenOn(e, selectedDate)).length;
-    const closingCount = EXPOS.filter(e => e.end === selectedDate).length;
-    summary.innerHTML = `<span><strong>${MONTH}/${dt.getDate()}(${dowNames[dt.getDay()]})</strong> 운영 ${openCount}곳${closingCount ? " · 마감 " + closingCount + "건" : ""}</span><button type="button" class="ex-reset" id="resetDayBtn">해제</button>`;
+    const dt = parseD(selectedDate);
+    const dowNames = ["일", "월", "화", "수", "목", "금", "토"];
+    const openCount = pool.filter(e => isOpenOn(e, selectedDate)).length;
+    const closingCount = pool.filter(e => e.end === selectedDate).length;
+    summary.innerHTML = `<span><strong>${dt.getMonth() + 1}/${dt.getDate()}(${dowNames[dt.getDay()]})</strong> 운영 ${openCount}곳${closingCount ? " · 마감 " + closingCount + "건" : ""}</span><button type="button" class="ex-reset" id="resetDayBtn">해제</button>`;
     document.getElementById("resetDayBtn").onclick = () => {
       selectedDate = "";
       renderCalendar();
@@ -633,17 +1223,38 @@ function renderCalendar() {
   }
 }
 
-function renderFilters() {
-  const box = document.getElementById("filterChips");
+function renderRegionChips() {
+  const box = document.getElementById("regionChips");
   box.innerHTML = "";
-  FILTERS.forEach(f => {
+  REGIONS.forEach(r => {
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = "ex-chip" + (activeFilter === f.id ? " active" : "");
-    btn.textContent = f.label;
+    btn.className = "ex-chip" + (activeRegion === r ? " active" : "");
+    btn.textContent = r;
+    btn.setAttribute("aria-pressed", activeRegion === r ? "true" : "false");
     btn.onclick = () => {
-      activeFilter = f.id;
-      renderFilters();
+      activeRegion = r;
+      renderRegionChips();
+      renderCalendar();
+      renderList();
+    };
+    box.appendChild(btn);
+  });
+}
+
+function renderTypeChips() {
+  const box = document.getElementById("filterChips");
+  box.innerHTML = "";
+  TYPE_FILTERS.forEach(f => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "ex-chip" + (activeType === f.id ? " active" : "");
+    btn.textContent = f.label;
+    btn.setAttribute("aria-pressed", activeType === f.id ? "true" : "false");
+    btn.onclick = () => {
+      activeType = f.id;
+      renderTypeChips();
+      renderCalendar();
       renderList();
     };
     box.appendChild(btn);
@@ -651,15 +1262,23 @@ function renderFilters() {
 }
 
 function renderList() {
+  const cur = MONTH_LIST[viewMonth];
+  const [first, last] = monthRange(cur.y, cur.m);
+  const ref = getRefDate();
+  const pool = getPool();
+  let rows = pool.filter(e => e.start <= last && e.end >= first);
+  if (selectedDate) rows = rows.filter(e => isOpenOn(e, selectedDate));
+  rows.sort((a, b) => a.end.localeCompare(b.end) || a.start.localeCompare(b.start) || a.title.localeCompare(b.title));
+
+  const head = document.getElementById("listCount");
+  const scope = selectedDate
+    ? `${parseD(selectedDate).getMonth() + 1}/${parseD(selectedDate).getDate()}`
+    : `${cur.y}년 ${cur.m}월`;
+  head.innerHTML = `<strong>${scope}</strong> · ${rows.length}개 일정`;
+
   const list = document.getElementById("expoList");
-  const rows = EXPOS.filter(e => {
-    if (activeFilter !== "all" && !e.tags.includes(activeFilter)) return false;
-    if (selectedDate && !isOpenOn(e, selectedDate)) return false;
-    return true;
-  });
-  document.getElementById("listCount").textContent = `${rows.length}개 전시·행사`;
   if (!rows.length) {
-    list.innerHTML = `<div style="padding:28px 16px;text-align:center;color:#6b7078;font-size:14px">조건에 맞는 전시가 없어요.</div>`;
+    list.innerHTML = `<div class="ex-empty">이 달·조건에 맞는 일정이 없어요.<br>다른 달이나 지역·유형 필터를 골라 보세요.</div>`;
     return;
   }
   list.innerHTML = "";
@@ -669,9 +1288,9 @@ function renderList() {
     btn.className = "ex-item";
     btn.innerHTML = `
       <div class="ex-item-main">
-        <div class="ex-tags">${e.labels.map(l => `<span class="ex-tag ${tagClass(l)}">${l}</span>`).join("")}</div>
+        <div class="ex-tags">${tagHTML(tagsFor(e, ref))}</div>
         <div class="ex-item-title">${e.title}</div>
-        <div class="ex-item-meta">${e.venue} · ${e.start.slice(5)}~${e.end.slice(5)}</div>
+        <div class="ex-item-meta">${e.venue} · ${rangeText(e)}</div>
       </div>
       <div class="ex-side">
         <div class="ex-price">${e.priceShort}</div>
@@ -683,13 +1302,14 @@ function renderList() {
 }
 
 function openSheet(expo) {
-  document.getElementById("sheetTags").innerHTML = expo.labels.map(l => `<span class="ex-tag ${tagClass(l)}">${l}</span>`).join("");
+  const ref = getRefDate();
+  document.getElementById("sheetTags").innerHTML = tagHTML(tagsFor(expo, ref));
   document.getElementById("sheetTitle").textContent = expo.title;
-  document.getElementById("sheetVenue").textContent = `${expo.venue} · ${expo.start} ~ ${expo.end}`;
+  document.getElementById("sheetVenue").textContent = `${expo.venue} · ${rangeText(expo)}`;
 
   const facts = [
-    ["운영 시간", expo.hours + (expo.closedDow.includes(1) ? " · 월요일 휴관" : "")],
-    ["입장료 & 할인", `${expo.priceDetail}\n${expo.discount}`],
+    ["운영 시간 & 휴관", expo.hours + "\n" + expo.closedNote],
+    ["입장료·티켓가 & 할인", expo.priceDetail + "\n" + expo.discount],
     ["주차 & 대중교통", expo.parkingDetail],
     ["관람 포인트", expo.tips]
   ];
@@ -703,7 +1323,6 @@ function openSheet(expo) {
     box.appendChild(d);
   });
 
-
   document.getElementById("scrim").classList.add("open");
   document.getElementById("sheet").classList.add("open");
 }
@@ -715,9 +1334,29 @@ function closeSheet() {
 
 document.getElementById("closeSheetBtn").onclick = closeSheet;
 document.getElementById("scrim").onclick = closeSheet;
+document.addEventListener("keydown", ev => { if (ev.key === "Escape") closeSheet(); });
 
+document.getElementById("prevMonthBtn").onclick = () => {
+  if (viewMonth <= 0) return;
+  viewMonth -= 1;
+  selectedDate = "";
+  renderMonthBar();
+  renderCalendar();
+  renderList();
+};
+document.getElementById("nextMonthBtn").onclick = () => {
+  if (viewMonth >= MONTH_LIST.length - 1) return;
+  viewMonth += 1;
+  selectedDate = "";
+  renderMonthBar();
+  renderCalendar();
+  renderList();
+};
+
+renderMonthBar();
+renderRegionChips();
+renderTypeChips();
 renderCalendar();
-renderFilters();
 renderList();
 </script>
 </body>
