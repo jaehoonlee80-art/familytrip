@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>서울 전시·주차·할인 달력 | 아이와 가기 좋은 겨울 실내 전시 - 온 가족 여행 연구소</title>
+<meta name="description" content="2026년 12월 서울·경기 전시·박람회 일정, 휴관일, 입장료 할인, 주차 요금과 아이 동반 동선을 한눈에 확인하세요.">
+<link rel="canonical" href="https://jaehoonlee80-art.github.io/familytrip/korea/exhibitions.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="서울 전시·주차·할인 달력 - 온 가족 여행 연구소">
+<meta property="og:description" content="날짜를 눌러 휴관·마감 여부와 입장료·주차 요금을 바로 확인하는 가족 실내 전시 달력">
+<meta property="og:url" content="https://jaehoonlee80-art.github.io/familytrip/korea/exhibitions.html">
+<meta property="og:image" content="https://jaehoonlee80-art.github.io/familytrip/assets/og-main.jpg">
+<meta property="og:site_name" content="온 가족 여행 연구소">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="/familytrip/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/familytrip/assets/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/familytrip/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/familytrip/assets/site.css">
+<style>
+  :root {
+    --ex-teal: #0f766e;
+    --ex-sky: #0ea5e9;
+    --ex-bg: #f6f7f9;
+    --ex-card: #ffffff;
+    --ex-fill: #f3f4f6;
+    --ex-text: #111214;
+    --ex-quiet: #6b7078;
+    --ex-red: #d92d20;
+    --ex-red-bg: rgba(217, 45, 32, 0.10);
+    --ex-green: #067647;
+    --ex-green-bg: rgba(6, 118, 71, 0.10);
+    --ex-amber: #b54708;
+    --ex-amber-bg: rgba(181, 71, 8, 0.10);
+    --ex-blue: #175cd3;
+    --ex-blue-bg: rgba(23, 92, 211, 0.10);
+  }
+  .ex-hero {
+    background: linear-gradient(135deg, var(--ex-teal), var(--ex-sky));
+    color: #fff;
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin-bottom: 16px;
+  }
+  .ex-hero h1 {
+    margin: 0 0 6px;
+    font-size: 23px;
+    line-height: 1.25;
+  }
+  .ex-hero p {
+    margin: 0;
+    font-size: 14px;
+    opacity: 0.92;
+  }
+  .ex-links-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+    font-size: 13px;
+  }
+  .ex-links-bar a {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 12px;
+    background: #f0fdfa;
+    color: var(--ex-teal);
+    border: 1px solid #99f6e4;
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .ex-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  @media (min-width: 820px) {
+    .ex-layout {
+      grid-template-columns: 330px 1fr;
+      align-items: start;
+    }
+  }
+  .ex-card {
+    background: var(--ex-card);
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    padding: 16px;
+  }
+  .ex-cal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .ex-cal-title { font-size: 16px; font-weight: 700; }
+  .ex-cal-hint { font-size: 12px; color: var(--ex-quiet); }
+  .ex-dow {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    font-size: 12px;
+    color: var(--ex-quiet);
+    margin-bottom: 6px;
+  }
+  .ex-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+  }
+  .ex-day {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--ex-text);
+    font: inherit;
+    font-size: 14px;
+    height: 42px;
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+  }
+  .ex-day.empty { pointer-events: none; }
+  .ex-day.today { background: var(--ex-fill); font-weight: 700; }
+  .ex-day.selected { background: var(--ex-teal); color: #fff; font-weight: 700; }
+  .ex-dots { display: flex; gap: 2px; height: 4px; }
+  .ex-dot { width: 4px; height: 4px; border-radius: 999px; background: var(--ex-quiet); }
+  .ex-dot.deadline { background: var(--ex-red); }
+  .ex-day.selected .ex-dot { background: #fff; opacity: 0.85; }
+  .ex-day.selected .ex-dot.deadline { background: #fecaca; opacity: 1; }
+  .ex-day-summary {
+    margin-top: 12px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--ex-fill);
+    font-size: 13px;
+    color: var(--ex-quiet);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .ex-day-summary strong { color: var(--ex-text); }
+  .ex-reset {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--ex-teal);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .ex-right { min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+  .ex-chips {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+  }
+  .ex-chips::-webkit-scrollbar { display: none; }
+  .ex-chip {
+    appearance: none;
+    border: 1px solid #e5e7eb;
+    background: #fff;
+    color: var(--ex-text);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 0 14px;
+    height: 40px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .ex-chip.active {
+    background: var(--ex-teal);
+    border-color: var(--ex-teal);
+    color: #fff;
+  }
+  .ex-list-card { padding: 8px; }
+  .ex-list-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 10px 6px;
+    font-size: 13px;
+    color: var(--ex-quiet);
+  }
+  .ex-item {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    width: 100%;
+    text-align: left;
+    padding: 13px 12px;
+    border-radius: 12px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    border-bottom: 1px solid #f3f4f6;
+  }
+  .ex-item:last-child { border-bottom: 0; }
+  .ex-item:hover { background: #f9fafb; }
+  .ex-item-main { min-width: 0; flex: 1; }
+  .ex-tags { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 4px; }
+  .ex-tag {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--ex-fill);
+    color: var(--ex-quiet);
+  }
+  .ex-tag.free { background: var(--ex-green-bg); color: var(--ex-green); }
+  .ex-tag.deadline { background: var(--ex-red-bg); color: var(--ex-red); }
+  .ex-tag.paid { background: var(--ex-blue-bg); color: var(--ex-blue); }
+  .ex-tag.family { background: var(--ex-amber-bg); color: var(--ex-amber); }
+  .ex-item-title { font-size: 15px; font-weight: 700; margin: 0 0 3px; line-height: 1.35; }
+  .ex-item-meta { font-size: 13px; color: var(--ex-quiet); line-height: 1.4; }
+  .ex-side { text-align: right; flex-shrink: 0; }
+  .ex-price { font-size: 14px; font-weight: 700; white-space: nowrap; }
+  .ex-park { font-size: 12px; color: var(--ex-quiet); margin-top: 2px; white-space: nowrap; }
+  .ex-disclosure {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: #f9fafb;
+    border: 1px solid #e5e7eb;
+    font-size: 12.5px;
+    color: var(--ex-quiet);
+    line-height: 1.5;
+  }
+
+  /* Modal sheet */
+  .ex-scrim {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 180ms ease-out;
+    z-index: 900;
+  }
+  .ex-scrim.open { opacity: 1; pointer-events: auto; }
+  .ex-sheet {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    max-width: 640px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 22px 22px 0 0;
+    padding: 18px 20px 26px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.18);
+    transform: translateY(105%);
+    transition: transform 220ms ease-out;
+    z-index: 950;
+    max-height: 86vh;
+    overflow-y: auto;
+  }
+  .ex-sheet.open { transform: translateY(0); }
+  .ex-sheet-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .ex-sheet-title { margin: 4px 0 2px; font-size: 20px; font-weight: 700; line-height: 1.25; }
+  .ex-sheet-venue { font-size: 13px; color: var(--ex-quiet); }
+  .ex-close {
+    appearance: none;
+    border: 0;
+    background: var(--ex-fill);
+    color: var(--ex-text);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    height: 40px;
+    padding: 0 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .ex-fact {
+    background: var(--ex-fill);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 9px;
+  }
+  .ex-fact-label { font-size: 12px; color: var(--ex-quiet); margin-bottom: 4px; font-weight: 600; }
+  .ex-fact-val { font-size: 14px; line-height: 1.48; white-space: pre-line; }
+  .ex-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .ex-btn {
+    appearance: none;
+    border: 0;
+    background: var(--ex-fill);
+    color: var(--ex-text);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    height: 46px;
+    border-radius: 12px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .ex-btn.primary {
+    background: var(--ex-teal);
+    color: #fff;
+  }
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="/familytrip/">온 가족 여행 연구소</a>
+  <nav>
+    <a href="/familytrip/tripfinder.html">내 여행 찾아줌</a>
+    <a href="/familytrip/live.html">실시간 카메라</a>
+    <a href="/familytrip/cities.html">세계 도시 100</a>
+    <a href="/familytrip/places.html">가볼만한 곳</a>
+    <a href="/familytrip/korea.html">한국 여행</a>
+  </nav>
+</header>
+
+<main>
+  <section class="ex-hero">
+    <h1>서울 전시·주차·할인 달력</h1>
+    <p>2026년 12월 기준 · 날짜를 누르면 휴관·마감 여부와 입장료·주차 요금을 바로 확인할 수 있어요.</p>
+  </section>
+
+  <div class="ex-links-bar">
+    <a href="/familytrip/tripfinder/best-price.html">🏨 전시 근처 최저가 숙소 찾기</a>
+    <a href="/familytrip/korea/onsen.html">♨️ 전국 온천·스파 지도 91곳</a>
+    <a href="/familytrip/tripfinder/find-my-trip.html">🧭 30초 가족 코스 판독기</a>
+  </div>
+
+  <div class="ex-layout">
+    <div class="ex-card">
+      <div class="ex-cal-head">
+        <span class="ex-cal-title">2026년 12월</span>
+        <span class="ex-cal-hint">빨간 점 = 마감일</span>
+      </div>
+      <div class="ex-dow">
+        <span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>
+      </div>
+      <div class="ex-days" id="calendarGrid"></div>
+      <div class="ex-day-summary" id="daySummary">
+        <span><strong>전체 일정</strong> · 날짜를 눌러 휴관일 확인</span>
+      </div>
+    </div>
+
+    <div class="ex-right">
+      <div class="ex-chips" id="filterChips"></div>
+      <div class="ex-card ex-list-card">
+        <div class="ex-list-head">
+          <span id="listCount">9개 전시·행사</span>
+          <span>클릭해서 할인·주차 보기</span>
+        </div>
+        <div id="expoList"></div>
+      </div>
+
+      <div class="ex-disclosure">
+        <strong>안내</strong> · 운영 시간·요금·주차 정보는 2026년 12월 공식 안내 기준이며 연말·연초 변동될 수 있습니다. 방문 전 해당 기관 공지를 한 번 더 확인하세요.<br>
+        본 페이지의 일부 예약·숙소 링크는 제휴 마케팅 활동의 일환으로, 예약·구매 시 일정액의 수수료를 지급받습니다.
+      </div>
+    </div>
+  </div>
+</main>
+
+<div class="ex-scrim" id="scrim"></div>
+<div class="ex-sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="ex-sheet-head">
+    <div>
+      <div id="sheetTags" class="ex-tags"></div>
+      <h2 class="ex-sheet-title" id="sheetTitle"></h2>
+      <div class="ex-sheet-venue" id="sheetVenue"></div>
+    </div>
+    <button type="button" class="ex-close" id="closeSheetBtn">닫기</button>
+  </div>
+  <div id="sheetFacts"></div>
+  <div class="ex-actions">
+    <a class="ex-btn" id="sheetTicketBtn" href="/familytrip/tripfinder/best-price.html" target="_blank" rel="noopener sponsored">예매·정보 확인</a>
+    <a class="ex-btn primary" href="/familytrip/tripfinder/best-price.html">근처 가족 숙소 비교</a>
+  </div>
+</div>
+
+<script>
+const EXPOS = [
+  {
+    id: "mummy",
+    title: "미라, 봉인된 신비",
+    venue: "예술의전당 서울서예박물관 (서초)",
+    start: "2026-12-11",
+    end: "2027-04-11",
+    closedDow: [1],
+    hours: "10:00~19:00 (입장 마감 18:00)",
+    priceShort: "성인 22,000원",
+    priceDetail: "성인 22,000 / 청소년 17,000 / 어린이 15,000 / 36개월 미만 무료 · 성인2+초등1 정가 59,000원",
+    discount: "만 65세+·다자녀(3인+) 30%, 장애인·유공자 50%, 예술의전당 유료회원 10%",
+    parkingShort: "3시간 4~6천원",
+    parkingDetail: "오페라·음악당 주차장 관람객 할인 3시간 평일 4,000원 / 주말·공휴일 6,000원 (바코드 정산 필수) · 3호선 남부터미널역 5번 출구",
+    tips: "도슨트 화~일 10:30 / 13:00 / 14:50 (별도 예약, 시작 5분 후 입장 불가, 3.5mm 이어폰 필요). 실제 인간 미라 2점 전시.",
+    affiliateUrl: "", // TODO: 마이리얼트립 / 놀 메이트 전용 링크 삽입
+    affiliateLabel: "티켓 예매 링크 자리 (놀 메이트·마이리얼트립)",
+    tags: ["paid", "family"],
+    labels: ["유료", "가족·아이"]
+  },
+  {
+    id: "seoulartshow",
+    title: "2026 서울아트쇼 (제15회)",
+    venue: "코엑스 1층 Hall A (삼성)",
+    start: "2026-12-23",
+    end: "2026-12-27",
+    closedDow: [],
+    hours: "12/23 15~19시 · 12/24~26 11~19시 · 12/27 11~17시",
+    priceShort: "성인 15,000원",
+    priceDetail: "일반 15,000원 / 학생·경로·장애인 10,000원 / 7세 이하·국가유공자 무료",
+    discount: "현장 증빙 확인 후 학생·경로·장애인 할인 적용 (사전예매보다 현장 발권 기본 안내)",
+    parkingShort: "15분 1,500원",
+    parkingDetail: "코엑스 승용차 15분당 1,500원 / 일 최대 60,000원 (전시 단독 무료주차 없음) · 2호선 삼성역·9호선 봉은사역 연결통로 추천",
+    tips: "24~25일 오후 혼잡, 오전 11시~1시 방문 권장. 회화·조각·영상·설치 원화 전시·판매 위주.",
+    affiliateUrl: "",
+    affiliateLabel: "삼성역 근처 호텔·호캉스 제휴 링크 연결 추천",
+    tags: ["paid", "deadline"],
+    labels: ["유료", "마감임박"]
+  },
+  {
+    id: "gogung",
+    title: "만국박람회, 세계 앞에 선 조선과 대한제국",
+    venue: "국립고궁박물관 2층 기획전시실1 (종로)",
+    start: "2026-12-05",
+    end: "2027-02-21",
+    closedDow: [],
+    hours: "09:30~17:30 · 토·12/30(마지막주 수) 21:00까지",
+    priceShort: "무료",
+    priceDetail: "전시 관람 무료 (도슨트 11:00·15:00 무료 해설)",
+    discount: "무료 전시 · 별도 예매 없이 입장 가능",
+    parkingShort: "경복궁 주차장",
+    parkingDetail: "3호선 경복궁역 5번 출구 도보 연결 (겨울 주말은 대중교통 추천)",
+    tips: "1893 시카고·1900 파리 만국박람회 유물 180여 점. 국내 최초 공개되는 <감로도>(1755) 등 볼거리 풍부.",
+    affiliateUrl: "",
+    affiliateLabel: "무료 전시 → 종로/광화문 가족 숙소 제휴 연결",
+    tags: ["free", "family", "night"],
+    labels: ["무료", "가족·아이", "야간개관"]
+  },
+  {
+    id: "big",
+    title: "BIG 기획전: MATERIALISM",
+    venue: "서울도시건축전시관 (중구)",
+    start: "2026-11-07",
+    end: "2027-02-28",
+    closedDow: [1],
+    hours: "평일·일 10~18시 · 토요일 21:00까지",
+    priceShort: "무료",
+    priceDetail: "전시 관람 무료 (10가지 건축 재료 의자 체험 포함)",
+    discount: "무료 전시",
+    parkingShort: "대중교통 권장",
+    parkingDetail: "1·2호선 시청역 3번 출구 인근 · 도심 주차 혼잡으로 대중교통 유리",
+    tips: "쓰레기 발전소 지붕에 스키장을 올린 코펜하겐 건축팀 BIG의 대표 재료·설계 체험전.",
+    affiliateUrl: "",
+    affiliateLabel: "덕수궁·서울광장 스케이트장·시청역 호캉스 동선 연결",
+    tags: ["free", "night"],
+    labels: ["무료", "야간개관"]
+  },
+  {
+    id: "skate",
+    title: "서울광장 스케이트장 SEOUL ON ICE",
+    venue: "서울광장 (시청)",
+    start: "2026-12-18",
+    end: "2027-02-09",
+    closedDow: [],
+    hours: "회차별 운영 · 12/24~25 새벽 1시 연장·스노우 버블",
+    priceShort: "1,000원",
+    priceDetail: "1시간 1,000원 (스케이트 장비 대여 포함, 22년째 동결)",
+    discount: "매 회차 현장 발권 300매 별도 운영",
+    parkingShort: "대중교통 권장",
+    parkingDetail: "시청역 바로 앞 · 도심 주차장 이용 대신 지하철 이동 추천",
+    tips: "야외 행사라 미세먼지·한파 특보 시 운영 변동 가능. 장갑 지참 필수.",
+    affiliateUrl: "",
+    affiliateLabel: "겨울 서울 실내전시 + 도심 호텔 숙박 링크 연결",
+    tags: ["family", "night"],
+    labels: ["가족·아이", "야간개관"]
+  },
+  {
+    id: "jamin",
+    title: "다비드 자맹: 자유로이, 해방되어",
+    venue: "예술의전당 한가람미술관 제7전시실 (서초)",
+    start: "2026-12-10",
+    end: "2027-03-28",
+    closedDow: [1],
+    hours: "10:00~19:00 (입장 마감 18:30)",
+    priceShort: "성인 15,000원",
+    priceDetail: "성인 15,000원 / 만 3~18세·만 65세+ 12,000원",
+    discount: "예술의전당 회원 20%(등급별 매수 상이), 장애인·국가유공자 20%",
+    parkingShort: "3시간 4~6천원",
+    parkingDetail: "예술의전당 주차장 기준 3시간 평일 4,000원 / 주말 6,000원",
+    tips: "본관이 아니라 비타민스테이션 안 제7전시실. 《미라》 전시와 하루에 묶어 보기 좋음.",
+    affiliateUrl: "",
+    affiliateLabel: "《미라》 전시와 통합 비교 → 예매·숙소 링크 연결",
+    tags: ["paid"],
+    labels: ["유료"]
+  },
+  {
+    id: "lautrec",
+    title: "툴루즈 로트렉과 수잔 발라동",
+    venue: "세종미술관 1관 (광화문)",
+    start: "2026-11-07",
+    end: "2027-02-09",
+    closedDow: [],
+    hours: "10:00~19:00 (입장 마감 18:00)",
+    priceShort: "성인 23,000원",
+    priceDetail: "성인 23,000 / 청소년 18,000 / 어린이 15,000 / 36개월 미만 무료",
+    discount: "장애인·국가유공자 50% (현장 증빙)",
+    parkingShort: "자체주차 없음",
+    parkingDetail: "자체 주차장 없음 → 세종로 공영주차장 이용 (주말 만차 잦음). 5호선 광화문역 1·8번 출구 연결",
+    tips: "휴무일 없어 성탄절·월요일에도 관람 가능. 한불 수교 140주년 원화전.",
+    affiliateUrl: "",
+    affiliateLabel: "광화문·종로 데이트/주말 숙소 + 티켓 링크 연결",
+    tags: ["paid"],
+    labels: ["유료"]
+  },
+  {
+    id: "delacroix",
+    title: "사랑을 담아, 미셸 들라크루아 드림",
+    venue: "롯데뮤지엄 (잠실 롯데월드타워 7층)",
+    start: "2026-12-04",
+    end: "2027-03-07",
+    closedDow: [],
+    hours: "10:30~19:00 (입장 마감 18:30 · 월 1회 휴관 확인)",
+    priceShort: "성인 20,000원",
+    priceDetail: "성인 20,000 / 청소년·어린이 13,000 / 만 3세 미만 무료",
+    discount: "할인 가이드는 홈페이지 공지 확인",
+    parkingShort: "잠실역 연결",
+    parkingDetail: "2·8호선 잠실역 지하 연결로 겨울 실내 이동 최적. 타워몰 식사·쇼핑 한 번에 해결.",
+    tips: "성탄절에도 정상 운영. 아이와 함께라면 롯데월드·서울스카이 티켓과 하루 코스 구성 추천.",
+    affiliateUrl: "",
+    affiliateLabel: "롯데월드·서울스카이·잠실 호텔 제휴(놀 메이트·클룩) 최적",
+    tags: ["paid", "family"],
+    labels: ["유료", "가족·아이"]
+  },
+  {
+    id: "hoam",
+    title: "2026 아트스펙트럼 (사전예약 필수)",
+    venue: "호암미술관 (경기 용인)",
+    start: "2026-09-01",
+    end: "2026-12-27",
+    closedDow: [1],
+    hours: "10:00~18:00 (매표 마감 17:00)",
+    priceShort: "성인 16,000원",
+    priceDetail: "온라인 예매 기준 성인 16,000원 (전통정원 희원·묵시암 포함)",
+    discount: "할인·무료 입장은 매표소 증빙 확인 후 적용 (단체 할인 없음)",
+    parkingShort: "30분 1,500원",
+    parkingDetail: "최초 30분 무료, 이후 30분당 1,500원 / 일 최대 15,000원 (사전 정산 시 30분당 1,200원)",
+    tips: "100% 사전 예약제(현장 발권 불가, 관람 14일 전 10시 오픈). 12/27 종료 임박.",
+    affiliateUrl: "",
+    affiliateLabel: "용인 에버랜드·가족 숙소/리조트(놀 메이트·여기어때) 연계",
+    tags: ["paid", "deadline"],
+    labels: ["유료", "마감임박"]
+  }
+];
+
+const FILTERS = [
+  { id: "all", label: "전체" },
+  { id: "free", label: "무료" },
+  { id: "paid", label: "유료" },
+  { id: "deadline", label: "마감임박" },
+  { id: "family", label: "가족·아이" },
+  { id: "night", label: "야간·저녁" }
+];
+
+const YEAR = 2026;
+const MONTH = 12;
+const TODAY = "2026-12-22";
+
+let activeFilter = "all";
+let selectedDate = "";
+
+const pad = n => String(n).padStart(2, "0");
+const isOpenOn = (expo, dateStr) => {
+  if (dateStr < expo.start || dateStr > expo.end) return false;
+  const d = new Date(dateStr + "T12:00:00");
+  return !expo.closedDow.includes(d.getDay());
+};
+
+function tagClass(label) {
+  if (label === "무료") return "free";
+  if (label === "마감임박") return "deadline";
+  if (label === "유료") return "paid";
+  if (label === "가족·아이") return "family";
+  return "";
+}
+
+function renderCalendar() {
+  const grid = document.getElementById("calendarGrid");
+  grid.innerHTML = "";
+  const firstDow = new Date(YEAR, MONTH - 1, 1).getDay();
+  for (let i = 0; i < firstDow; i++) {
+    const empty = document.createElement("div");
+    empty.className = "ex-day empty";
+    grid.appendChild(empty);
+  }
+  for (let d = 1; d <= 31; d++) {
+    const dateStr = `${YEAR}-${pad(MONTH)}-${pad(d)}`;
+    const openCount = EXPOS.filter(e => isOpenOn(e, dateStr)).length;
+    const hasDeadline = EXPOS.some(e => e.end === dateStr);
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "ex-day" + (dateStr === TODAY ? " today" : "") + (dateStr === selectedDate ? " selected" : "");
+    btn.innerHTML = `<span>${d}</span><span class="ex-dots">${openCount > 0 ? '<span class="ex-dot"></span>' : ''}${hasDeadline ? '<span class="ex-dot deadline"></span>' : ''}</span>`;
+    btn.onclick = () => {
+      selectedDate = selectedDate === dateStr ? "" : dateStr;
+      renderCalendar();
+      renderList();
+    };
+    grid.appendChild(btn);
+  }
+
+  const summary = document.getElementById("daySummary");
+  if (!selectedDate) {
+    summary.innerHTML = `<span><strong>전체 일정</strong> · 날짜를 눌러 휴관일 확인</span>`;
+  } else {
+    const dt = new Date(selectedDate + "T12:00:00");
+    const dowNames = ["일","월","화","수","목","금","토"];
+    const openCount = EXPOS.filter(e => isOpenOn(e, selectedDate)).length;
+    const closingCount = EXPOS.filter(e => e.end === selectedDate).length;
+    summary.innerHTML = `<span><strong>${MONTH}/${dt.getDate()}(${dowNames[dt.getDay()]})</strong> 운영 ${openCount}곳${closingCount ? " · 마감 " + closingCount + "건" : ""}</span><button type="button" class="ex-reset" id="resetDayBtn">해제</button>`;
+    document.getElementById("resetDayBtn").onclick = () => {
+      selectedDate = "";
+      renderCalendar();
+      renderList();
+    };
+  }
+}
+
+function renderFilters() {
+  const box = document.getElementById("filterChips");
+  box.innerHTML = "";
+  FILTERS.forEach(f => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "ex-chip" + (activeFilter === f.id ? " active" : "");
+    btn.textContent = f.label;
+    btn.onclick = () => {
+      activeFilter = f.id;
+      renderFilters();
+      renderList();
+    };
+    box.appendChild(btn);
+  });
+}
+
+function renderList() {
+  const list = document.getElementById("expoList");
+  const rows = EXPOS.filter(e => {
+    if (activeFilter !== "all" && !e.tags.includes(activeFilter)) return false;
+    if (selectedDate && !isOpenOn(e, selectedDate)) return false;
+    return true;
+  });
+  document.getElementById("listCount").textContent = `${rows.length}개 전시·행사`;
+  if (!rows.length) {
+    list.innerHTML = `<div style="padding:28px 16px;text-align:center;color:#6b7078;font-size:14px">조건에 맞는 전시가 없어요.</div>`;
+    return;
+  }
+  list.innerHTML = "";
+  rows.forEach(e => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "ex-item";
+    btn.innerHTML = `
+      <div class="ex-item-main">
+        <div class="ex-tags">${e.labels.map(l => `<span class="ex-tag ${tagClass(l)}">${l}</span>`).join("")}</div>
+        <div class="ex-item-title">${e.title}</div>
+        <div class="ex-item-meta">${e.venue} · ${e.start.slice(5)}~${e.end.slice(5)}</div>
+      </div>
+      <div class="ex-side">
+        <div class="ex-price">${e.priceShort}</div>
+        <div class="ex-park">${e.parkingShort}</div>
+      </div>`;
+    btn.onclick = () => openSheet(e);
+    list.appendChild(btn);
+  });
+}
+
+function openSheet(expo) {
+  document.getElementById("sheetTags").innerHTML = expo.labels.map(l => `<span class="ex-tag ${tagClass(l)}">${l}</span>`).join("");
+  document.getElementById("sheetTitle").textContent = expo.title;
+  document.getElementById("sheetVenue").textContent = `${expo.venue} · ${expo.start} ~ ${expo.end}`;
+
+  const facts = [
+    ["운영 시간", expo.hours + (expo.closedDow.includes(1) ? " · 월요일 휴관" : "")],
+    ["입장료 & 할인", `${expo.priceDetail}\n${expo.discount}`],
+    ["주차 & 대중교통", expo.parkingDetail],
+    ["관람 포인트", expo.tips],
+    ["제휴 연결 메모", expo.affiliateLabel]
+  ];
+  const box = document.getElementById("sheetFacts");
+  box.innerHTML = "";
+  facts.forEach(([k, v]) => {
+    const d = document.createElement("div");
+    d.className = "ex-fact";
+    d.innerHTML = `<div class="ex-fact-label">${k}</div><div class="ex-fact-val"></div>`;
+    d.querySelector(".ex-fact-val").textContent = v;
+    box.appendChild(d);
+  });
+
+  const ticketBtn = document.getElementById("sheetTicketBtn");
+  if (expo.affiliateUrl) {
+    ticketBtn.href = expo.affiliateUrl;
+    ticketBtn.textContent = "할인 예매하기";
+  } else {
+    ticketBtn.href = "/familytrip/tripfinder/best-price.html";
+    ticketBtn.textContent = "최저가 여행 찾기";
+  }
+
+  document.getElementById("scrim").classList.add("open");
+  document.getElementById("sheet").classList.add("open");
+}
+
+function closeSheet() {
+  document.getElementById("scrim").classList.remove("open");
+  document.getElementById("sheet").classList.remove("open");
+}
+
+document.getElementById("closeSheetBtn").onclick = closeSheet;
+document.getElementById("scrim").onclick = closeSheet;
+
+renderCalendar();
+renderFilters();
+renderList();
+</script>
+</body>
+</html>
