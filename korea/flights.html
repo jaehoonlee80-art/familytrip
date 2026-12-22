@@ -95,9 +95,13 @@ function paint(){
  const pri={'사전결항':0,'지연':1,'탑승구 변경':2,'마감예정':3,'탑승중':4,'수속중':5,'탑승장 입장':6,'':7,'출발':8,'도착':8,'착륙':8};
  list.sort((a,b)=>(pri[a.rmk]??7)-(pri[b.rmk]??7)||((a.etd||a.std||'')>(b.etd||b.std||'')?1:-1));
  let kst='—';try{kst=new Date(DATA.ts).toLocaleString('ko-KR',{timeZone:'Asia/Seoul',hour12:false}).replace(/\. /g,'-').replace(/\.$/,'');}catch(e){}
- document.getElementById('f-ts').textContent='데이터 갱신: '+kst+' KST · '+DATA.count+'편';
+ const tsMs=Date.parse(DATA.ts||'');
+ const stale=isFinite(tsMs)&&(Date.now()-tsMs)>24*3600*1000;
+ const ageDays=isFinite(tsMs)?Math.max(1,Math.floor((Date.now()-tsMs)/86400000)):null;
+ document.getElementById('f-ts').textContent='데이터 갱신: '+kst+' KST · '+DATA.count+'편'+(stale?' · ⚠️ '+ageDays+'일 지연':'');
+ const staleBanner=stale?'<div style="background:#fef3c7;border:1px solid #f59e0b;border-radius:10px;padding:12px 16px;margin-bottom:10px"><b style="color:#92400e">⚠️ 업데이트 지연 — 아래 항공편은 실시간 정보가 아닙니다</b><div style="font-size:13px;color:#92400e;margin-top:4px">마지막 갱신: '+esc(kst)+' KST (약 '+ageDays+'일 전). 지금의 운항·지연·결항 정보는 항공사·각 공항 공식 앱/홈페이지에서 확인하세요.</div></div>':'';
  const alerts=list.filter(i=>['지연','사전결항','탑승구 변경'].includes(i.rmk));
- document.getElementById('f-alerts').innerHTML=alerts.length?'<div style="background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:12px 16px;margin-bottom:10px"><b style="color:#b91c1c">⚠️ 주의 필요 '+alerts.length+'편</b><div style="font-size:13px;color:#7f1d1d;margin-top:4px">'+alerts.slice(0,8).map(i=>esc(i.f)+' '+esc(i.al)+' ('+esc(i.rmk)+')').join(' · ')+(alerts.length>8?' 외 '+(alerts.length-8)+'편':'')+'</div></div>':'';
+ document.getElementById('f-alerts').innerHTML=staleBanner+(alerts.length?'<div style="background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:12px 16px;margin-bottom:10px"><b style="color:#b91c1c">⚠️ 주의 필요 '+alerts.length+'편</b><div style="font-size:13px;color:#7f1d1d;margin-top:4px">'+alerts.slice(0,8).map(i=>esc(i.f)+' '+esc(i.al)+' ('+esc(i.rmk)+')').join(' · ')+(alerts.length>8?' 외 '+(alerts.length-8)+'편':'')+'</div></div>':'');
  document.getElementById('f-empty').style.display=list.length?'none':'block';
  document.getElementById('f-body').innerHTML=list.map(i=>{
   const col=ST_COLOR[i.rmk]||'#9ca3af';

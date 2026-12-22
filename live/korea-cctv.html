@@ -85,12 +85,12 @@
 </tr>
 <tr>
 <td><a href="jeju-cctv.html">제주도</a></td>
-<td>40개 카메라</td>
-<td>스냅샷+YouTube 라이브</td>
+<td>20개 카메라</td>
+<td>스냅샷 이미지</td>
 </tr>
 </tbody>
 </table>
-<p>| <a href="tourist-live.html">실시간 관광명소</a> | 명소 100곳 | 가장 가까운 CCTV 자동 연결 라이브 |
+<p>| <a href="tourist-live.html">실시간 관광명소</a> | 명소 52곳 | 가장 가까운 CCTV 자동 연결 라이브 |
 | <a href="cctv-map.html">전국 CCTV 지도</a> | 카메라 800+ | 지도에서 위치 검색·저장·유형 필터 |</p>
 <h3>🗺️ 지역 지도 — 마커를 누르면 해당 지역 페이지로 이동</h3>
 <div id="cctv-region-map" style="height:420px;border-radius:12px;margin:10px 0 20px"></div>
@@ -105,9 +105,9 @@ var REGIONS=[
  [35.5384,129.3114,'울산','ulsan-cctv.html','232개 지점 · 실시간 HLS'],
  [35.8714,128.6014,'대구','daegu-cctv.html','186개 지점 · 실시간 HLS'],
  [37.4602,126.4407,'공항·항만','airport-port-cctv.html','인천공항·항만 · 실시간+스냅샷'],
- [33.4996,126.5312,'제주도','jeju-cctv.html','40개 카메라 · 스냅샷+YouTube'],
+ [33.4996,126.5312,'제주도','jeju-cctv.html','20개 카메라 · 스냅샷'],
 
- [37.4979,127.0276,'실시간 관광명소','tourist-live.html','명소 100곳 · 가까운 CCTV'],
+ [37.4979,127.0276,'실시간 관광명소','tourist-live.html','명소 52곳 · 가까운 CCTV'],
  [37.5665,126.9780,'전국 CCTV 지도','cctv-map.html','카메라 800+ · 위치 검색']
 ];
 var map=L.map('cctv-region-map').setView([36.4,127.9],7);
@@ -119,7 +119,7 @@ REGIONS.forEach(function(r){
 })();
 </script>
 
-<h2>재난포털 현장 CCTV — 전국 45개 지점 실시간 재생</h2>
+<h2>재난포털 현장 CCTV — 전국 44개 지점 실시간 재생</h2>
 <p>전국 하천·해안·도심 재난 감시 지점의 <strong>실시간 영상</strong>을 아래에서 바로 볼 수 있습니다. 카드가 화면에 들어오면 자동으로 재생되며(음소거), 탭하면 소리와 함께 재생됩니다.</p>
 <div class="live-grid" id="kbs-wall" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px"></div>
 <p style="color:#595959;font-size:13px">※ 카메라별 송출 상태는 방송사 사정에 따라 달라질 수 있습니다. 재생이 안 되면 잠시 후 다시 확인하세요.</p>
@@ -252,7 +252,7 @@ snapWall('wall-yj','cams.json');
 snapWall('wall-port','port-cams.json');
 </script>
 <script>
-// 재난포털(전국 45개) 실시간 HLS 월
+// 재난포털(전국 44개) 실시간 HLS 월
 fetch('kbs-cams.json').then(r=>r.json()).then(cams=>{
  function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
  const wall=document.getElementById('kbs-wall');

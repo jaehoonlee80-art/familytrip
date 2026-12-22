@@ -90,7 +90,7 @@
 <script src="/familytrip/lib/hls.min.js"></script>
 <script src="wall.js"></script>
 <script>
-renderHlsWall('gits-wall',[{"id":"5026","name":"인천공항영업소","lat":37.56970978,"lng":126.6666184}]);
+fetch('gits-cams.json').then(r=>r.json()).then(a=>renderHlsWall('gits-wall',a.filter(c=>String(c.id)==='5026'))).catch(()=>{document.getElementById('gits-wall').innerHTML='<p style="color:#595959;font-size:13px">인천공항영업소 영상을 불러오지 못했습니다. <a href="gyeonggi-cctv.html">경기도 CCTV 페이지</a>에서 확인하세요.</p>';});
 const BASE='/familytrip/';
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
 
