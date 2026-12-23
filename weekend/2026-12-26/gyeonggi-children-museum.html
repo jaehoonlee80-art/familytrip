@@ -47,8 +47,10 @@
 .wk-empty{display:none;background:#fff;border:1px dashed #d1d5db;border-radius:12px;padding:18px;text-align:center;color:#6b7280}
 @media(max-width:640px){.wk-hero h1{font-size:23px}.wk-grid{grid-template-columns:1fr}.wk-table th{width:38%}}
 </style>
+<link rel="stylesheet" href="/familytrip/weekend/weekend.css">
+<script src="/familytrip/weekend/weekend.js" defer></script>
 </head>
-<body>
+<body data-wk-data="../data.json" data-wk-slug="gyeonggi-children-museum">
 <header>
   <a class="logo" href="/familytrip/">온 가족 여행 연구소</a>
   <nav>
@@ -66,6 +68,7 @@
 <p class="wk-note"><a href="./">2026년 12월 26일(토)~27일(일) 목록</a> · <a href="../">주말 허브</a></p>
 <h1>경기도어린이박물관 — 영아~초등학생 아이와 가도 될까?</h1>
 <div class="wk-badges"><span class="wk-badge">영아~초등학생</span><span class="wk-badge book">예약 필요</span><span class="wk-badge">실내</span><span class="wk-badge">3~5세</span><span class="wk-badge">이번 주말 행사</span></div>
+<div id="wk-disclosure" class="wk-disclosure" style="display:none"></div>
 <section class="wk-box">
 <h2>검증 요약</h2>
 <table class="wk-table"><tr><th>적합 연령</th><td>영아~초등학생<br><span class='wk-note'>공식 전시 대상에 영아·유아·초등이 표시되고, 초등학교 6학년 이하 어린이는 보호자 동반이 필요합니다.</span></td></tr><tr><th>운영 기간</th><td>상설 운영. 2026-12-25~27 성탄절 특별행사가 안내되어 있어 이번 주말이 행사 마지막 기간입니다.</td></tr><tr><th>운영 시간</th><td>1회차 10:00~13:30, 2회차 14:00~17:30</td></tr><tr><th>입장 마감</th><td>각 회차 종료 1시간 전 입장 마감 (1회차 12:30, 2회차 16:30), 재입장 불가</td></tr><tr><th>휴관일</th><td>월요일, 1월 1일, 설날·추석 당일</td></tr><tr><th>주차</th><td>주차 가능. 승용차 1시간 1,000원, 이후 매 10분 200원(2시간 2,200원). 주말 혼잡 안내가 있습니다.</td></tr><tr><th>유모차</th><td>개인 유모차 반입 가능, 전 층 유모차 이용 가능, 엘리베이터 있음. 대여는 없습니다.</td></tr><tr><th>수유실</th><td>수유실·유아휴게실 1층, 48개월 이하 유아 대상</td></tr><tr><th>소요 시간</th><td>회차당 3시간 30분, 재입장 불가</td></tr><tr><th>예약</th><td>온라인 사전예약 80%, 현장발권 20%. 인터넷 예매는 관람일 7일 전부터 당일까지, 1인 1회 최대 6인. 무료 대상자를 포함해 방문 인원 수만큼 모두 예매해야 합니다.</td></tr><tr><th>주소</th><td>경기도 용인시 기흥구 상갈로 6</td></tr></table>
@@ -85,6 +88,11 @@
 <p class="wk-note">입장료 기준 계산입니다. 식사·교통비·체험 재료비는 포함하지 않았습니다.</p>
 <button type="button" class="wk-book" data-event="reservation-intent" data-place="gyeonggi-children-museum" aria-disabled="true">예약 연결은 준비 중입니다</button>
 <p class="wk-note">예약은 공식 안내 페이지에서 직접 하셔야 합니다. 아래 출처 링크를 확인하세요.</p>
+<div class="wk-plan-actions">
+<button type="button" class="wk-plan-btn" data-plan-slug="gyeonggi-children-museum" data-plan-name="경기도어린이박물관" data-plan-region="경기 용인시" data-plan-total="18200" aria-pressed="false">🗓️ 일정표에 담기</button>
+<a class="wk-cross-link" href="/familytrip/korea/exhibitions.html">🎭 전시·공연 달력 보기 →</a>
+<a class="wk-cross-link" href="/familytrip/tools/trip-planner.html?wk=1">🗓️ 일정표에서 보기 →</a>
+</div>
 </section>
 <h2>왜 골랐나요</h2>
 <p>이번 주말이 성탄절 특별행사 마지막 기간이라 시의성이 있고, 유모차를 전 층에서 쓸 수 있어 어린 동생이 있어도 동선이 끊기지 않습니다.</p>
@@ -122,7 +130,7 @@ calc();
 </main>
 <footer>
   온 가족 여행 연구소 — 가족과 함께하는 여행 정보<br>
-  이 페이지에는 제휴 링크가 없습니다. 공식 안내 출처만 연결합니다.<br>
+  <span id="wkFootAff">이 페이지에는 제휴 링크가 없습니다. 공식 안내 출처만 연결합니다.</span><br>
   <a href="/familytrip/about.html" style="color:#9ca3af">서비스 소개</a> ·
   <a href="/familytrip/credits.html" style="color:#9ca3af">출처 안내</a> ·
   <a href="/familytrip/privacy.html" style="color:#9ca3af">개인정보처리방침</a> ·

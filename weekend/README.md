@@ -60,6 +60,14 @@
 | `faq` | 자주 묻는 질문 |
 | `sources` | 출처 (`label`, `url`, `checked_at`, `fields` 확인한 항목) |
 | `status` | 상태 |
-| `affiliate` | 제휴 (`platform`, `link`, `commission_rate`) — 현재 전부 null, 링크를 붙이지 않는다 |
+| `affiliate` | 제휴 (`platform`, `link`, `commission_rate`) — 현재 전부 null, 링크를 붙이지 않는다. `link`가 채워지면 `weekend.js`가 카드·상세의 예약 CTA와 공정위 문구를 자동으로 노출한다 |
 
 확인하지 못한 값은 `null`로 두고 화면에 표시하지 않는다.
+
+## 공용 스크립트·스타일 (2026-12-23 추가)
+
+- `weekend/weekend.css`, `weekend/weekend.js` — 주말 허브·주간 목록·상세 페이지가 함께 불러쓴다.
+- 필터: 연령·지역(`data.json`의 `region` 앞 지역명에서 자동 생성)·예산·조건(실내·유모차·예약 없이). 카드의 `data-slug`, `data-region`, `data-age-min/max`, `data-total`, `data-indoor`, `data-stroller`, `data-reservation` 속성을 읽는다.
+- 일정표에 담기: `localStorage` 키 `ft_weekend_plan_v1`에 `[{slug,name,region,total,href}]` 배열로 저장한다. `/familytrip/tools/trip-planner.html?wk=1`에서 목록을 보여주고, `?wk=<slug>`로도 담을 수 있다. localStorage를 쓸 수 없으면 클립보드 복사로 대체한다.
+- 제휴 링크: `item.affiliate.link`가 있을 때만 카드에 `.wk-cta` / 상세의 `예약 연결은 준비 중입니다` 버튼 자리를 제휴 링크(`rel="noopener sponsored"`, `data-affiliate="1"`)로 바꾸고 공정위 문구(`#wk-disclosure`, 푸터 `#wkFootAff`)를 표시한다. 전부 null인 동안에는 아무 것도 바뀌지 않는다.
+- `noindex`·robots 메타태그는 이 스크립트에서 건드리지 않는다.

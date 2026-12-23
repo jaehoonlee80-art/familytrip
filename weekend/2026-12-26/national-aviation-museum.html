@@ -47,8 +47,10 @@
 .wk-empty{display:none;background:#fff;border:1px dashed #d1d5db;border-radius:12px;padding:18px;text-align:center;color:#6b7280}
 @media(max-width:640px){.wk-hero h1{font-size:23px}.wk-grid{grid-template-columns:1fr}.wk-table th{width:38%}}
 </style>
+<link rel="stylesheet" href="/familytrip/weekend/weekend.css">
+<script src="/familytrip/weekend/weekend.js" defer></script>
 </head>
-<body>
+<body data-wk-data="../data.json" data-wk-slug="national-aviation-museum">
 <header>
   <a class="logo" href="/familytrip/">온 가족 여행 연구소</a>
   <nav>
@@ -66,6 +68,7 @@
 <p class="wk-note"><a href="./">2026년 12월 26일(토)~27일(일) 목록</a> · <a href="../">주말 허브</a></p>
 <h1>국립항공박물관 — 만 4~8세 아이와 가도 될까?</h1>
 <div class="wk-badges"><span class="wk-badge">만 4~8세</span><span class="wk-badge free">입장 무료</span><span class="wk-badge walk">예약 없이 입장</span><span class="wk-badge">실내</span><span class="wk-badge">무료·저가</span><span class="wk-badge">예약 없이 가능</span></div>
+<div id="wk-disclosure" class="wk-disclosure" style="display:none"></div>
 <section class="wk-box">
 <h2>검증 요약</h2>
 <table class="wk-table"><tr><th>적합 연령</th><td>만 4~8세<br><span class='wk-note'>어린이공항체험 대상이 만 48개월~미취학 아동이고, 공식 FAQ가 어린이 항공체험 공간을 5~8세 어린이 프로그램으로 안내합니다.</span></td></tr><tr><th>운영 기간</th><td>상설전시 운영. 2026-12-26(토)·27(일)은 운영일입니다.</td></tr><tr><th>운영 시간</th><td>화요일~일요일 10:00~18:00</td></tr><tr><th>입장 마감</th><td>입장 마감 17:30</td></tr><tr><th>휴관일</th><td>매주 월요일, 1월 1일, 설·추석 당일</td></tr><tr><th>주차</th><td>자체 주차장 있음. 소형 최초 30분 무료, 이후 요금 부과(2시간 약 3,500원). 주차 공간 부족 안내가 있습니다.</td></tr><tr><th>유모차</th><td>개인 유모차 반입 가능, 엘리베이터 있음. 어린이공항체험 시에는 안내데스크 옆 지정장소에 보관합니다.</td></tr><tr><th>수유실</th><td>수유실 1층, 운영시간 내 이용 가능</td></tr><tr><th>소요 시간</th><td>상설전시 약 90~120분 (공식 FAQ 기준)</td></tr><tr><th>예약</th><td>전시 관람은 예약 없이 방문 가능합니다. 어린이공항체험 등 체험 프로그램은 온라인 사전예약 또는 현장예약 방식입니다.</td></tr><tr><th>주소</th><td>서울특별시 강서구 하늘길 177, 김포공항 인근</td></tr></table>
@@ -85,6 +88,11 @@
 <p class="wk-note">입장료 기준 계산입니다. 식사·교통비·체험 재료비는 포함하지 않았습니다.</p>
 <button type="button" class="wk-book" data-event="reservation-intent" data-place="national-aviation-museum" aria-disabled="true">예약 연결은 준비 중입니다</button>
 <p class="wk-note">예약은 공식 안내 페이지에서 직접 하셔야 합니다. 아래 출처 링크를 확인하세요.</p>
+<div class="wk-plan-actions">
+<button type="button" class="wk-plan-btn" data-plan-slug="national-aviation-museum" data-plan-name="국립항공박물관" data-plan-region="서울 강서구" data-plan-total="3500" aria-pressed="false">🗓️ 일정표에 담기</button>
+<a class="wk-cross-link" href="/familytrip/korea/exhibitions.html">🎭 전시·공연 달력 보기 →</a>
+<a class="wk-cross-link" href="/familytrip/tools/trip-planner.html?wk=1">🗓️ 일정표에서 보기 →</a>
+</div>
 </section>
 <h2>왜 골랐나요</h2>
 <p>전시 관람이 무료이고 예약 없이 들어갈 수 있어, 주말 아침에 갑자기 정해도 되는 곳입니다. 비행기에 관심 있는 아이에게는 체험까지 붙일 수 있습니다.</p>
@@ -122,7 +130,7 @@ calc();
 </main>
 <footer>
   온 가족 여행 연구소 — 가족과 함께하는 여행 정보<br>
-  이 페이지에는 제휴 링크가 없습니다. 공식 안내 출처만 연결합니다.<br>
+  <span id="wkFootAff">이 페이지에는 제휴 링크가 없습니다. 공식 안내 출처만 연결합니다.</span><br>
   <a href="/familytrip/about.html" style="color:#9ca3af">서비스 소개</a> ·
   <a href="/familytrip/credits.html" style="color:#9ca3af">출처 안내</a> ·
   <a href="/familytrip/privacy.html" style="color:#9ca3af">개인정보처리방침</a> ·

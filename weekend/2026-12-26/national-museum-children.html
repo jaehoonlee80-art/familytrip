@@ -47,8 +47,10 @@
 .wk-empty{display:none;background:#fff;border:1px dashed #d1d5db;border-radius:12px;padding:18px;text-align:center;color:#6b7280}
 @media(max-width:640px){.wk-hero h1{font-size:23px}.wk-grid{grid-template-columns:1fr}.wk-table th{width:38%}}
 </style>
+<link rel="stylesheet" href="/familytrip/weekend/weekend.css">
+<script src="/familytrip/weekend/weekend.js" defer></script>
 </head>
-<body>
+<body data-wk-data="../data.json" data-wk-slug="national-museum-children">
 <header>
   <a class="logo" href="/familytrip/">온 가족 여행 연구소</a>
   <nav>
@@ -66,6 +68,7 @@
 <p class="wk-note"><a href="./">2026년 12월 26일(토)~27일(일) 목록</a> · <a href="../">주말 허브</a></p>
 <h1>국립중앙박물관 어린이박물관 — 5~9세 아이와 가도 될까?</h1>
 <div class="wk-badges"><span class="wk-badge">5~9세</span><span class="wk-badge free">입장 무료</span><span class="wk-badge book">예약 필요</span><span class="wk-badge">실내</span><span class="wk-badge">무료·저가</span></div>
+<div id="wk-disclosure" class="wk-disclosure" style="display:none"></div>
 <section class="wk-box">
 <h2>검증 요약</h2>
 <table class="wk-table"><tr><th>적합 연령</th><td>5~9세<br><span class='wk-note'>공식 안내가 전시실을 5세~9세를 주 대상으로 연출된 공간으로 안내합니다. 36개월 이하 영유아 공간이 따로 있습니다.</span></td></tr><tr><th>운영 기간</th><td>상설 운영. 2026-12-26(토)·27(일)은 휴실일이 아닙니다.</td></tr><tr><th>운영 시간</th><td>09:30~17:20, 하루 5회차 각 80분 (1회 09:30, 2회 11:00, 3회 13:00, 4회 14:30, 5회 16:00 시작)</td></tr><tr><th>입장 마감</th><td>예약 회차 시작 후 20분 이내 입장. 20분 이내 미입장 시 예약 자동 취소</td></tr><tr><th>휴관일</th><td>1월 1일, 설날 및 추석, 박물관장이 지정한 날 (2026년 휴실일 6월 1일·9월 7일·12월 7일)</td></tr><tr><th>주차</th><td>주차 가능. 승용차 기본 60분 1,000원, 초과 매 10분 500원, 1일 최대 30,000원. 공식 안내가 주차공간 부족으로 대중교통을 권고합니다.</td></tr><tr><th>유모차</th><td>유아차 무료 대여(상설전시관 1층, 30개월 미만 대상), 엘리베이터 이용 가능</td></tr><tr><th>수유실</th><td>수유실 있음, 기저귀 교환대 구비</td></tr><tr><th>소요 시간</th><td>어린이박물관 회차당 80분</td></tr><tr><th>예약</th><td>온라인 예약 필수, 현장 발권 불가. 관람일 14일 전 00시부터 예약, 1회 최대 5매, 1인 1일 1회. 회차 시작 후 20분 이내 미입장 시 자동 취소되고 60일간 관람이 제한됩니다.</td></tr><tr><th>주소</th><td>서울특별시 용산구 서빙고로 137, 국립중앙박물관 내</td></tr></table>
@@ -85,6 +88,11 @@
 <p class="wk-note">입장료 기준 계산입니다. 식사·교통비·체험 재료비는 포함하지 않았습니다.</p>
 <button type="button" class="wk-book" data-event="reservation-intent" data-place="national-museum-children" aria-disabled="true">예약 연결은 준비 중입니다</button>
 <p class="wk-note">예약은 공식 안내 페이지에서 직접 하셔야 합니다. 아래 출처 링크를 확인하세요.</p>
+<div class="wk-plan-actions">
+<button type="button" class="wk-plan-btn" data-plan-slug="national-museum-children" data-plan-name="국립중앙박물관 어린이박물관" data-plan-region="서울 용산구" data-plan-total="4000" aria-pressed="false">🗓️ 일정표에 담기</button>
+<a class="wk-cross-link" href="/familytrip/korea/exhibitions.html">🎭 전시·공연 달력 보기 →</a>
+<a class="wk-cross-link" href="/familytrip/tools/trip-planner.html?wk=1">🗓️ 일정표에서 보기 →</a>
+</div>
 </section>
 <h2>왜 골랐나요</h2>
 <p>입장료가 무료이고 연령 대상이 공식 안내에 5~9세로 분명해, 초등 저학년 아이와 비용 부담 없이 정하기 쉬운 곳입니다. 회차 시간이 고정돼 있어 일정 계산도 단순합니다.</p>
@@ -122,7 +130,7 @@ calc();
 </main>
 <footer>
   온 가족 여행 연구소 — 가족과 함께하는 여행 정보<br>
-  이 페이지에는 제휴 링크가 없습니다. 공식 안내 출처만 연결합니다.<br>
+  <span id="wkFootAff">이 페이지에는 제휴 링크가 없습니다. 공식 안내 출처만 연결합니다.</span><br>
   <a href="/familytrip/about.html" style="color:#9ca3af">서비스 소개</a> ·
   <a href="/familytrip/credits.html" style="color:#9ca3af">출처 안내</a> ·
   <a href="/familytrip/privacy.html" style="color:#9ca3af">개인정보처리방침</a> ·

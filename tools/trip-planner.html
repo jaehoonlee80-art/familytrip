@@ -24,22 +24,40 @@
 <link rel="icon" href="/familytrip/assets/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/familytrip/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/familytrip/assets/site.css">
+<style>
+#wkPlan{display:none;background:#fff;border:1.5px solid #0f766e;border-radius:14px;padding:16px 18px;margin:18px 0}
+.wkp-h{font-size:15px;font-weight:800;color:#0f766e;margin-bottom:8px}
+.wkp-list{list-style:none;margin:0 0 10px;padding:0}
+.wkp-list li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-top:1px solid #f1f5f9;font-size:14px}
+.wkp-list li:first-child{border-top:0}
+.wkp-it a{font-weight:700;color:#111;text-decoration:underline}
+.wkp-reg{font-size:12px;color:#6b7280;margin-left:4px}
+.wkp-tot{font-size:12px;color:#0f766e;font-weight:700;margin-left:4px}
+.wkp-rm{border:1px solid #d1d5db;background:#fff;border-radius:7px;padding:3px 9px;font-size:11.5px;cursor:pointer;white-space:nowrap}
+.wkp-act{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;font-weight:700;margin-bottom:10px}
+.wkp-cta-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.wkp-go{background:#0f766e;color:#fff;border:0;border-radius:9px;padding:10px 14px;font-size:13px;font-weight:800;cursor:pointer}
+.wkp-note{font-size:11.5px;color:#6b7280}
+</style>
 </head>
 <body>
 <header>
   
   <a class="logo" href="/familytrip/">온 가족 여행 연구소</a>
   <nav>
+    <a href="/familytrip/weekend/"><strong>이번 주말</strong></a>
     <a href="/familytrip/tripfinder.html">내 여행 찾아줌</a>
     <a href="/familytrip/live.html">실시간 카메라</a>
     <a href="/familytrip/cities.html">세계 도시 100</a>
     <a href="/familytrip/places.html">가볼만한 곳</a>
     <a href="/familytrip/korea.html">한국 여행</a>
+    <a href="/familytrip/korea/exhibitions.html">전시·공연</a>
     <a href="/familytrip/en/home.html" lang="en" onclick="document.cookie='lang=en;path=/;domain=jaehoonlee80-art.github.io'">EN</a>
   </nav>
   
 </header>
 <main><div class="meta">여행 도구 · 2026-11-24</div><h1>여행 코스 생성기 — 지역·인원·여행 스타일별 맞춤 일정</h1><p>지역·인원·여행 스타일·기간을 선택하면 <strong>세계 100개 도시</strong>의 실제 명소 데이터를 바탕으로 일차별 코스를 자동 생성합니다. 아이 동반 여부와 스타일에 따라 하루 코스 밀도와 명소 우선순위가 달라집니다.</p>
+<div id="wkPlan" aria-label="이번 주말 일정표에 담은 곳"></div>
 <div class="calc-box" style="background:#fff;border:1px solid #eee;border-radius:14px;padding:20px;margin:18px 0">
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px">
 <label style="font-size:13px;color:#555">여행 지역
@@ -597,11 +615,65 @@ async function go(){
 document.getElementById('tp-go').onclick=go;
 if(tpRestoreFromHash())setTimeout(go,400);
 </script>
+<script>
+(function(){
+  var LS='ft_weekend_plan_v1';
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function read(){try{var a=JSON.parse(localStorage.getItem(LS)||'[]');return Array.isArray(a)?a.filter(function(x){return x&&x.slug;}):[];}catch(e){return[];}}
+  function write(l){try{localStorage.setItem(LS,JSON.stringify(l));return true;}catch(e){return false;}}
+  var box=document.getElementById('wkPlan'); if(!box) return;
+  var q=new URLSearchParams(location.search);
+  var wanted=(q.get('wk')||'').split(',').filter(function(x){return x&&x!=='1';});
+  function paint(){
+    var list=read();
+    if(!list.length){ box.style.display='none'; box.innerHTML=''; return; }
+    box.style.display='block';
+    var sum=list.reduce(function(s,x){return s+(+x.total||0);},0);
+    var h='<div class="wkp-h">🗓️ 이번 주말 일정표에 담은 곳 <b>'+list.length+'</b>곳'+(sum?' · 4인 총비용 합계 <b>'+sum.toLocaleString('ko-KR')+'원</b>':'')+'</div>';
+    h+='<ul class="wkp-list">';
+    list.forEach(function(x){
+      h+='<li><div class="wkp-it"><a href="'+esc(x.href||'/familytrip/weekend/')+'">'+esc(x.name||x.slug)+'</a>'+
+        (x.region?' <span class="wkp-reg">'+esc(x.region)+'</span>':'')+
+        (x.total?' <span class="wkp-tot">4인 약 '+Number(x.total).toLocaleString('ko-KR')+'원</span>':'')+'</div>'+
+        '<button type="button" class="wkp-rm" data-slug="'+esc(x.slug)+'">빼기</button></li>';
+    });
+    h+='</ul><div class="wkp-act"><a href="/familytrip/weekend/">← 주말 가이드</a><a href="/familytrip/korea/exhibitions.html">🎭 전시·공연 달력 보기 →</a></div>';
+    h+='<div class="wkp-cta-row"><button type="button" id="wkpGo" class="wkp-go">이 지역으로 가족 코스 만들기 ↓</button><span class="wkp-note">담은 곳의 지역(예: 서울)을 기준으로 아래 코스 생성기를 자동으로 채웁니다.</span></div>';
+    box.innerHTML=h;
+    box.querySelectorAll('.wkp-rm').forEach(function(b){ b.onclick=function(){ write(read().filter(function(x){return x.slug!==b.dataset.slug;})); paint(); }; });
+    var goBtn=document.getElementById('wkpGo');
+    if(goBtn) goBtn.onclick=function(){
+      var first=read()[0]; if(!first) return;
+      var region=String(first.region||'').trim().split(/\s+/)[0]||'';
+      var input=document.getElementById('tp-custom');
+      if(input&&region) input.value=region;
+      var out=document.getElementById('tp-out'); if(out&&out.scrollIntoView) out.scrollIntoView({behavior:'smooth',block:'start'});
+      if(typeof window.go==='function') window.go();
+    };
+  }
+  paint();
+  if(wanted.length){
+    fetch('/familytrip/weekend/data.json').then(function(r){return r.json();}).then(function(j){
+      var by={}; (j.items||[]).forEach(function(it){by[it.slug]=it;});
+      var list=read(); var changed=false;
+      wanted.forEach(function(sl){
+        var it=by[sl]; if(!it) return;
+        if(list.some(function(x){return x.slug===sl;})) return;
+        var p=it.prices||{}, pk=it.parking||{};
+        var total=(p.adult||0)*2+(p.child||0)*2+(pk.estimate_2h||0);
+        list.push({slug:sl,name:it.name,region:it.region||'',total:total,href:'/familytrip/weekend/'+(j.weekend&&j.weekend.slug?j.weekend.slug+'/':'')+sl+'.html'});
+        changed=true;
+      });
+      if(changed){ write(list); paint(); }
+    }).catch(function(){});
+  }
+})();
+</script>
 <div class="page-foot" style="margin-top:40px;padding-top:16px;border-top:1px solid #eee;font-size:12.5px;color:#767676">최종 업데이트: 2026-11-24 · 정보 출처: 각 페이지에 명시된 공식 채널·공공기관·관광공사 공개 자료</div><div class="rel-box" style="margin-top:36px;padding-top:16px;border-top:1px solid #eee"><h2 style="font-size:17px">관련 콘텐츠</h2><ul><li style="margin:4px 0"><a href="/familytrip/tools/airport-transfer.html">공항→시내 교통 비교기 — 인원·짐에 맞는 최적 교통수단</a></li><li style="margin:4px 0"><a href="/familytrip/tools/currency-converter.html">여행 환율 계산기 — 실시간 환율로 여행 경비 즉시 환산</a></li><li style="margin:4px 0"><a href="/familytrip/tools/family-cost-calculator.html">가족여행 경비 계산기 — 지역·인원·일정·예산 범위로 총예산 자동 예측</a></li></ul></div></main>
 <footer>
   
   온 가족 여행 연구소 — 가족과 함께하는 여행 정보<br>
-  이 페이지는 제휴 링크를 포함할 수 있으며, 예약 시 수수료가 발생할 수 있습니다.<br>
+  세시간전 크리에이터 활동을 통해 수익이 발생하는 링크가 포함되어 있습니다. 해당 링크를 통해 상품을 구매할 경우 수수료가 지급됩니다.<br>
   <a href="/familytrip/about.html" style="color:#9ca3af">서비스 소개</a> ·
   <a href="/familytrip/credits.html" style="color:#9ca3af">출처 안내</a> ·
   <a href="/familytrip/privacy.html" style="color:#9ca3af">개인정보처리방침</a> ·
