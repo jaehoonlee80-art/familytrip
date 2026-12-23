@@ -330,6 +330,12 @@ def transform(rel, t, lastmod):
         else:
             t = re.sub(r"(<body[^>]*>)", r"\1" + h1_tag, t, count=1, flags=re.I)
 
+    # 상단 네비 전시·공연 링크 복원/유지 (2026-12-23 동시 작업 반영)
+    if lang == "ko" and 'korea/exhibitions.html">전시·공연</a>' not in t:
+        t = t.replace('/familytrip/korea.html">한국 여행</a>',
+                      '/familytrip/korea.html">한국 여행</a>\n    '
+                      '<a href="/familytrip/korea/exhibitions.html">전시·공연</a>', 1)
+
     # 이미지 alt / lazy 보강 (첫 이미지는 eager 유지)
     seen_img = [0]
 
