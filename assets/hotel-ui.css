@@ -1,0 +1,68 @@
+/* assets/hotel-ui.css — 호텔 섹션 공용 UI (2026-12-23) */
+.hc-disclosure{background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:10px;
+  padding:10px 12px;font-size:12.5px;line-height:1.6;margin:0 0 12px}
+.hc-who{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.hc-chip{border:1px solid #d1d5db;background:#fff;color:#374151;border-radius:20px;
+  padding:7px 14px;font-size:13px;font-weight:700;cursor:pointer}
+.hc-chip.is-on{background:#0f766e;border-color:#0f766e;color:#fff}
+.hc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.hc-card{border:1px solid #e5e7eb;border-radius:12px;padding:12px;background:#fff;cursor:pointer;
+  transition:border-color .15s,box-shadow .15s}
+.hc-card:hover{border-color:#0f766e;box-shadow:0 6px 18px rgba(15,118,110,.12)}
+.hc-bdgs{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
+.hc-bdg{font-size:11px;font-weight:800;border-radius:6px;padding:3px 8px;line-height:1.3}
+.hc-bdg-low{background:#0f766e;color:#fff}
+.hc-bdg-who{background:#ecfeff;color:#0e7490;border:1px solid #a5f3fc}
+.hc-bdg-warn{background:#f9fafb;color:#6b7280;border:1px solid #e5e7eb}
+.hc-top{display:flex;gap:9px;align-items:flex-start}
+.hc-top img{width:56px;height:42px;object-fit:cover;border-radius:7px;flex:none}
+.hc-tx{flex:1;min-width:0}
+.hc-nm{font-size:14px;font-weight:800;color:#111;line-height:1.35}
+.hc-star{font-size:11px;color:#9ca3af;font-weight:600}
+.hc-sub{font-size:11.5px;color:#6b7280;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hc-pr{text-align:right;flex:none}
+.hc-pr b{display:block;font-size:15px;font-weight:900;color:#0f766e}
+.hc-pr span{font-size:10.5px;color:#9ca3af}
+.hc-cp{margin-top:10px;border:1px solid #f1f5f9;background:#f8fafc;border-radius:9px;padding:9px 10px}
+.hc-cp-h{font-size:11px;font-weight:800;color:#0f766e;margin-bottom:5px}
+.hc-cp-r{display:flex;font-size:11.5px;line-height:1.55}
+.hc-cp-r .k{flex:0 0 76px;color:#6b7280}
+.hc-cp-r .v{flex:1;color:#111;word-break:break-all}
+.hc-cp-note{margin-top:6px;padding-top:6px;border-top:1px dashed #e2e8f0;font-size:10.5px;color:#92400e;line-height:1.5}
+.hc-ota{margin-top:9px;display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+.hc-ota-t{font-size:10.5px;font-weight:800;color:#0f766e;margin-right:2px}
+.hc-ota-a{display:inline-block;border:1px solid #99f6e4;background:#f0fdfa;color:#115e59;border-radius:999px;
+  padding:3px 9px;font-size:11px;font-weight:700;text-decoration:none;line-height:1.4}
+.hc-ota-a:hover{background:#ccfbf1;text-decoration:none}
+.hc-ota-note{flex-basis:100%;font-size:10px;color:#9ca3af;line-height:1.4}
+.hc-actions{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}
+.hc-cmp-btn{border:1px solid #d1d5db;background:#fff;color:#374151;border-radius:8px;padding:8px 10px;
+  font-size:12px;font-weight:700;cursor:pointer;flex:1;min-width:110px}
+.hc-cmp-btn[aria-pressed="true"]{border-color:#0f766e;background:#ecfdf5;color:#0f766e}
+.hc-book{display:block;text-align:center;margin-top:9px;background:#0f766e;color:#fff;
+  border-radius:8px;padding:9px;font-size:12.5px;font-weight:800;text-decoration:none}
+.hc-book-inline{margin-top:0;flex:1;padding:8px 10px;font-size:12px}
+.hc-empty{font-size:13px;color:#92400e;background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:12px}
+/* 상단 최저가 요약 카드 */
+.hc-summary{background:#f0fdfa;border:1.5px solid #0f766e;border-radius:12px;padding:16px;margin-bottom:14px}
+.hc-sum-label{font-size:12px;font-weight:800;color:#0f766e}
+.hc-sum-main{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:6px}
+.hc-sum-price{font-size:28px;font-weight:900;color:#0f766e;line-height:1.15}
+.hc-sum-sub{font-size:13px;color:#374151}
+.hc-sum-meta{font-size:12px;color:#6b7280;margin-top:6px}
+.hc-sum-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+.hc-cta-btn{background:#0f766e;color:#fff;border:0;border-radius:9px;padding:9px 15px;font-size:13px;font-weight:800;cursor:pointer}
+.hc-cta-btn:hover{background:#115e59}
+.hc-sum-note{font-size:11.5px;color:#595959;line-height:1.5}
+.hc-guide{font-size:12px;color:#6b7280;margin:0 0 8px}
+/* 나란히 비교 */
+.hc-compare{border:1.5px solid #99f6e4;background:#fff;border-radius:12px;padding:12px 14px;margin:0 0 12px;overflow-x:auto}
+.hc-cmp-title{font-size:13px;font-weight:800;color:#0f766e;margin-bottom:8px}
+.hc-cmp-hint{font-size:12px;color:#92400e;background:#fffbeb;border:1px solid #fde68a;border-radius:9px;padding:9px 11px}
+.hc-cmp-table{width:100%;border-collapse:collapse;font-size:12px;min-width:420px}
+.hc-cmp-table th,.hc-cmp-table td{border:1px solid #e5e7eb;padding:7px 8px;text-align:left;vertical-align:top}
+.hc-cmp-table th{background:#f0fdfa;color:#115e59;width:84px;white-space:nowrap}
+.hc-cmp-table thead td{font-weight:800;color:#111}
+.hc-cmp-table .hc-ota{margin-top:0}
+.hc-cmp-clear{border:1px solid #d1d5db;background:#fff;color:#374151;border-radius:7px;padding:4px 9px;font-size:11px;cursor:pointer;margin-left:8px}
+@media(max-width:560px){.hc-grid{grid-template-columns:1fr}.hc-cp-r .k{flex:0 0 68px}.hc-sum-price{font-size:24px}}

@@ -24,17 +24,21 @@
 <link rel="icon" href="/familytrip/assets/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/familytrip/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/familytrip/assets/site.css">
+<link rel="stylesheet" href="/familytrip/assets/hotel-ui.css">
+<script src="/familytrip/assets/hotel-ui.js"></script>
 </head>
 <body>
 <header>
   
   <a class="logo" href="/familytrip/">온 가족 여행 연구소</a>
   <nav>
+    <a href="/familytrip/weekend/"><strong>이번 주말</strong></a>
     <a href="/familytrip/tripfinder.html">내 여행 찾아줌</a>
     <a href="/familytrip/live.html">실시간 카메라</a>
     <a href="/familytrip/cities.html">세계 도시 100</a>
     <a href="/familytrip/places.html">가볼만한 곳</a>
     <a href="/familytrip/korea.html">한국 여행</a>
+    <a href="/familytrip/korea/exhibitions.html">전시·공연</a>
     <a href="/familytrip/en/home.html" lang="en" onclick="document.cookie='lang=en;path=/;domain=jaehoonlee80-art.github.io'">EN</a>
   </nav>
   
@@ -100,6 +104,13 @@
 
 <!-- ══════════ 호텔 탭 ══════════ -->
 <div id="tab-hotel" class="bp-pane" style="display:none;border:1px solid #e5e7eb;border-radius:0 12px 12px 12px;padding:20px;background:#fff">
+<div id="h-disclosure" style="display:none"></div>
+<div id="h-who" class="hc-who" role="group" aria-label="동행·목적별 호텔 필터">
+  <button type="button" class="hc-chip is-on" data-who="all">🏨 전체</button>
+  <button type="button" class="hc-chip" data-who="kids">👨‍👩‍👧 아이 동반</button>
+  <button type="button" class="hc-chip" data-who="parents">🧓 부모님·효도</button>
+  <button type="button" class="hc-chip" data-who="adult">🧘 어른 휴양</button>
+</div>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:12px">
 <div><label style="font-size:12px;font-weight:700;color:#4b5563">도시 또는 호텔명</label>
 <input id="h-q" list="dest-list" placeholder="예: 제주, 롯데호텔 제주, 신라스테이 부산" style="width:100%;margin-top:5px;padding:10px;border:1px solid #d1d5db;border-radius:8px;font-size:14px;box-sizing:border-box"></div>
@@ -276,7 +287,7 @@ function gHotels(){
     if(d.error){st.textContent='❌ '+d.error;return;}
     st.textContent='';
     const hs=d.hotels||[];
-    _hs=hs;_sel=null;
+    _hs=hs;_sel=null;window.__hpSel=null;
     let html='<div id="h-sel"></div><div style="font-size:13px;color:#6b7280;margin-bottom:8px">🏨 '+esc(d.city.name||q)+' · '+esc(d.checkin)+' ~ '+esc(d.checkout)+' · 성인 '+d.adults+'명'+(d.rooms>1?' · 객실 '+d.rooms+'개':'')+' · 환율 €1≈₩'+(d.fx?d.fx.eurKrw:'')+'</div>';
     if(d.hotelOnly)html+='<div style="font-size:12.5px;color:#0f766e;background:#f0fdfa;border-radius:8px;padding:8px 10px;margin-bottom:10px">🔍 도시가 특정되지 않아 <b>호텔명으로 전체 검색</b>했습니다 — 여러 도시의 동명 호텔이 나올 수 있으니 구역(도시)을 확인하고 골라주세요.</div>';
     if(d.query){
@@ -295,35 +306,30 @@ function gHotels(){
     if(hs.length){
       const low=hs[0];
       const nNites=Math.max(1,Math.round((new Date(_hotelCtx.checkout)-new Date(_hotelCtx.checkin))/864e5));
-      html+='<div style="background:#f0fdfa;border:1.5px solid #0f766e;border-radius:12px;padding:16px;margin-bottom:14px">'+
-        '<div style="font-size:12px;font-weight:800;color:#0f766e">🏆 이 조건 최저가</div>'+
-        '<div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:6px">'+
-        '<span style="font-size:26px;font-weight:900;color:#0f766e">'+won(low.price)+'</span>'+
-        '<span style="font-size:13px;color:#6b7280">총 숙박비('+nNites+'박) · 1박 평균 '+won(Math.round(low.price/nNites))+' · '+esc(low.name)+'</span></div>'+
-        '<div style="font-size:12px;color:#6b7280;margin-top:6px">'+esc(low.stars||'')+(low.zone?' · '+esc(low.zone):'')+(low.board?' · '+esc(low.board):'')+'</div></div>';
-        '<div style="font-size:12px;color:#6b7280;margin-top:6px">👇 표의 호텔 행을 클릭하면 선택됩니다 — 선택한 호텔만 알림으로 추적할 수 있습니다.</div></div>';
-      html+='<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13px">'+
-        '<tr style="background:#f9fafb"><th style="text-align:left;padding:8px">가격</th><th style="text-align:left;padding:8px">호텔</th><th style="text-align:left;padding:8px">등급</th><th style="text-align:left;padding:8px">구역</th><th style="text-align:left;padding:8px">요금제</th></tr>';
-      hs.forEach((h,i)=>{
-        html+='<tr class="hpick" data-i="'+i+'" style="border-top:1px solid #f3f4f6;cursor:pointer'+(i===0?';background:#f0fdfa':'')+'"><td style="padding:8px;font-weight:800;color:'+(i===0?'#0f766e':'#111')+'">'+won(h.price)+(i===0?' 🏆':'')+'<div style="font-size:11px;color:#6b7280;font-weight:400">1박평균 '+won(Math.round(h.price/nNites))+'</div></td>'+
-        '<td style="padding:8px">'+(h.photo?'<img src="'+esc(h.photo)+'" loading="lazy" style="width:44px;height:32px;object-fit:cover;border-radius:6px;vertical-align:middle;margin-right:6px" onerror="this.remove()">':'')+esc(h.name)+(h.room?' <span style="color:#9ca3af;font-size:11px">'+esc(h.room.slice(0,30))+'</span>':'')+'</td>'+
-        '<td style="padding:8px;font-size:12px">'+esc(h.stars||'-')+'</td><td style="padding:8px;font-size:12px">'+esc(h.zone||'-')+'</td>'+
-        '<td style="padding:8px;font-size:12px">'+esc(h.board||'-')+'</td></tr>';
-      });
-      html+='</table></div>';
+      const hctx={checkin:_hotelCtx.checkin,checkout:_hotelCtx.checkout,adults:_hotelCtx.adults,rooms:_hotelCtx.rooms,city:(d.city&&d.city.name)||q};
+      html+=HUI.summaryHtml(low,nNites,hctx);
+      html+='<div class="hc-guide">👇 카드를 누르면 그 호텔만 가격 알림으로 추적합니다. ⚖️ 나란히 비교로 2~3곳을 고르면 요금·등급·요금제·OTA 검색 링크를 한 표에서 비교할 수 있습니다.</div>';
+      html+='<div id="h-compare" style="display:none"></div>';
+      html+='<div id="h-cards"></div>';
       document.getElementById('h-alert-box').style.display='block';
     }else{
       html+='<div style="font-size:13px;color:#92400e;background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:12px">해당 기간 예약 가능한 호텔이 없습니다. 날짜를 바꿔보세요.</div>';
     }
     html+='<div style="font-size:12px;color:#6b7280;margin-top:10px">'+esc(d.note||'')+'</div>';
     res.innerHTML=html;
-    res.querySelectorAll('.hpick').forEach(el=>el.onclick=()=>pickHotel(+el.dataset.i));
+    res.querySelectorAll('.hpick').forEach(el=>el.onclick=e=>{if(e.target&&e.target.closest&&e.target.closest('a,button'))return;pickHotel(+el.dataset.i);});
+    if(hs.length){
+      const nNites=Math.max(1,Math.round((new Date(_hotelCtx.checkout)-new Date(_hotelCtx.checkin))/864e5));
+      const hctx={checkin:_hotelCtx.checkin,checkout:_hotelCtx.checkout,adults:_hotelCtx.adults,rooms:_hotelCtx.rooms,city:(d.city&&d.city.name)||q};
+      HUI.mount({host:document.getElementById('h-cards'),compareHost:document.getElementById('h-compare'),hs:hs,nNites:nNites,ctx:hctx});
+    }
   }).catch(e=>{document.getElementById('h-status').textContent='❌ 네트워크 오류: '+e.message;});
 }
 let _hs=[],_sel=null;
 function pickHotel(i){
   const h=_hs[i];if(!h)return;
   _sel={src:h.src,code:h.code,name:h.name,price:h.price,stars:h.stars,zone:h.zone};
+  window.__hpSel=i;
   const sel=document.getElementById('h-sel');if(sel)sel.innerHTML=
     '<div style="border:1.5px solid #0f766e;background:#fff;border-radius:10px;padding:12px;margin-bottom:12px;font-size:13px">'+
     '✅ 선택한 호텔: <b>'+esc(h.name)+'</b>'+(h.stars?' <span style="color:#9ca3af;font-size:11px">'+esc(h.stars)+'</span>':'')+' — <b style="color:#0f766e">'+won(h.price)+'</b> 총 숙박비'+
@@ -337,11 +343,17 @@ function pickHotel(i){
   document.getElementById('h-alert-box').style.display='block';
 }
 function clearSel(){
-  _sel=null;
+  _sel=null;window.__hpSel=null;
   const sel=document.getElementById('h-sel');if(sel)sel.innerHTML='';
   document.querySelectorAll('#h-result .hpick').forEach(el=>{el.style.background='';el.style.outline='none';});
 }
 document.getElementById('h-go').onclick=gHotels;
+document.getElementById('h-who').querySelectorAll('.hc-chip').forEach(b=>{
+  b.onclick=()=>{
+    document.getElementById('h-who').querySelectorAll('.hc-chip').forEach(x=>x.classList.toggle('is-on',x===b));
+    HUI.setWho(b.dataset.who);
+  };
+});
 document.getElementById('ha-go').onclick=()=>{
   if(!_hotelCtx){document.getElementById('ha-status').textContent='먼저 호텔 검색을 실행하세요.';return;}
   const email=document.getElementById('ha-email').value.trim();
@@ -362,7 +374,7 @@ document.getElementById('h-q').addEventListener('keydown',e=>{if(e.key==='Enter'
 <footer>
   
   온 가족 여행 연구소 — 가족과 함께하는 여행 정보<br>
-  이 페이지는 제휴 링크를 포함할 수 있으며, 예약 시 수수료가 발생할 수 있습니다.<br>
+  세시간전 크리에이터 활동을 통해 수익이 발생하는 링크가 포함되어 있습니다. 해당 링크를 통해 상품을 구매할 경우 수수료가 지급됩니다.<br>
   <a href="/familytrip/about.html" style="color:#9ca3af">서비스 소개</a> ·
   <a href="/familytrip/credits.html" style="color:#9ca3af">출처 안내</a> ·
   <a href="/familytrip/privacy.html" style="color:#9ca3af">개인정보처리방침</a> ·
