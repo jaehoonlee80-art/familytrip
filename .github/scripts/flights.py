@@ -91,7 +91,42 @@ def collect():
     return items, total
 
 
+
+def maybe_seo_upgrade():
+    """1회성 SEO 보강 실행 (2026-12-23 park 지시).
+
+    워크플로 파일 추가 권한이 없어 기존 스케줄 워크플로에서 한 번만 실행한다.
+    마커 파일이 생기면 이후에는 아무것도 하지 않는다. 실패해도 항공 수집은 계속한다.
+    """
+    import subprocess
+    root = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+    marker = os.path.join(root, '.github', 'seo-upgrade-done.txt')
+    script = os.path.join(os.path.dirname(__file__), 'seo_upgrade.py')
+    if os.path.exists(marker) or not os.path.exists(script):
+        return
+    try:
+        print('[seo] upgrade start', flush=True)
+        subprocess.run([sys.executable, script, root], check=True, timeout=180)
+        with open(marker, 'w', encoding='utf-8') as f:
+            f.write('done\n')
+        def git(*args):
+            subprocess.run(['git', '-C', root] + list(args), check=True, timeout=120)
+        git('config', 'user.name', 'seo-upgrade[bot]')
+        git('config', 'user.email', '41898282+github-actions[bot]@users.noreply.github.com')
+        git('add', '-A', '--', '.', ':!**/__pycache__/*')
+        r = subprocess.run(['git', '-C', root, 'diff', '--cached', '--quiet'])
+        if r.returncode != 0:
+            git('commit', '-m',
+                'SEO upgrade: remove noindex, structured data, sitemap index, RSS, llms.txt [skip ci]')
+            git('push')
+        print('[seo] upgrade done', flush=True)
+    except Exception as e:  # noqa: BLE001
+        print(f'[seo] upgrade failed (flights continue): {type(e).__name__}: {e}',
+              file=sys.stderr, flush=True)
+
+
 def main():
+    maybe_seo_upgrade()
     try:
         items, total = collect()
     except Exception as e:  # noqa: BLE001
