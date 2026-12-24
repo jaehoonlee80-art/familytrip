@@ -44,17 +44,21 @@
 .wk-book{display:block;width:100%;text-align:center;background:#e5e7eb;color:#4b5563;font-weight:700;border:0;border-radius:10px;padding:14px;font-size:15px;cursor:pointer}
 .wk-note{font-size:12.5px;color:#6b7280}
 .wk-src{font-size:13px}
+.line-badge{display:inline-block;color:#fff;font-weight:800;font-size:11.5px;padding:2px 9px;border-radius:999px;margin-right:4px}
+.bus-chip{display:inline-block;background:#eef2ff;color:#3730a3;border:1px solid #c7d2fe;font-weight:700;font-size:12px;padding:2px 9px;border-radius:999px;margin:0 4px 6px 0}
+.wk-transit-summary{font-size:12.5px;color:#374151;background:#f0fdfa;border-radius:8px;padding:7px 10px}
 .wk-empty{display:none;background:#fff;border:1px dashed #d1d5db;border-radius:12px;padding:18px;text-align:center;color:#6b7280}
 @media(max-width:640px){.wk-hero h1{font-size:23px}.wk-grid{grid-template-columns:1fr}.wk-table th{width:38%}}
 </style>
 <link rel="stylesheet" href="/familytrip/weekend/weekend.css">
 <script src="/familytrip/weekend/weekend.js" defer></script>
 </head>
-<body data-wk-data="../data.json" data-wk-slug="national-aviation-museum">
+<body data-wk-data="../data.json">
 <header>
   <a class="logo" href="/familytrip/">온 가족 여행 연구소</a>
   <nav>
     <a href="/familytrip/weekend/"><strong>이번 주말</strong></a>
+    <a href="/familytrip/weekend/tickets.html"><strong>할인티켓</strong></a>
     <a href="/familytrip/tripfinder.html">내 여행 찾아줌</a>
     <a href="/familytrip/live.html">실시간 카메라</a>
     <a href="/familytrip/cities.html">세계 도시 100</a>
@@ -68,7 +72,6 @@
 <p class="wk-note"><a href="./">2026년 12월 26일(토)~27일(일) 목록</a> · <a href="../">주말 허브</a></p>
 <h1>국립항공박물관 — 만 4~8세 아이와 가도 될까?</h1>
 <div class="wk-badges"><span class="wk-badge">만 4~8세</span><span class="wk-badge free">입장 무료</span><span class="wk-badge walk">예약 없이 입장</span><span class="wk-badge">실내</span><span class="wk-badge">무료·저가</span><span class="wk-badge">예약 없이 가능</span></div>
-<div id="wk-disclosure" class="wk-disclosure" style="display:none"></div>
 <section class="wk-box">
 <h2>검증 요약</h2>
 <table class="wk-table"><tr><th>적합 연령</th><td>만 4~8세<br><span class='wk-note'>어린이공항체험 대상이 만 48개월~미취학 아동이고, 공식 FAQ가 어린이 항공체험 공간을 5~8세 어린이 프로그램으로 안내합니다.</span></td></tr><tr><th>운영 기간</th><td>상설전시 운영. 2026-12-26(토)·27(일)은 운영일입니다.</td></tr><tr><th>운영 시간</th><td>화요일~일요일 10:00~18:00</td></tr><tr><th>입장 마감</th><td>입장 마감 17:30</td></tr><tr><th>휴관일</th><td>매주 월요일, 1월 1일, 설·추석 당일</td></tr><tr><th>주차</th><td>자체 주차장 있음. 소형 최초 30분 무료, 이후 요금 부과(2시간 약 3,500원). 주차 공간 부족 안내가 있습니다.</td></tr><tr><th>유모차</th><td>개인 유모차 반입 가능, 엘리베이터 있음. 어린이공항체험 시에는 안내데스크 옆 지정장소에 보관합니다.</td></tr><tr><th>수유실</th><td>수유실 1층, 운영시간 내 이용 가능</td></tr><tr><th>소요 시간</th><td>상설전시 약 90~120분 (공식 FAQ 기준)</td></tr><tr><th>예약</th><td>전시 관람은 예약 없이 방문 가능합니다. 어린이공항체험 등 체험 프로그램은 온라인 사전예약 또는 현장예약 방식입니다.</td></tr><tr><th>주소</th><td>서울특별시 강서구 하늘길 177, 김포공항 인근</td></tr></table>
@@ -78,11 +81,13 @@
 <h2>가격과 4인 총비용</h2>
 <table class="wk-table"><tr><th>성인 요금</th><td>0원 <span class='wk-note'>(전시 관람 성인 무료)</span></td></tr><tr><th>아이 요금</th><td>0원 <span class='wk-note'>(전시 관람 아이 무료. 어린이공항체험은 별도 2,000원)</span></td></tr><tr><th>가격 확인일</th><td>2026-12-23</td></tr></table>
 <p style="margin-top:12px">4인 가족 기준: 성인 2명 0원 + 아이 2명 0원 + 주차 2시간 3,500원 = <strong>3,500원</strong></p>
+
 <h3>총비용 계산</h3>
 <div class="wk-calc">
 <label>성인 인원<input type="number" id="calcAdult" min="0" max="10" value="2"></label>
 <label>아이 인원<input type="number" id="calcChild" min="0" max="10" value="2"></label>
 <label>주차 2시간 포함<input type='checkbox' id='calcPark' checked></label>
+
 <div>합계 <span class="wk-total" id="calcTotal"></span></div>
 </div>
 <p class="wk-note">입장료 기준 계산입니다. 식사·교통비·체험 재료비는 포함하지 않았습니다.</p>
@@ -93,15 +98,18 @@
 <a class="wk-cross-link" href="/familytrip/korea/exhibitions.html">🎭 전시·공연 달력 보기 →</a>
 <a class="wk-cross-link" href="/familytrip/tools/trip-planner.html?wk=1">🗓️ 일정표에서 보기 →</a>
 </div>
+
 </section>
+<p><a href="../tickets.html#national-aviation-museum" data-event="ticket-alert-click" data-place="national-aviation-museum" style="display:block;text-align:center;background:#0f766e;color:#fff;font-weight:800;border-radius:10px;padding:14px;text-decoration:none">단체가로 열리면 알림받기</a></p>
 <h2>왜 골랐나요</h2>
 <p>전시 관람이 무료이고 예약 없이 들어갈 수 있어, 주말 아침에 갑자기 정해도 되는 곳입니다. 비행기에 관심 있는 아이에게는 체험까지 붙일 수 있습니다.</p>
 <h2>아이 연령별 관람 포인트</h2>
 <ul><li><strong>4~5세:</strong> 어린이공항체험 대상 연령이라 체험 중심으로 짜기 좋습니다.</li><li><strong>6~8세:</strong> 전시와 체험을 함께 보면 2시간 안팎 일정이 됩니다.</li><li><strong>9세 이상:</strong> 전시 관람은 가능하지만 어린이 체험 연령을 벗어날 수 있습니다.</li></ul>
 <h2>솔직한 단점</h2>
 <p>김포공항 옆이라 서울 동쪽·북쪽에서는 이동이 깁니다. 체험마다 연령 제한이 갈려 형제자매가 같은 체험을 함께 못 할 수 있습니다.</p>
-<h2>가는 법</h2>
-<p>서울특별시 강서구 하늘길 177. 주차 공간 부족 안내가 있어 대중교통도 함께 검토하세요.</p>
+<h2>대중교통 이용방법</h2><h3>지하철</h3><p><span class="line-badge" style="background:#996cac">5호선</span><span class="line-badge" style="background:#bdb092">9호선</span><span class="line-badge" style="background:#0090d2">공항철도</span></p><p>5호선·9호선·공항철도·김포골드라인·대곡소사선 김포공항역에서 내립니다. 역에서 김포공항 국내선 1층으로 이동하는 동선입니다. 대안은 5호선 송정역 4번 출구입니다.</p><h3>역에서 입구까지 도보 경로</h3><ol><li>김포공항역에서 하차해 김포공항 국내선 1층으로 이동합니다.</li><li>국내선 1층에서 &#x27;국립항공박물관&#x27; 안내표지를 따라갑니다.</li><li>제2주차장 방면 게이트로 나옵니다.</li><li>게이트에서 직진하면 박물관까지 약 400m입니다.</li><li>걷기 부담스러우면 국내선 1층 Gate 4에서 공항순환버스를 탑니다. 여객+화물청사 노선은 국립항공박물관 하차, 여객청사 전용 노선은 국내선 제2주차장 하차로 하차 지점이 다르니 노선을 확인하세요.</li></ol><p>게이트에서 박물관까지 약 400m로, 아이 동반 시 약 8분으로 잡으세요(계산값). 송정역 4번 출구에서는 300m 직진 후 김포공항입구 교차로 건널목을 건너 좌측으로 600m 이동하는 동선이라 아이 동반 시 김포공항역 동선이 짧습니다.</p><h3>버스</h3><p>가장 가까운 정류장은 김포세관·국립항공박물관 정류장입니다.</p><p><span class="bus-chip">3번</span><span class="bus-chip">12번</span><span class="bus-chip">50번</span><span class="bus-chip">50-1번</span><span class="bus-chip">71번 (공항동천주교회 하차 후 도보 300m)</span><span class="bus-chip">651번 (공항동천주교회·김포공항 국내선 하차)</span><span class="bus-chip">6632번 (공항동천주교회·김포공항 국내선 하차)</span><span class="bus-chip">6642번 (공항동천주교회 하차 후 도보 300m)</span></p><p>김포공항 국내선 정류장에서 내리면 국내선 1층 안내표지를 따라 제2주차장 방면 게이트로 나와 박물관까지 약 400m 이동합니다.</p><h3>주요 거점에서 오는 법</h3><ul><li><strong>김포공항역에서:</strong> 국내선 1층 안내표지를 따라 제2주차장 방면 게이트로 나와 도보 약 400m, 또는 Gate 4 공항순환버스</li><li><strong>송정역 (5호선)에서:</strong> 4번 출구에서 300m 직진, 김포공항입구 교차로 횡단 후 좌측 600m</li></ul><h3>자가용과 비교</h3><p>주차 공간 부족 안내가 있어 주말에는 김포공항역에서 국내선 1층을 거치는 동선이나 Gate 4 셔틀이 안정적입니다.</p><p class='wk-note'>대중교통 정보 확인일 2026-12-23. 노선·출구·정류장은 공식 안내에서 확인한 것만 적었습니다.</p><h3>자가용</h3><p>서울특별시 강서구 하늘길 177. 주차 공간 부족 안내가 있어 대중교통도 함께 검토하세요.</p>
+<h2>주차와 대체 주차장</h2><h3>주차 할인</h3><ul><li>경</li><li>차</li><li>·</li><li>친</li><li>환</li><li>경</li><li>차</li><li> </li><li>1</li><li>·</li><li>2</li><li>종</li><li>·</li><li>국</li><li>가</li><li>유</li><li>공</li><li>자</li><li>·</li><li>장</li><li>애</li><li>인</li><li>·</li><li>다</li><li>자</li><li>녀</li><li> </li><li>가</li><li>족</li><li> </li><li>5</li><li>0</li><li>%</li><li>,</li><li> </li><li>친</li><li>환</li><li>경</li><li>차</li><li> </li><li>3</li><li>종</li><li> </li><li>2</li><li>0</li><li>%</li><li> </li><li>할</li><li>인</li><li>(</li><li>증</li><li>빙</li><li> </li><li>제</li><li>시</li><li>)</li><li>.</li></ul><p><strong>정산 방법:</strong> 카드 전용. 지하 무인정산기 또는 출구 무인정산기, 정산 후 15분 초과 시 요금 추가.</p><h3>대체 주차장: 김포공항 국내선 제1·제2주차장</h3><table class='wk-table'><tr><th>주소</th><td>김포공항 국내선 여객터미널 앞·박물관 옆</td></tr><tr><th>요금</th><td>소형 기본 30분 1,000원, 매 15분 500원. 24시간 요금 금·토·일·공휴일 30,000원</td></tr><tr><th>운영 시간</th><td>공항 주차장 운영 기준</td></tr><tr><th>장소에서 도보</th><td>박물관 공식 안내가 &#x27;박물관 옆&#x27;으로 표기. 공식 도보 시간은 확인되지 않았습니다</td></tr><tr><th>절약액</th><td>2시간 4,000원으로 절약 없음. 만차 대안용입니다</td></tr></table><p class='wk-note'>주차 정보 확인일 .</p>
+<h2>예상 관람·소요 시간</h2><table class='wk-table'><tr><th>예상 관람 시간</th><td>상설전시 약 90~120분(공식 FAQ 기준). 어린이공항체험 45분을 더하면 예상 2~3시간</td></tr><tr><th>연령별 차이</th><td>만 4~8세는 체험까지 포함해 2시간 이상, 어린 동생은 전시 위주로 90분 안팎이 적당합니다(예상).</td></tr><tr><th>늦어도 도착할 시간</th><td>입장 마감 17:30입니다. 전시만 보려면 늦어도 16:00, 체험까지 하려면 체험 회차 시간에 맞춰 도착하세요.</td></tr><tr><th>혼잡 시간대와 피하는 법</th><td>주차 공간 부족 안내가 있습니다. 주말에는 김포공항역 동선으로 오전 도착을 권합니다.</td></tr><tr><th>총 소요 시간</th><td>이동 포함 반나절 일정으로 잡으세요.</td></tr></table>
 <h2>주변 연계</h2>
 <p>김포공항 인근이라 비행기 이착륙을 보는 일정과 묶을 수 있습니다.</p>
 <h2>자주 묻는 질문</h2>
@@ -115,14 +123,17 @@
 (function(){
 var adult=0,child=0,park=3500;
 var a=document.getElementById('calcAdult'),c=document.getElementById('calcChild'),
-    pk=document.getElementById('calcPark'),out=document.getElementById('calcTotal');
+    pk=document.getElementById('calcPark'),out=document.getElementById('calcTotal'),
+    disc=document.getElementById('calcDisc');
 function fmt(n){return n.toLocaleString('ko-KR')+'원'}
 function calc(){
- var total=(+a.value||0)*adult+(+c.value||0)*child;
+ var ap=adult,cp=child;
+ if(disc&&disc.value){var parts=disc.value.split(',');ap=+parts[0];cp=+parts[1];}
+ var total=(+a.value||0)*ap+(+c.value||0)*cp;
  if(pk&&pk.checked)total+=park;
  out.textContent=fmt(total);
 }
-[a,c,pk].forEach(function(el){if(el)el.addEventListener('input',calc)});
+[a,c,pk,disc].forEach(function(el){if(el)el.addEventListener('input',calc)});
 calc();
 })();
 </script>
@@ -130,7 +141,7 @@ calc();
 </main>
 <footer>
   온 가족 여행 연구소 — 가족과 함께하는 여행 정보<br>
-  <span id="wkFootAff">이 페이지에는 제휴 링크가 없습니다. 공식 안내 출처만 연결합니다.</span><br>
+  이 페이지에는 제휴 링크가 없습니다. 공식 안내 출처만 연결합니다.<br>
   <a href="/familytrip/about.html" style="color:#9ca3af">서비스 소개</a> ·
   <a href="/familytrip/credits.html" style="color:#9ca3af">출처 안내</a> ·
   <a href="/familytrip/privacy.html" style="color:#9ca3af">개인정보처리방침</a> ·

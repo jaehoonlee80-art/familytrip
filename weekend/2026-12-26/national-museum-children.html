@@ -44,17 +44,21 @@
 .wk-book{display:block;width:100%;text-align:center;background:#e5e7eb;color:#4b5563;font-weight:700;border:0;border-radius:10px;padding:14px;font-size:15px;cursor:pointer}
 .wk-note{font-size:12.5px;color:#6b7280}
 .wk-src{font-size:13px}
+.line-badge{display:inline-block;color:#fff;font-weight:800;font-size:11.5px;padding:2px 9px;border-radius:999px;margin-right:4px}
+.bus-chip{display:inline-block;background:#eef2ff;color:#3730a3;border:1px solid #c7d2fe;font-weight:700;font-size:12px;padding:2px 9px;border-radius:999px;margin:0 4px 6px 0}
+.wk-transit-summary{font-size:12.5px;color:#374151;background:#f0fdfa;border-radius:8px;padding:7px 10px}
 .wk-empty{display:none;background:#fff;border:1px dashed #d1d5db;border-radius:12px;padding:18px;text-align:center;color:#6b7280}
 @media(max-width:640px){.wk-hero h1{font-size:23px}.wk-grid{grid-template-columns:1fr}.wk-table th{width:38%}}
 </style>
 <link rel="stylesheet" href="/familytrip/weekend/weekend.css">
 <script src="/familytrip/weekend/weekend.js" defer></script>
 </head>
-<body data-wk-data="../data.json" data-wk-slug="national-museum-children">
+<body data-wk-data="../data.json">
 <header>
   <a class="logo" href="/familytrip/">온 가족 여행 연구소</a>
   <nav>
     <a href="/familytrip/weekend/"><strong>이번 주말</strong></a>
+    <a href="/familytrip/weekend/tickets.html"><strong>할인티켓</strong></a>
     <a href="/familytrip/tripfinder.html">내 여행 찾아줌</a>
     <a href="/familytrip/live.html">실시간 카메라</a>
     <a href="/familytrip/cities.html">세계 도시 100</a>
@@ -68,7 +72,6 @@
 <p class="wk-note"><a href="./">2026년 12월 26일(토)~27일(일) 목록</a> · <a href="../">주말 허브</a></p>
 <h1>국립중앙박물관 어린이박물관 — 5~9세 아이와 가도 될까?</h1>
 <div class="wk-badges"><span class="wk-badge">5~9세</span><span class="wk-badge free">입장 무료</span><span class="wk-badge book">예약 필요</span><span class="wk-badge">실내</span><span class="wk-badge">무료·저가</span></div>
-<div id="wk-disclosure" class="wk-disclosure" style="display:none"></div>
 <section class="wk-box">
 <h2>검증 요약</h2>
 <table class="wk-table"><tr><th>적합 연령</th><td>5~9세<br><span class='wk-note'>공식 안내가 전시실을 5세~9세를 주 대상으로 연출된 공간으로 안내합니다. 36개월 이하 영유아 공간이 따로 있습니다.</span></td></tr><tr><th>운영 기간</th><td>상설 운영. 2026-12-26(토)·27(일)은 휴실일이 아닙니다.</td></tr><tr><th>운영 시간</th><td>09:30~17:20, 하루 5회차 각 80분 (1회 09:30, 2회 11:00, 3회 13:00, 4회 14:30, 5회 16:00 시작)</td></tr><tr><th>입장 마감</th><td>예약 회차 시작 후 20분 이내 입장. 20분 이내 미입장 시 예약 자동 취소</td></tr><tr><th>휴관일</th><td>1월 1일, 설날 및 추석, 박물관장이 지정한 날 (2026년 휴실일 6월 1일·9월 7일·12월 7일)</td></tr><tr><th>주차</th><td>주차 가능. 승용차 기본 60분 1,000원, 초과 매 10분 500원, 1일 최대 30,000원. 공식 안내가 주차공간 부족으로 대중교통을 권고합니다.</td></tr><tr><th>유모차</th><td>유아차 무료 대여(상설전시관 1층, 30개월 미만 대상), 엘리베이터 이용 가능</td></tr><tr><th>수유실</th><td>수유실 있음, 기저귀 교환대 구비</td></tr><tr><th>소요 시간</th><td>어린이박물관 회차당 80분</td></tr><tr><th>예약</th><td>온라인 예약 필수, 현장 발권 불가. 관람일 14일 전 00시부터 예약, 1회 최대 5매, 1인 1일 1회. 회차 시작 후 20분 이내 미입장 시 자동 취소되고 60일간 관람이 제한됩니다.</td></tr><tr><th>주소</th><td>서울특별시 용산구 서빙고로 137, 국립중앙박물관 내</td></tr></table>
@@ -78,11 +81,13 @@
 <h2>가격과 4인 총비용</h2>
 <table class="wk-table"><tr><th>성인 요금</th><td>0원 <span class='wk-note'>(성인 무료)</span></td></tr><tr><th>아이 요금</th><td>0원 <span class='wk-note'>(아이 무료, 연령별 요금 구분 없음)</span></td></tr><tr><th>가격 확인일</th><td>2026-12-23</td></tr></table>
 <p style="margin-top:12px">4인 가족 기준: 성인 2명 0원 + 아이 2명 0원 + 주차 2시간 4,000원 = <strong>4,000원</strong></p>
+
 <h3>총비용 계산</h3>
 <div class="wk-calc">
 <label>성인 인원<input type="number" id="calcAdult" min="0" max="10" value="2"></label>
 <label>아이 인원<input type="number" id="calcChild" min="0" max="10" value="2"></label>
 <label>주차 2시간 포함<input type='checkbox' id='calcPark' checked></label>
+
 <div>합계 <span class="wk-total" id="calcTotal"></span></div>
 </div>
 <p class="wk-note">입장료 기준 계산입니다. 식사·교통비·체험 재료비는 포함하지 않았습니다.</p>
@@ -93,15 +98,18 @@
 <a class="wk-cross-link" href="/familytrip/korea/exhibitions.html">🎭 전시·공연 달력 보기 →</a>
 <a class="wk-cross-link" href="/familytrip/tools/trip-planner.html?wk=1">🗓️ 일정표에서 보기 →</a>
 </div>
+
 </section>
+<p><a href="../tickets.html#national-museum-children" data-event="ticket-alert-click" data-place="national-museum-children" style="display:block;text-align:center;background:#0f766e;color:#fff;font-weight:800;border-radius:10px;padding:14px;text-decoration:none">단체가로 열리면 알림받기</a></p>
 <h2>왜 골랐나요</h2>
 <p>입장료가 무료이고 연령 대상이 공식 안내에 5~9세로 분명해, 초등 저학년 아이와 비용 부담 없이 정하기 쉬운 곳입니다. 회차 시간이 고정돼 있어 일정 계산도 단순합니다.</p>
 <h2>아이 연령별 관람 포인트</h2>
 <ul><li><strong>36개월 이하:</strong> 영유아 전용 공간이 따로 있어 형제자매와 함께 가도 나눠 볼 수 있습니다.</li><li><strong>5~7세:</strong> 전시실 주 대상 연령이라 체험 동선을 따라가기 좋습니다.</li><li><strong>8~9세:</strong> 80분 회차 안에 집중해서 보고, 전후로 본관 상설전시를 붙일 수 있습니다.</li></ul>
 <h2>솔직한 단점</h2>
 <p>예약 없이는 들어갈 수 없고, 20분 늦으면 예약이 취소되며 60일 제한까지 걸립니다. 주말에는 예약부터 확정해야 합니다.</p>
-<h2>가는 법</h2>
-<p>서울특별시 용산구 서빙고로 137. 주차공간이 부족하다는 공식 안내가 있어 대중교통이 안전합니다.</p>
+<h2>대중교통 이용방법</h2><h3>지하철</h3><p><span class="line-badge" style="background:#00a5de">4호선</span><span class="line-badge" style="background:#77c4a3">경의중앙선</span></p><p>4호선·경의중앙선 이촌역에서 내립니다. 공식 동선은 이촌역 2번 출구 방향 &#x27;박물관 나들길&#x27;을 거쳐 박물관 서문으로 이어집니다.</p><h3>역에서 입구까지 도보 경로</h3><ol><li>이촌역에서 하차해 2번 출구 쪽 개찰구로 나옵니다.</li><li>지상 2번 출구로 바로 나가지 말고, 개찰구 왼쪽의 &#x27;박물관 나들길&#x27; 지하 통로로 들어갑니다. 공식 안내는 지상 2번 출구가 아닌 박물관 나들길을 확인하라고 안내합니다.</li><li>나들길 안 보행로와 무빙워크를 따라 이동합니다. 나들길 길이는 약 250m입니다.</li><li>나들길 끝 문을 열고 나가면 계단과 에스컬레이터가 있고, 왼쪽에 지상으로 올라가는 엘리베이터가 있습니다.</li><li>지상으로 나가면 국립중앙박물관 건물이 보이고, 경사로 3개 구간을 올라가면 열린마당이 나옵니다.</li><li>열린마당 도착 후 어린이박물관 안내표지를 따라 이동합니다.</li></ol><p>공식 안내 기준 이촌역 2번 출구에서 박물관까지 도보 10분 정도입니다. 아이·유모차 동반 시 나들길 250m와 경사로 구간을 감안해 약 12~15분으로 잡으세요(계산값). 비·눈이 오면 나들길 보행로가 미끄러울 수 있다는 공식 주의가 있습니다. 나들길 개방시간은 공식 페이지 간 표기가 달라 방문 전 확인이 필요합니다.</p><h3>유모차·휠체어 이동</h3><p>유모차는 2번 출구 방향 박물관 나들길로 들어가 나들길 끝 왼쪽 엘리베이터로 지상에 오른 뒤 경사로 3개 구간을 이용하는 경로가 공식 안내와 맞습니다. 이촌역 1번 출구와 나들길에 엘리베이터가 있습니다.</p><p><strong>피해야 할 출구:</strong> 유모차 동반 시 지상 2번 출구로 나가 길을 건너는 동선 대신 박물관 나들길을 이용하세요.</p><h3>버스</h3><p>가장 가까운 정류장은 국립중앙박물관·용산가족공원 정류장입니다. 간선 400번과 502번이 정차하며 두 노선 모두 저상버스입니다.</p><p><span class="bus-chip">400번 (서빙고동·서빙고역 방면 경유)</span><span class="bus-chip">502번 (이수교·서빙고역 방면 경유)</span></p><p>용산역에서 서빙고역 방면 버스는 정류장 하차 후 진행 방향으로 직진해 첫 번째 횡단보도를 건너면 정문이 있습니다. 반대 방향 버스는 하차 후 진행 방향으로 약 100m 직진하면 오른쪽에 정문이 있습니다. 정문에서 거울못까지 약 100m입니다.</p><h3>주요 거점에서 오는 법</h3><ul><li><strong>용산역 (1호선)에서:</strong> 경의중앙선으로 환승해 이촌역 하차, 2번 출구 방향 박물관 나들길 이용</li><li><strong>옥수역 (3호선)에서:</strong> 경의중앙선으로 환승해 이촌역 하차, 박물관 나들길 이용</li><li><strong>삼각지역 (6호선)에서:</strong> 4호선으로 환승해 이촌역 하차, 박물관 나들길 이용</li><li><strong>동작역 (9호선)에서:</strong> 4호선으로 환승해 이촌역 하차, 박물관 나들길 이용</li></ul><h3>자가용과 비교</h3><p>공식 안내가 주차공간 부족으로 대중교통 이용을 권고합니다. 주말에는 이촌역 나들길 동선이 자가용보다 안정적입니다.</p><p class='wk-note'>대중교통 정보 확인일 2026-12-23. 노선·출구·정류장은 공식 안내에서 확인한 것만 적었습니다.</p><h3>자가용</h3><p>서울특별시 용산구 서빙고로 137. 주차공간이 부족하다는 공식 안내가 있어 대중교통이 안전합니다.</p>
+<h2>주차와 대체 주차장</h2><h3>주차 할인</h3><ul><li>장</li><li>애</li><li>인</li><li>·</li><li>국</li><li>가</li><li>유</li><li>공</li><li>자</li><li> </li><li>면</li><li>제</li><li>,</li><li> </li><li>경</li><li>차</li><li>·</li><li>환</li><li>경</li><li>친</li><li>화</li><li>적</li><li> </li><li>자</li><li>동</li><li>차</li><li>·</li><li>세</li><li> </li><li>자</li><li>녀</li><li> </li><li>이</li><li>상</li><li> </li><li>다</li><li>자</li><li>녀</li><li> </li><li>5</li><li>0</li><li>%</li><li>,</li><li> </li><li>두</li><li> </li><li>자</li><li>녀</li><li> </li><li>다</li><li>자</li><li>녀</li><li>·</li><li>임</li><li>산</li><li>부</li><li> </li><li>3</li><li>0</li><li>%</li><li> </li><li>할</li><li>인</li><li>(</li><li>증</li><li>빙</li><li> </li><li>제</li><li>시</li><li>)</li><li>.</li></ul><p><strong>정산 방법:</strong> 전자주차관제시스템 자동 부과, 지하 무인정산기 이용. 정산 후 20분 이내 출차.</p><h3>대체 주차장: 이촌한강공원 이촌2주차장</h3><table class='wk-table'><tr><th>주소</th><td>서울 용산구 용산동6가 452-1</td></tr><tr><th>요금</th><td>최초 30분 1,000원, 초과 10분당 200원, 1일 최대 10,000원</td></tr><tr><th>운영 시간</th><td>06:00~24:00</td></tr><tr><th>장소에서 도보</th><td>주소 기준 계산 약 0.9~1.1km, 도보 약 14~17분(공식값 아님)</td></tr><tr><th>절약액</th><td>2시간 2,800원으로 1,200원 절약, 3시간 4,000원으로 3,000원 절약</td></tr></table><h3>대체 주차장: 전쟁기념관 주차장</h3><table class='wk-table'><tr><th>주소</th><td>서울 용산구 이태원로 29</td></tr><tr><th>요금</th><td>소형 2시간 이내 4,000원, 초과 30분당 1,500원, 1일 최대 30,000원, 30분 이내 무료</td></tr><tr><th>운영 시간</th><td>지상 24시간, 지하 06:00~22:00</td></tr><tr><th>장소에서 도보</th><td>주소 기준 계산 약 1.7km, 도보 약 25분(공식값 아님)</td></tr><tr><th>절약액</th><td>2시간 동일, 3시간 5,500원으로 1,500원 절약</td></tr></table><p class='wk-note'>주차 정보 확인일 .</p>
+<h2>예상 관람·소요 시간</h2><table class='wk-table'><tr><th>예상 관람 시간</th><td>어린이박물관 회차당 80분 고정. 본관 상설전시를 붙이면 예상 2~3시간</td></tr><tr><th>연령별 차이</th><td>5~9세는 80분 회차를 온전히 쓰기 좋고, 36개월 이하는 영유아 공간 중심으로 짧게 볼 수 있습니다.</td></tr><tr><th>늦어도 도착할 시간</th><td>예약 회차 시작 20분 전까지 도착하세요. 회차 시작 후 20분 이내 미입장 시 예약이 자동 취소됩니다.</td></tr><tr><th>혼잡 시간대와 피하는 법</th><td>주말 회차는 예약 경쟁이 있습니다. 원하는 회차는 관람일 14일 전 00시 예약 시작에 맞춰 잡는 편이 안전합니다.</td></tr><tr><th>총 소요 시간</th><td>이동 포함 반나절 일정으로 잡으세요.</td></tr></table>
 <h2>주변 연계</h2>
 <p>같은 건물 국립중앙박물관 상설전시를 전후로 붙일 수 있습니다. 토요일 상설전시는 21:00까지 운영합니다.</p>
 <h2>자주 묻는 질문</h2>
@@ -115,14 +123,17 @@
 (function(){
 var adult=0,child=0,park=4000;
 var a=document.getElementById('calcAdult'),c=document.getElementById('calcChild'),
-    pk=document.getElementById('calcPark'),out=document.getElementById('calcTotal');
+    pk=document.getElementById('calcPark'),out=document.getElementById('calcTotal'),
+    disc=document.getElementById('calcDisc');
 function fmt(n){return n.toLocaleString('ko-KR')+'원'}
 function calc(){
- var total=(+a.value||0)*adult+(+c.value||0)*child;
+ var ap=adult,cp=child;
+ if(disc&&disc.value){var parts=disc.value.split(',');ap=+parts[0];cp=+parts[1];}
+ var total=(+a.value||0)*ap+(+c.value||0)*cp;
  if(pk&&pk.checked)total+=park;
  out.textContent=fmt(total);
 }
-[a,c,pk].forEach(function(el){if(el)el.addEventListener('input',calc)});
+[a,c,pk,disc].forEach(function(el){if(el)el.addEventListener('input',calc)});
 calc();
 })();
 </script>
@@ -130,7 +141,7 @@ calc();
 </main>
 <footer>
   온 가족 여행 연구소 — 가족과 함께하는 여행 정보<br>
-  <span id="wkFootAff">이 페이지에는 제휴 링크가 없습니다. 공식 안내 출처만 연결합니다.</span><br>
+  이 페이지에는 제휴 링크가 없습니다. 공식 안내 출처만 연결합니다.<br>
   <a href="/familytrip/about.html" style="color:#9ca3af">서비스 소개</a> ·
   <a href="/familytrip/credits.html" style="color:#9ca3af">출처 안내</a> ·
   <a href="/familytrip/privacy.html" style="color:#9ca3af">개인정보처리방침</a> ·

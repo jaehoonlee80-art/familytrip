@@ -44,17 +44,21 @@
 .wk-book{display:block;width:100%;text-align:center;background:#e5e7eb;color:#4b5563;font-weight:700;border:0;border-radius:10px;padding:14px;font-size:15px;cursor:pointer}
 .wk-note{font-size:12.5px;color:#6b7280}
 .wk-src{font-size:13px}
+.line-badge{display:inline-block;color:#fff;font-weight:800;font-size:11.5px;padding:2px 9px;border-radius:999px;margin-right:4px}
+.bus-chip{display:inline-block;background:#eef2ff;color:#3730a3;border:1px solid #c7d2fe;font-weight:700;font-size:12px;padding:2px 9px;border-radius:999px;margin:0 4px 6px 0}
+.wk-transit-summary{font-size:12.5px;color:#374151;background:#f0fdfa;border-radius:8px;padding:7px 10px}
 .wk-empty{display:none;background:#fff;border:1px dashed #d1d5db;border-radius:12px;padding:18px;text-align:center;color:#6b7280}
 @media(max-width:640px){.wk-hero h1{font-size:23px}.wk-grid{grid-template-columns:1fr}.wk-table th{width:38%}}
 </style>
 <link rel="stylesheet" href="/familytrip/weekend/weekend.css">
 <script src="/familytrip/weekend/weekend.js" defer></script>
 </head>
-<body data-wk-data="../data.json" data-wk-slug="incheon-children-science">
+<body data-wk-data="../data.json">
 <header>
   <a class="logo" href="/familytrip/">온 가족 여행 연구소</a>
   <nav>
     <a href="/familytrip/weekend/"><strong>이번 주말</strong></a>
+    <a href="/familytrip/weekend/tickets.html"><strong>할인티켓</strong></a>
     <a href="/familytrip/tripfinder.html">내 여행 찾아줌</a>
     <a href="/familytrip/live.html">실시간 카메라</a>
     <a href="/familytrip/cities.html">세계 도시 100</a>
@@ -68,7 +72,6 @@
 <p class="wk-note"><a href="./">2026년 12월 26일(토)~27일(일) 목록</a> · <a href="../">주말 허브</a></p>
 <h1>인천어린이과학관 — 영유아~초등 고학년 아이와 가도 될까?</h1>
 <div class="wk-badges"><span class="wk-badge">영유아~초등 고학년</span><span class="wk-badge book">예약 필요</span><span class="wk-badge">실내</span><span class="wk-badge">3~5세</span></div>
-<div id="wk-disclosure" class="wk-disclosure" style="display:none"></div>
 <section class="wk-box">
 <h2>검증 요약</h2>
 <table class="wk-table"><tr><th>적합 연령</th><td>영유아~초등 고학년<br><span class='wk-note'>공식 권장 연령별 전시관이 영유아, 초등 저학년, 초등 고학년으로 나뉘어 안내됩니다.</span></td></tr><tr><th>운영 기간</th><td>상설 운영. 2026-12-26(토)·27(일)은 휴관일이 아닙니다.</td></tr><tr><th>운영 시간</th><td>회차제 09:20~11:20, 11:30~13:30, 13:40~15:40, 15:50~17:50 (회차당 120분)</td></tr><tr><th>휴관일</th><td>매주 월요일, 1월 1일, 설날·추석 당일</td></tr><tr><th>주차</th><td>주차 가능. 소형 기본 2시간 2,000원. 주차공간 협소 안내가 있습니다.</td></tr><tr><th>유모차</th><td>유모차 대여 가능(16대, 선착순), 엘리베이터 있음</td></tr><tr><th>수유실</th><td>가족 수유실 1층, 기저귀 교환 가능</td></tr><tr><th>소요 시간</th><td>회차당 120분 고정</td></tr><tr><th>예약</th><td>온라인 사전예약제로 운영되며 현장 발권은 불가합니다. 개인예약은 관람 희망일 14일 전부터 당일 회차 시작 전까지, 최대 6명. 영유아를 포함한 전원 예약이 필요합니다.</td></tr><tr><th>주소</th><td>인천광역시 계양구 방축로21</td></tr></table>
@@ -78,11 +81,13 @@
 <h2>가격과 4인 총비용</h2>
 <table class="wk-table"><tr><th>성인 요금</th><td>4,000원 <span class='wk-note'>(성인 만 20~64세 4,000원)</span></td></tr><tr><th>아이 요금</th><td>2,000원 <span class='wk-note'>(어린이 만 7~12세 2,000원, 만 6세 이하 무료)</span></td></tr><tr><th>할인 조건</th><td>인천시민 상설전시관 개인요금 50% 감면 (인천 주소 신분증 제시)</td></tr><tr><th>가격 확인일</th><td>2026-12-23</td></tr></table>
 <p style="margin-top:12px">4인 가족 기준: 성인 2명 8,000원 + 아이 2명 4,000원 + 주차 2시간 2,000원 = <strong>14,000원</strong></p>
+<h3>할인 적용 시 4인 총비용</h3><ul><li><strong>인천시민 50% 감면</strong>: 4인 총비용 8,000원 <span class='wk-note'></span></li><li><strong>아이 만 6세 이하 (아이 무료)</strong>: 4인 총비용 10,000원 <span class='wk-note'></span></li></ul>
 <h3>총비용 계산</h3>
 <div class="wk-calc">
 <label>성인 인원<input type="number" id="calcAdult" min="0" max="10" value="2"></label>
 <label>아이 인원<input type="number" id="calcChild" min="0" max="10" value="2"></label>
 <label>주차 2시간 포함<input type='checkbox' id='calcPark' checked></label>
+<label>할인 선택<select id='calcDisc' style='padding:8px;border:1px solid #d1d5db;border-radius:8px;font-size:14px'><option value=''>할인 없음</option><option value='2000,1000'>인천시민 50% 감면</option><option value='4000,0'>아이 만 6세 이하 (아이 무료)</option></select></label>
 <div>합계 <span class="wk-total" id="calcTotal"></span></div>
 </div>
 <p class="wk-note">입장료 기준 계산입니다. 식사·교통비·체험 재료비는 포함하지 않았습니다.</p>
@@ -93,15 +98,18 @@
 <a class="wk-cross-link" href="/familytrip/korea/exhibitions.html">🎭 전시·공연 달력 보기 →</a>
 <a class="wk-cross-link" href="/familytrip/tools/trip-planner.html?wk=1">🗓️ 일정표에서 보기 →</a>
 </div>
+
 </section>
+<p><a href="../tickets.html#incheon-children-science" data-event="ticket-alert-click" data-place="incheon-children-science" style="display:block;text-align:center;background:#0f766e;color:#fff;font-weight:800;border-radius:10px;padding:14px;text-decoration:none">단체가로 열리면 알림받기</a></p>
 <h2>왜 골랐나요</h2>
 <p>연령별 권장 전시관이 공식 안내에 나뉘어 있어 형제자매 연령이 달라도 동선을 짜기 쉽고, 만 6세 이하는 무료입니다.</p>
 <h2>아이 연령별 관람 포인트</h2>
 <ul><li><strong>영유아:</strong> 무지개마을 등 영유아 전용 공간이 있습니다. 취학 아동은 입장이 제한됩니다.</li><li><strong>초등 고학년:</strong> 지구마을·도시마을 전시가 권장됩니다.</li><li><strong>초등 저학년:</strong> 인체마을과 4D영상관을 중심으로 보기 좋습니다.</li></ul>
 <h2>솔직한 단점</h2>
 <p>관람 시간이 120분으로 고정되고 재입장이 제한됩니다. 아이가 한 전시에 오래 머물면 나머지를 다 보기 어렵습니다.</p>
-<h2>가는 법</h2>
-<p>인천광역시 계양구 방축로21. 주차공간이 협소하다는 안내가 있어 대중교통도 함께 검토하세요.</p>
+<h2>대중교통 이용방법</h2><h3>지하철</h3><p><span class="line-badge" style="background:#7ca8d8">인천1호선</span></p><p>인천1호선 박촌역 2번 출구에서 도보 10분입니다. 대안은 임학역 4번 출구에서 도보 20분입니다.</p><h3>역에서 입구까지 도보 경로</h3><ol><li>인천1호선 박촌역에서 하차합니다.</li><li>2번 출입구 근처 외부 엘리베이터를 이용하면 대합실과 지상을 오갈 수 있습니다.</li><li>2번 출구로 나와 공식 안내 기준 도보 10분 이동하면 과학관에 도착합니다.</li></ol><p>공식 도보 10분에 아이 동반 여유를 더해 약 13~15분으로 잡으세요(계산값). 박촌역 2번 출입구 근처 외부 엘리베이터와 경사로가 공식 안내로 확인돼 유모차 이동 경로가 뒷받침됩니다.</p><h3>유모차·휠체어 이동</h3><p>박촌역 2번 출입구 근처 외부 엘리베이터로 지상과 대합실을 오가고, 승강장은 내부 엘리베이터를 이용하는 교통약자 경로가 공식 안내에 있습니다. 유모차는 2번 출구 엘리베이터 경로를 이용하세요.</p><h3>버스</h3><p>가장 가까운 정류장은 청소년수련관·어린이과학관 정류장으로, 하차 후 도보 6분입니다.</p><p><span class="bus-chip">81번</span><span class="bus-chip">81-1번</span><span class="bus-chip">841번</span><span class="bus-chip">300번</span><span class="bus-chip">30번</span><span class="bus-chip">66번</span><span class="bus-chip">87번</span><span class="bus-chip">97번 (급행)</span><span class="bus-chip">583번 (마을버스)</span><span class="bus-chip">584번 (마을버스, 병방사거리 하차 후 도보 9분)</span></p><p>청소년수련관·어린이과학관 정류장 하차 후 도보 6분입니다. 박촌역 2번 출입구 인근 정류장에서도 같은 노선군을 탈 수 있습니다.</p><h3>주요 거점에서 오는 법</h3><ul><li><strong>인천터미널역에서:</strong> 인천1호선 검단호수공원 방면 승차해 박촌역 하차, 환승 없음. 역간 소요 합산 약 21분 30초(계산값) 후 2번 출구 도보 10분</li><li><strong>계양역 (공항철도 환승)에서:</strong> 인천1호선으로 환승해 박촌역 하차. 역간 소요 합산 약 4분(계산값) 후 2번 출구 도보 10분</li><li><strong>부평역 (1호선 환승)에서:</strong> 인천1호선으로 환승해 박촌역 하차. 역간 소요 합산 약 11분(계산값) 후 2번 출구 도보 10분</li></ul><h3>자가용과 비교</h3><p>공식 안내가 주차 공간 협소와 주말 혼잡을 명시하고 대중교통을 권합니다. 주말에는 박촌역 2번 출구 도보 10분이 예측 가능합니다.</p><p class='wk-note'>대중교통 정보 확인일 2026-12-23. 노선·출구·정류장은 공식 안내에서 확인한 것만 적었습니다.</p><h3>자가용</h3><p>인천광역시 계양구 방축로21. 주차공간이 협소하다는 안내가 있어 대중교통도 함께 검토하세요.</p>
+<h2>주차와 대체 주차장</h2><h3>주차 할인</h3><ul><li>장</li><li>애</li><li>인</li><li>·</li><li>국</li><li>가</li><li>유</li><li>공</li><li>자</li><li> </li><li>등</li><li> </li><li>면</li><li>제</li><li>,</li><li> </li><li>경</li><li>승</li><li>용</li><li>차</li><li>·</li><li>저</li><li>공</li><li>해</li><li>차</li><li>량</li><li> </li><li>기</li><li>본</li><li>료</li><li> </li><li>5</li><li>0</li><li>%</li><li> </li><li>감</li><li>면</li><li>.</li></ul><p><strong>정산 방법:</strong> 출차 시 1대씩 각각 정산. 관람요금과 주차요금은 별도입니다.</p><h3>대체 주차장: 방축 공영주차장</h3><table class='wk-table'><tr><th>주소</th><td>인천 계양구 방축동 113</td></tr><tr><th>요금</th><td>최초 30분 400원, 이후 15분당 200원, 전일(5시간 이상) 4,000원</td></tr><tr><th>운영 시간</th><td>08:00~21:00, 월요일 휴무(현황표 기준, 방문 전 확인 권장)</td></tr><tr><th>장소에서 도보</th><td>공식 도보 거리 확인 불가</td></tr><tr><th>절약액</th><td>2시간 1,600원으로 400원 절약, 3시간 2,400원으로 600원 절약</td></tr></table><p class='wk-note'>주차 정보 확인일 .</p>
+<h2>예상 관람·소요 시간</h2><table class='wk-table'><tr><th>예상 관람 시간</th><td>회차당 120분 고정</td></tr><tr><th>연령별 차이</th><td>영유아는 전용 공간 중심으로, 초등 고학년은 지구마을·도시마을까지 120분을 나눠 쓰세요.</td></tr><tr><th>늦어도 도착할 시간</th><td>예약 회차 시작 시간에 맞춰 도착하세요. 늦게 입장해도 회차 종료 시간은 연장되지 않습니다.</td></tr><tr><th>혼잡 시간대와 피하는 법</th><td>주말 회차당 개인관람 인원이 정해져 있어 온라인 예약이 먼저 마감될 수 있습니다. 관람 희망일 14일 전부터 예약하세요.</td></tr><tr><th>총 소요 시간</th><td>이동 포함 반나절 일정으로 잡으세요.</td></tr></table>
 <h2>주변 연계</h2>
 <p>4D영상관과 일일체험을 같은 회차 시간 안에 붙일 수 있습니다. 4D영상관은 별도 요금입니다.</p>
 <h2>자주 묻는 질문</h2>
@@ -115,14 +123,17 @@
 (function(){
 var adult=4000,child=2000,park=2000;
 var a=document.getElementById('calcAdult'),c=document.getElementById('calcChild'),
-    pk=document.getElementById('calcPark'),out=document.getElementById('calcTotal');
+    pk=document.getElementById('calcPark'),out=document.getElementById('calcTotal'),
+    disc=document.getElementById('calcDisc');
 function fmt(n){return n.toLocaleString('ko-KR')+'원'}
 function calc(){
- var total=(+a.value||0)*adult+(+c.value||0)*child;
+ var ap=adult,cp=child;
+ if(disc&&disc.value){var parts=disc.value.split(',');ap=+parts[0];cp=+parts[1];}
+ var total=(+a.value||0)*ap+(+c.value||0)*cp;
  if(pk&&pk.checked)total+=park;
  out.textContent=fmt(total);
 }
-[a,c,pk].forEach(function(el){if(el)el.addEventListener('input',calc)});
+[a,c,pk,disc].forEach(function(el){if(el)el.addEventListener('input',calc)});
 calc();
 })();
 </script>
@@ -130,7 +141,7 @@ calc();
 </main>
 <footer>
   온 가족 여행 연구소 — 가족과 함께하는 여행 정보<br>
-  <span id="wkFootAff">이 페이지에는 제휴 링크가 없습니다. 공식 안내 출처만 연결합니다.</span><br>
+  이 페이지에는 제휴 링크가 없습니다. 공식 안내 출처만 연결합니다.<br>
   <a href="/familytrip/about.html" style="color:#9ca3af">서비스 소개</a> ·
   <a href="/familytrip/credits.html" style="color:#9ca3af">출처 안내</a> ·
   <a href="/familytrip/privacy.html" style="color:#9ca3af">개인정보처리방침</a> ·
