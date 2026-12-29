@@ -20,3 +20,11 @@
 .wk-book-live{background:#0f766e;color:#fff;text-decoration:none;display:block}
 .wk-cross{margin-top:18px}
 .wk-cross p{margin:0;line-height:2}
+
+/* 모바일 표 깨짐 수정 (2026-12-29): site.css의 table{display:block}가
+   .wk-table을 블록으로 만들어 셀이 한 글자 너비로 무너짐 */
+@media(max-width:640px){
+  .wk-table{display:table;width:100%;table-layout:fixed}
+  .wk-table th{width:30%}
+  .wk-table th,.wk-table td{word-break:keep-all;overflow-wrap:break-word}
+}
